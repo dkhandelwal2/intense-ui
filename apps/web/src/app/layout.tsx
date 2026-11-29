@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url || "https://intense-ui.com"),
+  metadataBase: new URL(siteConfig.url || "https://intense-ui.vercel.app"),
   title: {
     default: `${siteConfig.name} - Animated React & Tailwind UI Components`,
     template: `%s - ${siteConfig.name}`,
@@ -57,6 +57,12 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  alternates: {
+    canonical: siteConfig.url,
+    types: {
+      "application/rss+xml": `${siteConfig.url}/rss.xml`,
+    },
   },
 };
 

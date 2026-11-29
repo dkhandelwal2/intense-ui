@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import {
@@ -36,6 +36,14 @@ const mockStats: StatsType = {
 };
 
 describe("GithubActivity Bug Regression Tests", () => {
+  beforeAll(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-19T12:00:00Z"));
+  });
+
+  afterAll(() => {
+    vi.useRealTimers();
+  });
   it("Bug Fix 1: past year (2025) starts from January and ends in December with 'in 2025' header", () => {
     render(<GithubActivityHeatmap year={2025} showFullYear={false} contributions={mockDays} />);
     expect(screen.getAllByText(/contributions in 2025/i)[0]).toBeInTheDocument();

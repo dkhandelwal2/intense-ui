@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "intense-ui",
-  "homepage": "https://intense-ui.com",
+  "homepage": "https://intense-ui.vercel.app",
   "items": [
     {
       "name": "accordion",

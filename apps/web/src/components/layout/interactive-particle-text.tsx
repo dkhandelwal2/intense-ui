@@ -1,0 +1,344 @@
+"use client";
+
+import React, { useRef, useEffect, useCallback } from "react";
+import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
+
+interface Particle {
+  x: number;
+  y: number;
+  originX: number;
+  originY: number;
+  vx: number;
+  vy: number;
+  size: number;
+  color: string;
+  activeColor: string;
+}
+
+interface InteractiveParticleTextProps {
+  text?: string;
+  className?: string;
+  height?: number;
+}
+
+/**
+ * Interactive Particle Text Canvas
+ * Replicates the signature ShitUI-style pixel particle wordmark:
+ * - Geometric dot-matrix pixel grid rendering
+ * - Radial cursor repulsion field on mousemove
+ * - Shockwave blast explosion with spring-back recovery on click
+ * - Smooth DPR 2x retina rendering
+ */
+export function InteractiveParticleText({
+  text = "INTENSE UI",
+  className,
+  height = 200,
+}: InteractiveParticleTextProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const particlesRef = useRef<Particle[]>([]);
+  const animationFrameRef = useRef<number | null>(null);
+  const mouseRef = useRef({ x: -9999, y: -9999, radius: 120 });
+  const [containerHeight, setContainerHeight] = React.useState(height);
+  const { resolvedTheme } = useTheme();
+
+  const initParticles = useCallback(() => {
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const width = container.clientWidth;
+    if (width === 0) return;
+
+    // Adaptively scale canvas height on narrow screens to prevent excessive vertical empty gaps
+    const effectiveHeight =
+      width < 640
+        ? Math.min(height, Math.max(130, Math.floor(width * 0.38)))
+        : height;
+
+    setContainerHeight(effectiveHeight);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = effectiveHeight * dpr;
+
+    const isDark =
+      resolvedTheme === "dark" ||
+      document.documentElement.classList.contains("dark");
+
+    const restingColor = isDark ? "rgba(244, 244, 245, 0.95)" : "rgba(24, 24, 27, 0.95)";
+    const accentColor = "#FF0084"; // Intense UI signature brand color
+
+    // Offscreen sampling canvas
+    const offscreen = document.createElement("canvas");
+    offscreen.width = width;
+    offscreen.height = effectiveHeight;
+    const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
+    if (!offCtx) return;
+
+    // Dynamically scale font size with guaranteed bounds
+    // In Canvas 2D, "900 ${size}px system-ui, sans-serif" is universally valid across all platforms
+    // without triggering vendor-prefix parser drops (e.g., -apple-system in Chrome)
+    const fontStack = (size: number) => `900 ${size}px system-ui, sans-serif`;
+
+    const maxAllowedWidth = Math.floor(width * (width < 640 ? 0.88 : 0.90));
+    const maxAllowedHeight = Math.floor(effectiveHeight * 0.65);
+
+    // Initial conservative estimate: ~10 chars in bold font
+    let fontSize = Math.min(
+      Math.floor(maxAllowedWidth / 5.5),
+      maxAllowedHeight
+    );
+    fontSize = Math.max(14, Math.min(fontSize, 140));
+
+    offCtx.font = fontStack(fontSize);
+    let measuredWidth = offCtx.measureText(text).width;
+
+    // Scale directly to target width
+    if (measuredWidth > 0) {
+      fontSize = Math.floor(fontSize * (maxAllowedWidth / measuredWidth));
+      offCtx.font = fontStack(fontSize);
+      measuredWidth = offCtx.measureText(text).width;
+    }
+
+    // Safety clamp: strictly guarantee the rendered text fits within maxAllowedWidth
+    while (measuredWidth > maxAllowedWidth && fontSize > 12) {
+      fontSize -= 1;
+      offCtx.font = fontStack(fontSize);
+      measuredWidth = offCtx.measureText(text).width;
+    }
+
+    offCtx.clearRect(0, 0, width, effectiveHeight);
+    offCtx.font = fontStack(fontSize);
+    offCtx.textAlign = "center";
+    offCtx.textBaseline = "middle";
+    offCtx.fillStyle = "#ffffff";
+    offCtx.fillText(text, width / 2, effectiveHeight / 2);
+
+    const imgData = offCtx.getImageData(0, 0, width, effectiveHeight);
+    const data = imgData.data;
+
+    // Adaptive sampling density: On mobile/responsive screens, use higher particle density (2px grid step)
+    // and lower alpha cutoff (40) so scaled-down letterforms (like 'S', 'N', 'U') remain completely solid and never break apart
+    const isSmallPhone = width < 440;
+    const isMobile = width < 640;
+    const step = isSmallPhone ? 2 : isMobile ? 2.5 : 3.5;
+    const particleSize = isSmallPhone ? 1.8 : isMobile ? 2.2 : 3;
+    const alphaThreshold = isMobile ? 40 : 60;
+
+    const newParticles: Particle[] = [];
+
+    for (let y = 0; y < effectiveHeight; y += step) {
+      for (let x = 0; x < width; x += step) {
+        const index = Math.floor(y) * width * 4 + Math.floor(x) * 4;
+        const alpha = data[index + 3];
+
+        if (alpha > alphaThreshold) {
+          newParticles.push({
+            x,
+            y,
+            originX: x,
+            originY: y,
+            vx: 0,
+            vy: 0,
+            size: particleSize,
+            color: restingColor,
+            activeColor: accentColor,
+          });
+        }
+      }
+    }
+
+    particlesRef.current = newParticles;
+  }, [text, height, resolvedTheme]);
+
+  useEffect(() => {
+    initParticles();
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0) {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            initParticles();
+          }, 80);
+        }
+      }
+    });
+
+    observer.observe(container);
+
+    const handleWindowResize = () => {
+      initParticles();
+    };
+
+    window.addEventListener("resize", handleWindowResize);
+    return () => {
+      clearTimeout(resizeTimer);
+      observer.disconnect();
+      window.removeEventListener("resize", handleWindowResize);
+    };
+  }, [initParticles]);
+
+  // Main 60+ FPS physics render loop
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const render = () => {
+      const width = canvas.width / dpr;
+      const h = canvas.height / dpr;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, h);
+
+      const particles = particlesRef.current;
+      const mouse = mouseRef.current;
+      const mouseRadius = mouse.radius;
+      const mouseRadiusSq = mouseRadius * mouseRadius;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        // 1. Mouse Repulsion Physics (centered directly on cursor with zero offset)
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const distSq = dx * dx + dy * dy;
+
+        let isExcited = false;
+
+        if (distSq < mouseRadiusSq && distSq > 0) {
+          const dist = Math.sqrt(distSq);
+          const force = (mouseRadius - dist) / mouseRadius;
+          const angle = Math.atan2(dy, dx);
+          p.vx -= Math.cos(angle) * force * 6.5;
+          p.vy -= Math.sin(angle) * force * 6.5;
+          isExcited = true;
+        }
+
+        // 2. Spring Hooke's Law Return to Origin (Crisp real-time recovery without trailing lag)
+        const springX = (p.originX - p.x) * 0.12;
+        const springY = (p.originY - p.y) * 0.12;
+
+        p.vx = (p.vx + springX) * 0.78;
+        p.vy = (p.vy + springY) * 0.78;
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // 3. Render pixel square with smooth color & alpha transition
+        const displacement =
+          Math.abs(p.x - p.originX) + Math.abs(p.y - p.originY);
+        ctx.fillStyle = isExcited
+          ? "#FF0084"
+          : displacement > 3
+          ? "rgba(255, 0, 132, 0.85)"
+          : p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+
+      ctx.restore();
+      animationFrameRef.current = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, []);
+
+  // Update pointer coordinates with exact logical coordinate mapping
+  // Accounts for CSS scaling (footerScale), animated width, and high-DPR displays
+  const updatePointerCoords = useCallback((clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const logicalWidth = canvas.width / dpr;
+    const logicalHeight = canvas.height / dpr;
+
+    const scaleX = logicalWidth / rect.width;
+    const scaleY = logicalHeight / rect.height;
+
+    mouseRef.current.x = (clientX - rect.left) * scaleX;
+    mouseRef.current.y = (clientY - rect.top) * scaleY;
+  }, []);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    updatePointerCoords(e.clientX, e.clientY);
+  };
+
+  const handlePointerLeave = () => {
+    mouseRef.current.x = -9999;
+    mouseRef.current.y = -9999;
+  };
+
+  // Click shockwave particle explosion
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scaleX = (canvas.width / dpr) / rect.width;
+    const scaleY = (canvas.height / dpr) / rect.height;
+
+    const clickX = (e.clientX - rect.left) * scaleX;
+    const clickY = (e.clientY - rect.top) * scaleY;
+
+    const particles = particlesRef.current;
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const dx = p.x - clickX;
+      const dy = p.y - clickY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      const angle = Math.atan2(dy, dx);
+      // Falloff shockwave: closer particles get blasted harder
+      const shockForce = Math.max(0, 18 - dist * 0.04) + Math.random() * 8;
+
+      p.vx += Math.cos(angle) * shockForce + (Math.random() - 0.5) * 6;
+      p.vy += Math.sin(angle) * shockForce - Math.random() * 8; // upward bias
+    }
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onClick={handleClick}
+      className={cn(
+        "relative w-full max-w-full overflow-hidden select-none cursor-pointer flex justify-center items-center pointer-events-auto",
+        className
+      )}
+      style={{ height: containerHeight }}
+    >
+      <canvas
+        ref={canvasRef}
+        className="block w-full max-w-full h-full pointer-events-none"
+        style={{
+          height: containerHeight,
+        }}
+      />
+      {/* Subtle bottom gradual fade overlay (matches ShitUI style) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-12 bg-gradient-to-t from-background via-background/40 to-transparent" />
+    </div>
+  );
+}

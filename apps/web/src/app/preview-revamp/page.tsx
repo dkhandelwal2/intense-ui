@@ -29,7 +29,7 @@ import {
 import { cn } from "@/lib/utils";
 import { GithubIcon } from "@/assets/icons";
 import { SidebarWrapper } from "@/components/layout/sidebar-wrapper";
-import { KoraExpandingFooter } from "@/components/layout/kora-expanding-footer";
+import { ExpandingFooter } from "@/components/layout/expanding-footer";
 import { useTheme } from "next-themes";
 import { PackageManager, CodeBlock, PropsTable } from "@/components/docs";
 
@@ -1851,8 +1851,8 @@ export default function PreviewRevampPage() {
         </div>
       </div>
 
-      {/* ─── KORA-STYLE EXPANDING SCALE FOOTER ─── */}
-      <KoraExpandingFooter />
+      {/* ─── EXPANDING SCALE FOOTER ─── */}
+      <ExpandingFooter />
     </div>
   );
 }

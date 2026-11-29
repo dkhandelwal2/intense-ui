@@ -3,7 +3,7 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
+import { ExpandingFooter } from "@/components/layout/expanding-footer";
 import { SidebarProvider } from "@/context";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <main id="main-content" role="main" className={`flex-1 ${!isErrorPage ? "pt-20" : ""}`}>
             {children}
           </main>
-          {!isPreviewRevamp && !isComponentDocs && !isErrorPage && <SiteFooter />}
+          {!isPreviewRevamp && !isComponentDocs && !isErrorPage && <ExpandingFooter />}
         </div>
       )}
     </SidebarProvider>

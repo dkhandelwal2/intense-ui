@@ -5,9 +5,15 @@ export const APP_ROUTES = {
   COMPONENTS: "/docs/components",
   PRIVACY: "/privacy",
   TERMS: "/terms",
+  MCP: "/mcp",
+  SPONSOR: "/sponsor",
+  LLMS: "/llms.txt",
+  RSS: "/rss.xml",
+  SITEMAP: "/sitemap.xml",
+  ROBOTS: "/robots.txt",
 } as const;
 
-export const SITE_URL = "https://intense-ui.com";
+export const SITE_URL = "https://intense-ui.vercel.app";
 export const GITHUB_REPO = "dkhandelwal2/intense-ui";
 export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 

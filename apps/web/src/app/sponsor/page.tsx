@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { SponsorView } from "@/components/layout/sponsor-view";
+
+export const metadata: Metadata = {
+  title: "Sponsor - Intense UI",
+  description:
+    "Sponsor Intense UI and back the open-source engineering of fluid spring physics and zero-bloat web interfaces.",
+};
+
+export default function SponsorPage() {
+  return <SponsorView />;
+}

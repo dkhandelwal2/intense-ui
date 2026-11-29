@@ -133,6 +133,11 @@ const nextConfig: NextConfig = {
         destination: "/docs/components",
         permanent: true,
       },
+      {
+        source: "/terms-and-conditions",
+        destination: "/terms",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
