@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 import {
   Sparkles,
   Zap,
@@ -13,11 +13,18 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { ProgressCircular } from "@/components/ui/progress";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 export function DocsHolodeckStage() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const cooldownRef = useRef(false);
+  const activeChapterRef = useRef<0 | 1 | 2 | 3>(0);
+  const strokeTextRef = useRef<HTMLSpanElement>(null);
+  const lastSliderRef = useRef(30);
+  const lastSwitchRef = useRef(false);
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const shouldReduceMotion = useReducedMotion();
 
   // Track scroll position through the Holodeck runway
   const { scrollYProgress } = useScroll({
@@ -25,17 +32,22 @@ export function DocsHolodeckStage() {
     offset: ["start start", "end end"],
   });
 
-  // Weighted, buttery spring physics matching the Pillars component for a slow, premium feel
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 65,
+  // Weighted spring on desktop; direct scroll progress on mobile to avoid fighting iOS momentum
+  const springProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
     damping: 26,
-    mass: 0.8,
+    mass: 0.6,
     restDelta: 0.001,
   });
+  const activeProgress = isMobile || shouldReduceMotion ? scrollYProgress : springProgress;
 
-  // Active chapter state
+  // Signature stroke driven directly via MotionValue (zero React re-renders per scroll frame)
+  const signaturePathLength = useTransform(activeProgress, [0, 0.24], [0, 1], {
+    clamp: true,
+  });
+
+  // Active chapter state (only updates when crossing chapter boundaries)
   const [activeChapter, setActiveChapter] = useState<0 | 1 | 2 | 3>(0);
-  const [signatureProgress, setSignatureProgress] = useState(0);
   const [tactileSliderVal, setTactileSliderVal] = useState(30);
   const [hapticSwitch, setHapticSwitch] = useState(false);
 
@@ -102,30 +114,46 @@ export function DocsHolodeckStage() {
   }, []);
 
   useEffect(() => {
-    return smoothProgress.on("change", (v) => {
-      if (v < 0.26) {
-        setActiveChapter(0);
-        setSignatureProgress(Math.min(Math.round((v / 0.26) * 100), 100));
-      } else if (v < 0.52) {
-        setActiveChapter(1);
-      } else if (v < 0.78) {
-        setActiveChapter(2);
-        const mapped = Math.round(20 + ((v - 0.52) / 0.26) * 75);
-        setTactileSliderVal(Math.min(Math.max(mapped, 20), 95));
-        setHapticSwitch(v > 0.65);
-      } else {
-        setActiveChapter(3);
+    return activeProgress.on("change", (v) => {
+      let nextChapter: 0 | 1 | 2 | 3 = 0;
+      if (v >= 0.78) nextChapter = 3;
+      else if (v >= 0.52) nextChapter = 2;
+      else if (v >= 0.26) nextChapter = 1;
+
+      if (nextChapter !== activeChapterRef.current) {
+        activeChapterRef.current = nextChapter;
+        setActiveChapter(nextChapter);
+      }
+
+      if (nextChapter === 0 && strokeTextRef.current) {
+        const pct = Math.min(Math.round((v / 0.24) * 100), 100);
+        strokeTextRef.current.textContent = `Stroke: ${pct}%`;
+      } else if (nextChapter === 2) {
+        const mapped = Math.min(
+          Math.max(Math.round((20 + ((v - 0.52) / 0.26) * 75) / 2) * 2, 20),
+          95
+        );
+        if (mapped !== lastSliderRef.current) {
+          lastSliderRef.current = mapped;
+          setTactileSliderVal(mapped);
+        }
+        const nextSwitch = v > 0.65;
+        if (nextSwitch !== lastSwitchRef.current) {
+          lastSwitchRef.current = nextSwitch;
+          setHapticSwitch(nextSwitch);
+        }
       }
     });
-  }, [smoothProgress]);
+  }, [activeProgress]);
 
-  // 3D Perspective Transformations based on scroll
-  const holodeckRotateX = useTransform(smoothProgress, [0, 0.35, 0.65, 1], [14, 2, -4, 0]);
-  const holodeckRotateZ = useTransform(smoothProgress, [0, 0.45, 0.75, 1], [-2, 4, -2, 0]);
-  const holodeckScale = useTransform(smoothProgress, [0, 0.5, 1], [0.94, 1, 0.98]);
+  // 3D Perspective Transformations based on scroll (disabled on mobile to prevent iOS sticky layer flicker)
+  const holodeckRotateX = useTransform(activeProgress, [0, 0.35, 0.65, 1], [14, 2, -4, 0]);
+  const holodeckRotateZ = useTransform(activeProgress, [0, 0.45, 0.75, 1], [-2, 4, -2, 0]);
+  const holodeckScale = useTransform(activeProgress, [0, 0.5, 1], [0.94, 1, 0.98]);
 
-  const scrollToChapter = (chapterIdx: number) => {
-    setActiveChapter(chapterIdx as any);
+  const scrollToChapter = (chapterIdx: 0 | 1 | 2 | 3) => {
+    activeChapterRef.current = chapterIdx;
+    setActiveChapter(chapterIdx);
     if (!runwayRef.current) return;
     const top = runwayRef.current.offsetTop;
     const height = runwayRef.current.offsetHeight;
@@ -133,14 +161,16 @@ export function DocsHolodeckStage() {
     window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
+  const disable3DTilt = isMobile || shouldReduceMotion;
+
   return (
-    <section ref={runwayRef} className="relative w-full h-[480vh] select-none">
+    <section ref={runwayRef} className="relative w-full h-[320vh] md:h-[440vh] select-none">
       {/* Sticky Holodeck Viewport pinned to viewport as user scrolls */}
       <div className="sticky top-20 sm:top-24 z-20 flex flex-col items-center w-full">
         {/* Floating Holodeck Badge */}
         <div className="flex flex-col items-center text-center mb-5 sm:mb-7">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-extrabold uppercase tracking-widest text-[var(--theme-primary)] bg-[var(--theme-primary)]/10 border border-[var(--theme-primary)]/20 shadow-xs mb-2">
-            <Zap className="w-3.5 h-3.5 animate-pulse" />
+            <Zap className="w-3.5 h-3.5" />
             <span>The Spatial Holodeck</span>
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -153,17 +183,27 @@ export function DocsHolodeckStage() {
 
         {/* 3D Kinetic Stage */}
         <motion.div
-          style={{
-            rotateX: holodeckRotateX,
-            rotateZ: holodeckRotateZ,
-            scale: holodeckScale,
-            transformPerspective: 1400,
-          }}
-          className="relative w-full max-w-4xl rounded-[32px] sm:rounded-[40px] border border-black/10 dark:border-white/15 bg-gradient-to-b from-white/95 via-zinc-50/95 to-zinc-100/95 dark:from-[#0e0e11]/95 dark:via-[#09090b]/95 dark:to-black/95 p-6 sm:p-10 backdrop-blur-3xl shadow-[0_20px_80px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_90px_rgba(255,0,132,0.12)] overflow-hidden min-h-[460px] sm:min-h-[520px] flex flex-col justify-between"
+          style={
+            disable3DTilt
+              ? undefined
+              : {
+                  rotateX: holodeckRotateX,
+                  rotateZ: holodeckRotateZ,
+                  scale: holodeckScale,
+                  transformPerspective: 1400,
+                }
+          }
+          className="relative w-full max-w-4xl rounded-[24px] sm:rounded-[40px] border border-black/10 dark:border-white/15 bg-white dark:bg-[#09090b] md:bg-gradient-to-b md:from-white/95 md:via-zinc-50/95 md:to-zinc-100/95 md:dark:from-[#0e0e11]/95 md:dark:via-[#09090b]/95 md:dark:to-black/95 p-5 sm:p-10 md:backdrop-blur-2xl shadow-[0_20px_80px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_90px_rgba(255,0,132,0.12)] overflow-hidden min-h-[430px] sm:min-h-[520px] flex flex-col justify-between [transform:translateZ(0)]"
         >
-          {/* Ambient Specular Highlight & Atmospheric Lighting */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] sm:w-[600px] h-[160px] bg-gradient-to-b from-[var(--theme-primary)]/25 to-transparent blur-3xl -z-10 rounded-full" />
-          <div className="pointer-events-none absolute -bottom-24 right-10 w-72 h-72 bg-purple-500/15 blur-3xl -z-10 rounded-full" />
+          {/* Ambient Specular Highlight & Atmospheric Lighting (CSS radial gradient, zero GPU blur pass) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-70 dark:opacity-100"
+            style={{
+              backgroundImage:
+                "radial-gradient(420px 180px at 50% 0%, color-mix(in srgb, var(--theme-primary) 16%, transparent), transparent 70%), radial-gradient(280px 280px at 90% 100%, rgba(168, 85, 247, 0.12), transparent 70%)",
+            }}
+          />
 
           {/* Titanium Header Bar */}
           <div>
@@ -188,10 +228,10 @@ export function DocsHolodeckStage() {
             {/* Quick Chapter Pill Controller */}
             <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 overflow-x-auto hide-scrollbar mb-6 w-full sm:w-auto">
               {[
-                { label: "01. Laser Signature", short: "01. Laser", id: 0 },
-                { label: "02. 3D Spatial Grid", short: "02. 3D Grid", id: 1 },
-                { label: "03. Tactile Sliders", short: "03. Sliders", id: 2 },
-                { label: "04. Registry CLI", short: "04. CLI", id: 3 },
+                { label: "01. Laser Signature", short: "01. Laser", id: 0 as const },
+                { label: "02. 3D Spatial Grid", short: "02. 3D Grid", id: 1 as const },
+                { label: "03. Tactile Sliders", short: "03. Sliders", id: 2 as const },
+                { label: "04. Registry CLI", short: "04. CLI", id: 3 as const },
               ].map((ch) => (
                 <button
                   key={ch.id}
@@ -221,8 +261,11 @@ export function DocsHolodeckStage() {
                     <Sparkles className="w-4 h-4 animate-spin-slow" />
                     Chapter 01: Dynamic Laser Calligraphy (Scroll Scrubbed)
                   </span>
-                  <span className="text-xs font-mono font-bold text-zinc-500">
-                    Stroke: {signatureProgress}%
+                  <span
+                    ref={strokeTextRef}
+                    className="text-xs font-mono font-bold text-zinc-500"
+                  >
+                    Stroke: 0%
                   </span>
                 </div>
 
@@ -246,9 +289,7 @@ export function DocsHolodeckStage() {
                       stroke="var(--theme-primary)"
                       strokeWidth="4"
                       strokeLinecap="round"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: signatureProgress / 100 }}
-                      transition={{ ease: "linear", duration: 0.05 }}
+                      style={{ pathLength: signaturePathLength }}
                     />
                   </svg>
 
