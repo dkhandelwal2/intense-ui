@@ -1,93 +1,133 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight, Sparkles, Terminal, Layers } from "lucide-react";
+import { useState, useMemo } from "react";
+import { SearchX } from "lucide-react";
 import { componentsConfig } from "@/config/components";
 import { componentPreviews } from "@/components/component-previews";
-import { APP_ROUTES } from "@/config/routes";
+import { ShowcaseHero } from "@/components/components-showcase/showcase-hero";
+import { ShowcaseCard } from "@/components/components-showcase/showcase-card";
+import {
+  BENTO_ORDER,
+  getBentoSpanClass,
+  getComponentCategory,
+  type ComponentCategoryId,
+} from "@/components/components-showcase/constants";
 
 export default function ComponentsPage() {
-  const enabledComponents = componentsConfig.filter((c) => c.enabled);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] =
+    useState<ComponentCategoryId>("all");
+
+  const enabledComponents = useMemo(() => {
+    const enabled = componentsConfig.filter((c) => c.enabled);
+    return [...enabled].sort((a, b) => {
+      const ia = BENTO_ORDER.indexOf(a.slug);
+      const ib = BENTO_ORDER.indexOf(b.slug);
+      if (ia === -1 && ib === -1) return a.name.localeCompare(b.name);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
+  }, []);
+
+  const isDefaultBento =
+    activeCategory === "all" && searchQuery.trim().length === 0;
+
+  const categoryCounts = useMemo(() => {
+    const counts: Partial<Record<ComponentCategoryId, number>> = {
+      all: enabledComponents.length,
+    };
+    for (const component of enabledComponents) {
+      const cat = getComponentCategory(component.slug);
+      counts[cat] = (counts[cat] ?? 0) + 1;
+    }
+    return counts;
+  }, [enabledComponents]);
+
+  const filteredComponents = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return enabledComponents.filter((component) => {
+      if (
+        activeCategory !== "all" &&
+        getComponentCategory(component.slug) !== activeCategory
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        component.name.toLowerCase().includes(q) ||
+        component.slug.toLowerCase().includes(q) ||
+        component.description.toLowerCase().includes(q)
+      );
+    });
+  }, [enabledComponents, activeCategory, searchQuery]);
+
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setActiveCategory("all");
+  };
 
   return (
-    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-12 overflow-x-hidden min-w-0">
-      {/* Ambient background glows */}
-      <div className="absolute top-6 left-1/2 -translate-x-1/2 w-[350px] sm:w-[700px] h-[250px] sm:h-[350px] bg-gradient-to-tr from-[var(--theme-primary)]/15 via-purple-500/10 to-transparent blur-3xl pointer-events-none -z-10 rounded-full" />
-      <div className="absolute top-[600px] right-0 w-[250px] sm:w-[450px] h-[250px] sm:h-[450px] bg-[var(--theme-primary)]/8 blur-3xl pointer-events-none -z-10 rounded-full" />
+    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 sm:pb-24 space-y-10 sm:space-y-12 overflow-x-hidden min-w-0">
+      {/* Subtle Top Radial Atmosphere */}
+      <div className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[520px] sm:w-[920px] h-[340px] bg-gradient-to-b from-[var(--theme-primary)]/[0.06] to-transparent blur-3xl -z-10" />
 
-      {/* Standalone Showcase Hero */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-zinc-200/80 dark:border-zinc-800/80">
-        <div className="flex flex-col space-y-3 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[var(--theme-primary)]/10 text-[var(--theme-primary)] border border-[var(--theme-primary)]/20 w-fit">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Components Showcase</span>
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Components
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
-            Beautifully crafted, physics-driven animated components. Built on top of Radix UI primitives and Tailwind CSS.
-          </p>
+      {/* 1. Architectural Spotlight Hero + Category & Search Dock */}
+      <ShowcaseHero
+        totalCount={enabledComponents.length}
+        visibleCount={filteredComponents.length}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+        categoryCounts={categoryCounts}
+      />
+
+      {/* 2. Asymmetric Bento Component Grid */}
+      {filteredComponents.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5 sm:gap-6">
+          {filteredComponents.map((component, idx) => {
+            const preview = componentPreviews[component.name] ||
+              componentPreviews[component.slug] || (
+                <div className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+                  Interactive preview coming soon
+                </div>
+              );
+
+            return (
+              <ShowcaseCard
+                key={component.slug}
+                component={component}
+                index={idx}
+                preview={preview}
+                spanClass={getBentoSpanClass(component.slug, isDefaultBento)}
+                searchQuery={searchQuery}
+              />
+            );
+          })}
         </div>
-
-        {/* Quick action buttons & stats */}
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200/80 dark:border-zinc-700/60 text-xs font-medium text-zinc-600 dark:text-zinc-300">
-            <Layers className="w-3.5 h-3.5 text-[var(--theme-primary)]" />
-            <span>{enabledComponents.length} Components</span>
+      ) : (
+        <div className="rounded-2xl border border-zinc-200 dark:border-white/[0.1] bg-white/80 dark:bg-zinc-950/80 p-12 flex flex-col items-center text-center gap-4">
+          <div className="h-11 w-11 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-500">
+            <SearchX className="w-5 h-5" />
           </div>
-          <Link
-            href={APP_ROUTES.INSTALLATION}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors shadow-xs"
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              No components match &ldquo;{searchQuery}&rdquo;
+            </p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Try another keyword or clear your active category filter.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="px-4 py-2 rounded-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
           >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>Installation Guide</span>
-          </Link>
+            Reset Filters
+          </button>
         </div>
-      </div>
-
-      {/* Full-width Responsive Showcase Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {enabledComponents.map((component) => (
-          <div
-            key={component.name}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0e]/80 text-card-foreground shadow-xs transition-all duration-200 hover:shadow-lg hover:border-[var(--theme-primary)]/40 hover:-translate-y-0.5"
-          >
-            {/* Interactive Preview Canvas */}
-            <div className="relative z-10 flex h-[220px] w-full items-center justify-center bg-white/80 dark:bg-zinc-900/40 p-6 border-b border-zinc-200/80 dark:border-zinc-800/60 backdrop-blur-xs group-hover:bg-zinc-50/50 dark:group-hover:bg-zinc-900/60 transition-colors">
-              {componentPreviews[component.name] ||
-                componentPreviews[component.slug] || (
-                  <div className="text-sm text-zinc-400 dark:text-zinc-500">
-                    Interactive preview coming soon
-                  </div>
-                )}
-            </div>
-
-            {/* Component Metadata & Navigation CTA */}
-            <div className="p-5 flex flex-col justify-between flex-1 gap-4">
-              <div className="space-y-1.5">
-                <h3 className="font-semibold text-lg flex items-center justify-between group-hover:text-[var(--theme-primary)] transition-colors">
-                  <Link
-                    href={component.href}
-                    className="focus:outline-hidden after:absolute after:inset-0 after:z-0"
-                  >
-                    {component.name}
-                  </Link>
-                  <ArrowRight className="h-4 w-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[var(--theme-primary)]" />
-                </h3>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">
-                  {component.description}
-                </p>
-              </div>
-
-              <div className="pt-2 flex items-center text-xs font-medium text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-800 dark:group-hover:text-zinc-200 transition-colors">
-                <span>View component & code</span>
-                <span className="ml-1 text-[var(--theme-primary)] group-hover:translate-x-0.5 transition-transform">→</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      )}
     </div>
   );
 }

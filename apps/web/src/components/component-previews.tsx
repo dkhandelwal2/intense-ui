@@ -28,6 +28,10 @@ import { Slider } from "@/components/ui/slider";
 import { Tooltip } from "@/components/ui/tooltip";
 import { GithubActivityHeatmap } from "@/components/ui/github-activity";
 import { SignaturePad } from "@/components/ui/signature-pad";
+import { Barcode } from "@/components/ui/barcode";
+import { ProgressCircular } from "@/components/ui/progress";
+import { StepCarousel } from "@/components/ui/step-carousel";
+import { Timer } from "@/components/ui/timer";
 
 // ---------------------------------------------------------------------------
 // Compact mini-card previews (used in index grid / listing cards)
@@ -68,11 +72,14 @@ const ButtonCardPreview = (
   </div>
 );
 
-const SwitchCardPreview = (
-  <div className="flex items-center justify-center pointer-events-none scale-75">
-    <Switch checked={true} onChange={() => { }} size="md" />
-  </div>
-);
+function SwitchInteractivePreview() {
+  const [checked, setChecked] = React.useState(true);
+  return (
+    <div className="flex items-center justify-center scale-90">
+      <Switch checked={checked} onChange={setChecked} size="md" />
+    </div>
+  );
+}
 
 const TooltipCardPreview = (
   <div className="flex items-center justify-center p-4">
@@ -144,14 +151,42 @@ const NavBarCardPreview = (
 );
 
 const GithubActivityCardPreview = (
-  <div className="w-full max-w-[280px] scale-90 flex items-center justify-center pointer-events-none">
+  <div className="w-full max-w-[440px] flex items-center justify-center overflow-x-auto no-scrollbar">
     <GithubActivityHeatmap weeksCount={14} showLegend={false} showMonthLabels={false} />
   </div>
 );
 
 const SignaturePadCardPreview = (
-  <div className="scale-95 flex items-center justify-center">
+  <div className="w-full flex items-center justify-center">
     <SignaturePad buttonLabel="Start Signing" />
+  </div>
+);
+
+const BarcodeCardPreview = (
+  <div className="flex items-center justify-center scale-90">
+    <Barcode
+      value="https://intense-ui.vercel.app"
+      format="qr"
+      height={96}
+    />
+  </div>
+);
+
+const ProgressCardPreview = (
+  <div className="flex items-center justify-center gap-4">
+    <ProgressCircular value={74} size={84} strokeWidth={8} showValue />
+  </div>
+);
+
+const StepCarouselCardPreview = (
+  <div className="flex items-center justify-center scale-90">
+    <StepCarousel totalSteps={4} defaultStep={1} size="sm" />
+  </div>
+);
+
+const TimerCardPreview = (
+  <div className="flex items-center justify-center scale-[0.72]">
+    <Timer variant="island" initialSeconds={90} />
   </div>
 );
 
@@ -161,8 +196,9 @@ const SignaturePadCardPreview = (
 export const componentPreviews: Record<string, React.ReactNode> = {
   // Title-cased
   "Accordion": AccordionMiniCardPreview,
+  "Barcode / QR Code": BarcodeCardPreview,
   "Button": ButtonCardPreview,
-  "Switch": SwitchCardPreview,
+  "Switch": <SwitchInteractivePreview />,
   "Slider": <SliderInteractivePreview />,
   "Tooltip": TooltipCardPreview,
   "Separator": SeparatorCardPreview,
@@ -172,17 +208,24 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "Color Palette": ColorGridCardPreview,
   "Nav Bar": NavBarCardPreview,
   "Navbar": NavBarCardPreview,
+  "Progress": ProgressCardPreview,
+  "Step Carousel": StepCarouselCardPreview,
+  "Timer": TimerCardPreview,
   "Github Activity": GithubActivityCardPreview,
   "GitHub Activity": GithubActivityCardPreview,
   // Slug-cased
   "accordion": AccordionMiniCardPreview,
+  "barcode": BarcodeCardPreview,
   "button": ButtonCardPreview,
-  "switch": SwitchCardPreview,
+  "switch": <SwitchInteractivePreview />,
   "slider": <SliderInteractivePreview />,
   "tooltip": TooltipCardPreview,
   "separator": SeparatorCardPreview,
   "breadcrumb": BreadcrumbCardPreview,
   "skeleton": SkeletonCardPreview,
+  "progress": ProgressCardPreview,
+  "step-carousel": StepCarouselCardPreview,
+  "timer": TimerCardPreview,
   "color-grid": ColorGridCardPreview,
   "color-palette": ColorGridCardPreview,
   "nav-bar": NavBarCardPreview,
