@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { APP_ROUTES } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
 
 interface ExploreBannerProps {
   className?: string;

@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
+import { APP_ROUTES } from "@/config/routes";
 
 export type LegalDocType = "privacy" | "terms";
 
@@ -189,7 +190,7 @@ export function LegalComingSoon({ type }: LegalComingSoonProps) {
           className="flex flex-wrap items-center justify-center gap-3 pt-4"
         >
           <Link
-            href="/docs"
+            href={APP_ROUTES.DOCS}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs sm:text-sm font-semibold hover:opacity-90 transition-all shadow-md cursor-pointer group"
           >
             <BookOpen className="w-4 h-4" />
@@ -198,7 +199,7 @@ export function LegalComingSoon({ type }: LegalComingSoonProps) {
           </Link>
 
           <Link
-            href="/docs/components"
+            href={APP_ROUTES.COMPONENTS}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[var(--theme-primary)] hover:border-[var(--theme-primary)]/50 transition-all shadow-xs cursor-pointer"
           >
             <Layers className="w-4 h-4" />

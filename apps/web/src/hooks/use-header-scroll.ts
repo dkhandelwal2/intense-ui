@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useScroll, useTransform, type MotionValue } from "framer-motion";
-import { siteConfig } from "@/config/site";
+import { HEADER_CONFIG } from "@/config/header";
 
 export interface HeaderScrollTransforms {
   isScrolled: boolean;
@@ -26,7 +26,7 @@ export function useHeaderScroll(): HeaderScrollTransforms {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const scrollDistance = siteConfig.header.scrollDistance ?? 80;
+  const scrollDistance = HEADER_CONFIG.scrollDistance ?? 80;
   const scrollProgress = useTransform(scrollY, [0, scrollDistance], [0, 1], { clamp: true });
 
   // Update background styling / shadow state smoothly with zero layout thrashing

@@ -14,6 +14,7 @@ import { FloatingAstronaut } from "./floating-astronaut";
 import { Illustration500 } from "./illustration-500";
 import { Illustration503 } from "./illustration-503";
 import { HeaderSearchDialog } from "@/components/layout/header-components";
+import { APP_ROUTES } from "@/config/routes";
 
 export type ErrorStatusCode = 404 | 500 | 503;
 
@@ -178,7 +179,7 @@ export function ErrorView({
                 >
                   {/* Clean Primary Pill Button: Return to home */}
                   <Link
-                    href="/"
+                    href={APP_ROUTES.HOME}
                     className="inline-flex items-center justify-center px-8 py-3 rounded-full text-sm font-medium text-white transition-all transform hover:scale-105 active:scale-95 shadow-xl cursor-pointer border border-white/20 hover:border-white/60 bg-white/10 hover:bg-white/20 backdrop-blur-md"
                   >
                     <span>Return to home</span>
@@ -262,7 +263,7 @@ export function ErrorView({
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
-                  href="/"
+                  href={APP_ROUTES.HOME}
                   className="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-medium text-white transition-all transform hover:scale-105 active:scale-95 shadow-xl cursor-pointer border border-white/20 bg-white/[0.08] hover:bg-white/[0.15]"
                   style={{
                     boxShadow: `0 0 20px -5px ${currentConfig.accentColor}`,

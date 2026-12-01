@@ -1,6 +1,7 @@
 import * as React from "react";
 import { BookOpen, Terminal } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
+import { SIDEBAR_CONFIG } from "@/config/sidebar";
 import { componentsConfig } from "@/config/components";
 import { getComponentIcon } from "@/config/component-icons";
 
@@ -16,8 +17,8 @@ export interface SidebarNavItemData {
 export function useSidebarNavItems() {
   const gettingStartedItems: SidebarNavItemData[] = React.useMemo(
     () => [
-      { title: "Documentation", href: siteConfig.routes.DOCS, icon: BookOpen },
-      { title: "Installation", href: siteConfig.routes.INSTALLATION, icon: Terminal },
+      { title: "Documentation", href: APP_ROUTES.DOCS, icon: BookOpen },
+      { title: "Installation", href: APP_ROUTES.INSTALLATION, icon: Terminal },
     ],
     []
   );
@@ -27,8 +28,8 @@ export function useSidebarNavItems() {
       .filter((c) => c.enabled)
       .map((c) => {
         const Icon = getComponentIcon(c.slug);
-        const badgeInfo = siteConfig.sidebar.showBadges
-          ? siteConfig.sidebar.componentBadges[c.slug]
+        const badgeInfo = SIDEBAR_CONFIG.showBadges
+          ? SIDEBAR_CONFIG.componentBadges[c.slug]
           : undefined;
 
         return {

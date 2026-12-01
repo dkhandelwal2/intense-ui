@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles, Terminal, Layers } from "lucide-react";
 import { componentsConfig } from "@/config/components";
 import { componentPreviews } from "@/components/component-previews";
-import { siteConfig } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
 
 export default function ComponentsPage() {
   const enabledComponents = componentsConfig.filter((c) => c.enabled);
@@ -37,7 +37,7 @@ export default function ComponentsPage() {
             <span>{enabledComponents.length} Components</span>
           </div>
           <Link
-            href={siteConfig.routes.INSTALLATION}
+            href={APP_ROUTES.INSTALLATION}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors shadow-xs"
           >
             <Terminal className="w-3.5 h-3.5" />

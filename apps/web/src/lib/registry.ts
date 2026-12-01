@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import registryConfig from "@registry-config";
 import { siteConfig } from "@/config/site";
+import { SHADCN_SCHEMAS } from "@/config/registry";
 
 export interface RegistryFile {
   name?: string;
@@ -87,8 +88,15 @@ function resolveConfigDir(): string {
 
 function detectConfigDependencies(content: string): string[] {
   const configs = new Set<string>();
-  if (/from\s+["']@\/config\/site["']/.test(content)) {
-    configs.add("site.ts");
+  const configDir = resolveConfigDir();
+  const regex = /from\s+["']@\/config\/([^"'/]+)["']/g;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(content)) !== null) {
+    const base = match[1];
+    const ext = [".ts", ".tsx"].find((e) =>
+      configDir ? fs.existsSync(path.join(configDir, base.endsWith(e) ? base : base + e)) : e === ".ts"
+    );
+    configs.add(base.endsWith(".ts") || base.endsWith(".tsx") ? base : `${base}${ext ?? ".ts"}`);
   }
   return Array.from(configs);
 }
@@ -283,7 +291,7 @@ export function getDynamicRegistry(): RegistryIndex {
     };
   });
 
-  return { $schema: siteConfig.registry.SCHEMA.REGISTRY_INDEX, name: siteConfig.name, homepage: siteConfig.url, items };
+  return { $schema: SHADCN_SCHEMAS.REGISTRY_INDEX, name: siteConfig.name, homepage: siteConfig.url, items };
 }
 
 export function getDynamicComponentItem(name: string): (RegistryItem & { $schema: string }) | null {
@@ -300,7 +308,7 @@ export function getDynamicComponentItem(name: string): (RegistryItem & { $schema
   regDeps = regDeps.filter((d) => d !== comp.name);
 
   return {
-    $schema: siteConfig.registry.SCHEMA.REGISTRY_ITEM,
+    $schema: SHADCN_SCHEMAS.REGISTRY_ITEM,
     name: comp.name,
     type: "registry:ui",
     title: comp.title,

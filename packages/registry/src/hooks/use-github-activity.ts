@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { GITHUB_ENDPOINTS } from "@/config/site";
+import { GITHUB_ENDPOINTS } from "@/config/links";
 import type {
   UseGithubActivityOptions, UseGithubActivityResult, GithubContributionDay,
   GithubActivityEvent, GithubActivityStatsData, GithubUserProfile,

@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { BookOpen, Terminal, type LucideIcon } from "lucide-react";
 import { componentsConfig } from "@/config/components";
+import { APP_ROUTES } from "@/config/routes";
 
 export interface HeaderSearchItem {
   title: string;
@@ -28,14 +29,14 @@ export function useHeaderSearch({ isOpen, onClose, onNavigate }: UseHeaderSearch
     () => [
       {
         title: "Documentation",
-        href: "/docs",
+        href: APP_ROUTES.DOCS,
         category: "Guide",
         icon: BookOpen,
         description: "Overview, architecture, principles, and guidelines.",
       },
       {
         title: "Installation",
-        href: "/docs/installation",
+        href: APP_ROUTES.INSTALLATION,
         category: "Guide",
         icon: Terminal,
         description: "Set up Intense UI CLI, React 19, and Tailwind CSS v4.",

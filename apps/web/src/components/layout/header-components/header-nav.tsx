@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { siteConfig } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
+import { HEADER_CONFIG } from "@/config/header";
 import { HeaderNavProps } from "./types";
 
 /**
@@ -20,7 +21,7 @@ export function HeaderNav({
   const pathname = usePathname();
 
   const isItemActive = (href: string, matchExact?: boolean) => {
-    if (href === "/") return pathname === "/";
+    if (href === APP_ROUTES.HOME) return pathname === APP_ROUTES.HOME;
     if (matchExact) return pathname === href;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
@@ -36,7 +37,7 @@ export function HeaderNav({
         }}
         className="hidden lg:flex items-center gap-1 bg-black/[0.04] dark:bg-zinc-900/90 p-1 rounded-full border border-black/5 dark:border-white/10 text-xs font-medium shrink-0 will-change-[opacity,transform] backdrop-blur-md"
       >
-        {siteConfig.header.navItems.map((item) => {
+        {HEADER_CONFIG.navItems.map((item) => {
           const isActive = isItemActive(item.href, item.matchExact);
           return (
             <Link

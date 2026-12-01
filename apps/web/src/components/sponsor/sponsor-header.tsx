@@ -6,7 +6,7 @@ import { useGitHubStars } from "@/hooks/use-github-stars";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { componentsConfig } from "@/config/components";
 import { SPONSOR_STATS_CONFIG } from "@/config/sponsor";
-import { EXTERNAL_LINKS } from "@/config/site";
+import { EXTERNAL_LINKS } from "@/config/links";
 
 interface SponsorHeaderProps {
   readonly onBecomeSponsor?: () => void;

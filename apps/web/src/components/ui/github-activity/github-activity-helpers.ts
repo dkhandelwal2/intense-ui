@@ -1,4 +1,4 @@
-import { GITHUB_ENDPOINTS } from "@/config/site";
+import { GITHUB_ENDPOINTS } from "@/config/links";
 import type { GithubActivityEvent, GithubUserProfile, GithubEventStatus } from "./types";
 import { DEFAULT_MOCK_USER, KNOWN_USER_PROFILES } from "./constants";
 

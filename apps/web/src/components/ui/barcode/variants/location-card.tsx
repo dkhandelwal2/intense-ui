@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Check, Copy, Navigation2, Radio } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { EXTERNAL_LINKS } from "@/config/site";
+import { EXTERNAL_LINKS } from "@/config/links";
 import { BarcodeSVG } from "../barcode-svg";
 import { BarcodeProps } from "../types";
 import { GpsBeaconPin, LocationStreetGrid, LocationTrafficVehicles } from "@/assets/svg";

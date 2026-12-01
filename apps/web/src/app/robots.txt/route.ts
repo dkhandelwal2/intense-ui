@@ -1,3 +1,4 @@
+import { APP_ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 
 export const dynamic = "force-static";
@@ -24,17 +25,17 @@ const AI_BOTS = [
 ] as const;
 
 export async function GET() {
-  const baseUrl = siteConfig.url || "https://intense-ui.vercel.app";
+  const baseUrl = siteConfig.url;
 
   const aiBlocks = AI_BOTS.map(
     (bot) => `User-agent: ${bot}
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
-Allow: /
+Allow: ${APP_ROUTES.HOME}
 Disallow: /api/
 Allow: /registry.json
 Allow: /registry/*
-Allow: /llms.txt
-Allow: /rss.xml`
+Allow: ${APP_ROUTES.LLMS}
+Allow: ${APP_ROUTES.RSS}`
   ).join("\n\n");
 
   const robotsTxt = `# Intense UI Robots & AI Ingestion Policy
@@ -44,15 +45,15 @@ ${aiBlocks}
 
 User-agent: *
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
-Allow: /
+Allow: ${APP_ROUTES.HOME}
 Disallow: /api/
 Allow: /registry.json
 Allow: /registry/*
-Allow: /llms.txt
-Allow: /rss.xml
-Allow: /sitemap.xml
+Allow: ${APP_ROUTES.LLMS}
+Allow: ${APP_ROUTES.RSS}
+Allow: ${APP_ROUTES.SITEMAP}
 
-Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${baseUrl}${APP_ROUTES.SITEMAP}
 Host: ${baseUrl}
 `;
 

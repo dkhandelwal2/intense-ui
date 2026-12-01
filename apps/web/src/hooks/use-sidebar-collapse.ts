@@ -9,7 +9,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/config/site";
+import { SIDEBAR_CONFIG } from "@/config/sidebar";
 import { SCREEN_BREAKPOINTS } from "@/components/layout/constants";
 import { SIDEBAR_DIMENSIONS } from "@/components/layout/sidebar-components/constants";
 import { useMediaQuery } from "./use-media-query";
@@ -34,7 +34,7 @@ export function useSidebarCollapse({
   // Responsive breakpoint (<1280px auto-collapses)
   const isSmallScreen = useMediaQuery(`(max-width: ${SCREEN_BREAKPOINTS.XL}px)`);
 
-  const scrollDistance = siteConfig.sidebar.scrollDistance ?? 180;
+  const scrollDistance = SIDEBAR_CONFIG.scrollDistance ?? 180;
 
   // 1:1 Scroll progress (0 = top/expanded, 1 = scrolled/collapsed)
   const scrollProgress = useTransform(scrollY, [0, scrollDistance], [0, 1], {
@@ -63,7 +63,7 @@ export function useSidebarCollapse({
   }, []);
 
   const handleMouseEnter = React.useCallback(() => {
-    if (!siteConfig.sidebar.expandOnHover) return;
+    if (!SIDEBAR_CONFIG.expandOnHover) return;
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
@@ -76,7 +76,7 @@ export function useSidebarCollapse({
   }, [hoverProgress]);
 
   const handleMouseLeave = React.useCallback(() => {
-    if (!siteConfig.sidebar.expandOnHover) return;
+    if (!SIDEBAR_CONFIG.expandOnHover) return;
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
@@ -96,8 +96,8 @@ export function useSidebarCollapse({
   );
 
   const canCollapseOnScroll =
-    siteConfig.sidebar.collapseOnScroll &&
-    (!siteConfig.sidebar.collapseOnlyOnComponentPages || isComponentPage);
+    SIDEBAR_CONFIG.collapseOnScroll &&
+    (!SIDEBAR_CONFIG.collapseOnlyOnComponentPages || isComponentPage);
 
   // Synchronous MotionValue for collapse eligibility across client route transitions
   const collapseEligibleMotion = useMotionValue(canCollapseOnScroll ? 1 : 0);
@@ -110,7 +110,7 @@ export function useSidebarCollapse({
   const effectiveProgress = useTransform(
     [scrollProgress, hoverProgress, collapseEligibleMotion],
     ([s, h, c]) => {
-      if (siteConfig.sidebar.enableManualToggle) {
+      if (SIDEBAR_CONFIG.enableManualToggle) {
         return manualOpen ? 0 : 1;
       }
       if (c === 0 && !isSmallScreen) {

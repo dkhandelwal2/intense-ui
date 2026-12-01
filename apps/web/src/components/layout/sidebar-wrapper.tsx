@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { siteConfig } from "@/config/site";
+import { SIDEBAR_CONFIG } from "@/config/sidebar";
 import { useSidebarCollapse } from "@/hooks/use-sidebar-collapse";
 import { useSidebarContext } from "@/context";
 import {
@@ -19,7 +19,7 @@ export function SidebarWrapper({
 }: SidebarWrapperProps = {}) {
   const { isMobileOpen, closeMobileSidebar } = useSidebarContext();
 
-  // Manual toggle state (only used if siteConfig.sidebar.enableManualToggle is true)
+  // Manual toggle state (only used if SIDEBAR_CONFIG.enableManualToggle is true)
   const [manualOpen, setManualOpen] = React.useState(true);
 
   const { effectiveProgress, width, handleMouseEnter, handleMouseLeave } =
@@ -41,7 +41,7 @@ export function SidebarWrapper({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onToggleCollapse={
-          siteConfig.sidebar.enableManualToggle
+          SIDEBAR_CONFIG.enableManualToggle
             ? () => setManualOpen((prev) => !prev)
             : undefined
         }

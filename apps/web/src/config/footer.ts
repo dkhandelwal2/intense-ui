@@ -1,4 +1,5 @@
-import { APP_ROUTES, EXTERNAL_LINKS } from "./site";
+import { APP_ROUTES } from "./routes";
+import { EXTERNAL_LINKS } from "./links";
 
 export interface FooterLink {
   readonly label: string;

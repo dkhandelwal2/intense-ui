@@ -194,9 +194,9 @@
           "target": "assets/svg/location-traffic-vehicles.tsx"
         },
         {
-          "path": "packages/registry/src/config/site.ts",
+          "path": "packages/registry/src/config/links.ts",
           "type": "registry:file",
-          "target": "config/site.ts"
+          "target": "config/links.ts"
         }
       ]
     },
@@ -548,9 +548,9 @@
           "target": "assets/svg/animated-search-icon.tsx"
         },
         {
-          "path": "packages/registry/src/config/site.ts",
+          "path": "packages/registry/src/config/links.ts",
           "type": "registry:file",
-          "target": "config/site.ts"
+          "target": "config/links.ts"
         },
         {
           "path": "packages/registry/src/config/github-activity.ts",

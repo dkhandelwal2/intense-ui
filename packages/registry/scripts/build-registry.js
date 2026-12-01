@@ -14,20 +14,22 @@ const CONFIG_PATH = path.join(__dirname, '../registry-config.json');
 const REGISTRY_CONFIG_DIR = path.join(__dirname, '../src/config');
 
 function loadSiteConfig() {
-  const p = path.join(ROOT_DIR, 'apps/web/src/config/site.ts');
-  if (fs.existsSync(p)) {
-    const c = fs.readFileSync(p, 'utf8');
-    const u = c.match(/SITE_URL\s*=\s*["']([^"']+)["']/);
-    const idx = c.match(/REGISTRY_INDEX:\s*["']([^"']+)["']/);
-    const itm = c.match(/REGISTRY_ITEM:\s*["']([^"']+)["']/);
-    const pkg = c.match(/PACKAGE_NAME:\s*["']([^"']+)["']/);
-    return {
-      name: pkg ? pkg[1] : 'intense-ui',
-      homepage: process.env.NEXT_PUBLIC_SITE_URL || (u ? u[1] : ''),
-      schema: { registry: idx ? idx[1] : '', registryItem: itm ? itm[1] : '' },
-    };
-  }
-  return { name: 'intense-ui', homepage: '', schema: { registry: '', registryItem: '' } };
+  const sitePath = path.join(ROOT_DIR, 'apps/web/src/config/site.ts');
+  const registryPath = path.join(ROOT_DIR, 'apps/web/src/config/registry.ts');
+  const siteContent = fs.existsSync(sitePath) ? fs.readFileSync(sitePath, 'utf8') : '';
+  const registryContent = fs.existsSync(registryPath) ? fs.readFileSync(registryPath, 'utf8') : '';
+  const combined = `${siteContent}\n${registryContent}`;
+
+  const u = combined.match(/SITE_URL\s*=\s*["']([^"']+)["']/);
+  const idx = combined.match(/REGISTRY_INDEX:\s*["']([^"']+)["']/);
+  const itm = combined.match(/REGISTRY_ITEM:\s*["']([^"']+)["']/);
+  const pkg = combined.match(/PACKAGE_NAME\s*=\s*["']([^"']+)["']/);
+
+  return {
+    name: pkg ? pkg[1] : 'intense-ui',
+    homepage: process.env.NEXT_PUBLIC_SITE_URL || (u ? u[1] : ''),
+    schema: { registry: idx ? idx[1] : '', registryItem: itm ? itm[1] : '' },
+  };
 }
 
 const registryMeta = loadSiteConfig();

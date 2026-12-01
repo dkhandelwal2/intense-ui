@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { APP_ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { componentsConfig } from "@/config/components";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url || "https://intense-ui.vercel.app";
+  const baseUrl = siteConfig.url;
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -14,43 +15,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/docs`,
+      url: `${baseUrl}${APP_ROUTES.DOCS}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/docs/installation`,
+      url: `${baseUrl}${APP_ROUTES.INSTALLATION}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/docs/components`,
+      url: `${baseUrl}${APP_ROUTES.COMPONENTS}`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/mcp`,
+      url: `${baseUrl}${APP_ROUTES.MCP}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/sponsor`,
+      url: `${baseUrl}${APP_ROUTES.SPONSOR}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/privacy`,
+      url: `${baseUrl}${APP_ROUTES.PRIVACY}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.5,
     },
     {
-      url: `${baseUrl}/terms`,
+      url: `${baseUrl}${APP_ROUTES.TERMS}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.5,
@@ -60,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const componentRoutes: MetadataRoute.Sitemap = componentsConfig
     .filter((c) => c.enabled)
     .map((c) => ({
-      url: `${baseUrl}/docs/components/${c.slug}`,
+      url: `${baseUrl}${c.href}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,

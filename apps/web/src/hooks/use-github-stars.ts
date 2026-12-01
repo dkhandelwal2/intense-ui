@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { siteConfig, EXTERNAL_LINKS } from "@/config/site";
+import { siteConfig } from "@/config/site";
+import { EXTERNAL_LINKS } from "@/config/links";
 
 export interface GitHubStarsState {
   stars: number | null;

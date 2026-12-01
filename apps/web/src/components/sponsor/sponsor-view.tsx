@@ -6,7 +6,7 @@ import { Mail, ArrowRight, ShieldCheck, Copy, Check } from "lucide-react";
 import { GithubIcon, XTwitterIcon } from "@/assets/icons";
 import { Currency, BillingCycle } from "@/components/sponsor/sponsor-types";
 import { SPONSOR_TIERS, DEFAULT_CURRENCY } from "@/config/sponsor";
-import { EXTERNAL_LINKS } from "@/config/site";
+import { EXTERNAL_LINKS } from "@/config/links";
 import { SponsorHeader } from "@/components/sponsor/sponsor-header";
 import { SponsorControls } from "@/components/sponsor/sponsor-controls";
 import { SponsorTierCard } from "@/components/sponsor/sponsor-tier-card";

@@ -1,3 +1,4 @@
+import { APP_ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { componentsConfig } from "@/config/components";
 
@@ -13,7 +14,7 @@ function escapeXml(unsafe: string): string {
 }
 
 export async function GET() {
-  const baseUrl = siteConfig.url || "https://intense-ui.vercel.app";
+  const baseUrl = siteConfig.url;
   const pubDate = new Date().toUTCString();
 
   const enabledComponents = componentsConfig.filter((c) => c.enabled);
@@ -22,8 +23,8 @@ export async function GET() {
     .map(
       (c) => `    <item>
       <title>${escapeXml(c.name)} — Intense UI</title>
-      <link>${baseUrl}/docs/components/${c.slug}</link>
-      <guid isPermaLink="true">${baseUrl}/docs/components/${c.slug}</guid>
+      <link>${baseUrl}${c.href}</link>
+      <guid isPermaLink="true">${baseUrl}${c.href}</guid>
       <description>${escapeXml(c.description)}</description>
       <pubDate>${pubDate}</pubDate>
       <category>Components</category>
@@ -39,19 +40,19 @@ export async function GET() {
     <description>${escapeXml(siteConfig.description)}</description>
     <language>en-US</language>
     <lastBuildDate>${pubDate}</lastBuildDate>
-    <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${baseUrl}${APP_ROUTES.RSS}" rel="self" type="application/rss+xml"/>
     <item>
       <title>Intense UI MCP Server — AI Coding Agent Integration</title>
-      <link>${baseUrl}/mcp</link>
-      <guid isPermaLink="true">${baseUrl}/mcp</guid>
+      <link>${baseUrl}${APP_ROUTES.MCP}</link>
+      <guid isPermaLink="true">${baseUrl}${APP_ROUTES.MCP}</guid>
       <description>Direct Model Context Protocol (MCP) server for Claude, Cursor, and Windsurf. Inspect, search, and install animated components instantly via AI agents.</description>
       <pubDate>${pubDate}</pubDate>
       <category>AI &amp; MCP</category>
     </item>
     <item>
       <title>Installation &amp; Setup Guide</title>
-      <link>${baseUrl}/docs/installation</link>
-      <guid isPermaLink="true">${baseUrl}/docs/installation</guid>
+      <link>${baseUrl}${APP_ROUTES.INSTALLATION}</link>
+      <guid isPermaLink="true">${baseUrl}${APP_ROUTES.INSTALLATION}</guid>
       <description>Get started with Intense UI. Configure Tailwind CSS, Framer Motion, and shadcn CLI registry support.</description>
       <pubDate>${pubDate}</pubDate>
       <category>Documentation</category>

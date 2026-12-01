@@ -7,7 +7,7 @@ import { Wrench, AlertCircle, HelpCircle, ChevronDown, ArrowUpRight } from "luci
 import { CodeBlock } from "./code-block";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "./section-header";
-import { siteConfig } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
 
 interface TroubleshootingSectionProps {
   className?: string;
@@ -35,7 +35,7 @@ export function TroubleshootingSection({
           subtitle="Quick fixes for common CLI errors"
           action={
             <Link
-              href={siteConfig.routes.INSTALLATION}
+              href={APP_ROUTES.INSTALLATION}
               className="text-[11px] text-[var(--theme-primary)] hover:underline font-medium inline-flex items-center gap-0.5"
             >
               <span>Guide</span>

@@ -21,4 +21,4 @@ export const COMPONENTS_LIST: ComponentListItem[] = [
 export {
   getComponentAddCommand as getAddCommand,
   getShadcnInitCommand as getInitCommand,
-} from "@/config/site";
+} from "@/config/registry";

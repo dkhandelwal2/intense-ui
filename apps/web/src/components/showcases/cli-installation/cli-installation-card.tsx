@@ -10,7 +10,7 @@ import {
   SectionHeader,
 } from "@/components/docs";
 import { Separator } from "@/components/ui/separator";
-import { getComponentAddCommand } from "@/config/site";
+import { getComponentAddCommand } from "@/config/registry";
 import type { CliInstallationCardProps } from "./types";
 
 export function CliInstallationCard({

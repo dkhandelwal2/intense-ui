@@ -1,5 +1,5 @@
 import { PackageManager } from "@/components/docs";
-import { NPM_LINKS } from "@/config/site";
+import { NPM_LINKS } from "@/config/links";
 import { DependencyItem } from "./types";
 import {
   NPM_PACKAGE_MAP,

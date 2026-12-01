@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { PanelLeftClose } from "lucide-react";
+import { APP_ROUTES } from "@/config/routes";
 
 interface SidebarHeaderProps {
   onClick?: () => void;
@@ -20,7 +21,7 @@ export function SidebarHeader({ onClick, onToggleCollapse }: SidebarHeaderProps)
     >
       <div className="flex items-center pt-1 w-full">
         <Link
-          href="/"
+          href={APP_ROUTES.HOME}
           onClick={onClick}
           className="flex items-center group cursor-pointer"
           title="Intense UI"

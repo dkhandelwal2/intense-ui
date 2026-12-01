@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Terminal, Check, Copy, Flame } from "lucide-react";
 import { toast } from "sonner";
-import { APP_ROUTES } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
 
 export function DocsHero() {
   const [copied, setCopied] = useState(false);

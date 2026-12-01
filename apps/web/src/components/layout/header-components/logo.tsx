@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { APP_ROUTES } from "@/config/routes";
 import { LogoProps } from "./types";
 
 /**
@@ -11,7 +12,7 @@ import { LogoProps } from "./types";
 export function Logo({ className, onClick }: LogoProps) {
   return (
     <Link
-      href="/"
+      href={APP_ROUTES.HOME}
       onClick={onClick}
       className={cn("flex items-center group shrink-0", className)}
       title="Intense UI"

@@ -4,12 +4,13 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ExpandingFooter } from "@/components/layout/expanding-footer";
+import { APP_ROUTES } from "@/config/routes";
 import { SidebarProvider } from "@/context";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isPreviewRevamp = pathname?.startsWith("/preview-revamp");
-  const isComponentDocs = pathname?.startsWith("/docs/components/");
+  const isComponentDocs = pathname?.startsWith(`${APP_ROUTES.COMPONENTS}/`);
   const isErrorPage = pathname === "/404" || pathname === "/500" || pathname === "/503";
 
   return (

@@ -1,4 +1,4 @@
-import { NPM_LINKS } from "@/config/site";
+import { NPM_LINKS } from "@/config/links";
 import { DependencyItem, DependencyMeta } from "./types";
 
 export const NPM_PACKAGE_MAP: Record<string, string> = {

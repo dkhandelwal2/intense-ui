@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { EXTERNAL_LINKS } from "@/config/site";
+import { EXTERNAL_LINKS } from "@/config/links";
 
 export type WeatherStatus = "idle" | "requesting" | "success" | "denied" | "error";
 

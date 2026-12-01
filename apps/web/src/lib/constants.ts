@@ -1,4 +1,7 @@
-export { APP_ROUTES, EXTERNAL_LINKS, REGISTRY_CONFIG, siteConfig } from "@/config/site";
+export { APP_ROUTES } from "@/config/routes";
+export { EXTERNAL_LINKS } from "@/config/links";
+export { REGISTRY_CONFIG } from "@/config/registry";
+export { siteConfig } from "@/config/site";
 
 export const PALETTE_COLORS = [
   "var(--theme-primary)",

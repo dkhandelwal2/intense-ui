@@ -1,3 +1,4 @@
+import { APP_ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { componentsConfig } from "@/config/components";
 
@@ -10,7 +11,7 @@ export async function GET() {
   const enabledComponents = componentsConfig.filter((c) => c.enabled);
 
   const componentLines = enabledComponents
-    .map((c) => `- [${c.name}](${baseUrl}/docs/components/${c.slug}): ${c.description}`)
+    .map((c) => `- [${c.name}](${baseUrl}${c.href}): ${c.description}`)
     .join("\n");
 
   const content = `# Intense UI
@@ -20,10 +21,10 @@ export async function GET() {
 Intense UI provides open-source, accessible, production-ready React and Tailwind CSS components engineered with natural spring physics (Framer Motion). Zero external runtime bloat, 100% strict TypeScript, and full shadcn/ui CLI compatibility.
 
 ## Core Documentation
-- [Introduction](${baseUrl}/docs): Overview of Intense UI philosophy, spring physics, and architecture.
-- [Installation Guide](${baseUrl}/docs/installation): Setting up Tailwind CSS, Framer Motion, and shadcn CLI in Next.js, Vite, or Remix.
-- [Components Gallery](${baseUrl}/docs/components): Complete visual catalog of interactive components with live interactive props and code generators.
-- [MCP Server](${baseUrl}/mcp): Model Context Protocol server (\`npx -y @intense-ui/mcp\`) for AI coding agents (Cursor, Windsurf, Claude) to search, inspect, and install components directly.
+- [Introduction](${baseUrl}${APP_ROUTES.DOCS}): Overview of Intense UI philosophy, spring physics, and architecture.
+- [Installation Guide](${baseUrl}${APP_ROUTES.INSTALLATION}): Setting up Tailwind CSS, Framer Motion, and shadcn CLI in Next.js, Vite, or Remix.
+- [Components Gallery](${baseUrl}${APP_ROUTES.COMPONENTS}): Complete visual catalog of interactive components with live interactive props and code generators.
+- [MCP Server](${baseUrl}${APP_ROUTES.MCP}): Model Context Protocol server (\`npx -y @intense-ui/mcp\`) for AI coding agents (Cursor, Windsurf, Claude) to search, inspect, and install components directly.
 
 ## Components Catalog
 ${componentLines}
@@ -59,10 +60,10 @@ npx -y @intense-ui/mcp
 - Component Registry Item: \`${baseUrl}/registry/<component-name>.json\`
 
 ## Ecosystem & Legal
-- [Sponsor Intense UI](${baseUrl}/sponsor): Back the open-source engineering of fluid spring physics on GitHub Sponsors.
+- [Sponsor Intense UI](${baseUrl}${APP_ROUTES.SPONSOR}): Back the open-source engineering of fluid spring physics on GitHub Sponsors.
 - [GitHub Repository](${siteConfig.links.github}): Open source repository under the permissive MIT License.
-- [Privacy Policy](${baseUrl}/privacy): Zero telemetry, zero tracking, and zero data collection commitments.
-- [Terms of Service](${baseUrl}/terms): Permissive MIT terms of service.
+- [Privacy Policy](${baseUrl}${APP_ROUTES.PRIVACY}): Zero telemetry, zero tracking, and zero data collection commitments.
+- [Terms of Service](${baseUrl}${APP_ROUTES.TERMS}): Permissive MIT terms of service.
 `;
 
   return new Response(content, {

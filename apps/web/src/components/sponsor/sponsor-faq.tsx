@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Mail, ArrowUpRight } from "lucide-react";
 import { SPONSOR_FAQS } from "@/config/sponsor";
-import { EXTERNAL_LINKS } from "@/config/site";
+import { EXTERNAL_LINKS } from "@/config/links";
 
 export function SponsorFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

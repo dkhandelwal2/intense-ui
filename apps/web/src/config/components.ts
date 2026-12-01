@@ -3,6 +3,7 @@
  * This file imports from the shared config so web app and registry stay in sync.
  */
 import registryConfig from "@registry-config";
+import { APP_ROUTES } from "./routes";
 
 export type ComponentConfig = {
   name: string;
@@ -21,7 +22,7 @@ export const componentsConfig: ComponentConfig[] = registryConfig.map((c) => {
   return {
     name: c.title,
     slug,
-    href: `/docs/components/${slug}`,
+    href: `${APP_ROUTES.COMPONENTS}/${slug}`,
     enabled: c.enabled,
     description: c.description,
   };

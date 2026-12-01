@@ -9,7 +9,8 @@ import { Switch } from "@/components/ui/switch";
 import { Barcode } from "@/components/ui/barcode";
 import { ProgressCircular } from "@/components/ui/progress";
 import { SignaturePad } from "@/components/ui/signature-pad";
-import { APP_ROUTES, SITE_URL } from "@/config/site";
+import { APP_ROUTES } from "@/config/routes";
+import { SITE_URL } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function DocsInteractiveBento() {
@@ -55,7 +56,7 @@ export function DocsInteractiveBento() {
             </div>
 
             <Link
-              href="/docs/components/signature-pad"
+              href={`${APP_ROUTES.COMPONENTS}/signature-pad`}
               className="p-2 rounded-xl text-zinc-400 hover:text-[var(--theme-primary)] hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               aria-label="View Signature Pad Docs"
             >
@@ -92,7 +93,7 @@ export function DocsInteractiveBento() {
             </div>
 
             <Link
-              href="/docs/components/switch"
+              href={`${APP_ROUTES.COMPONENTS}/switch`}
               className="p-2 rounded-xl text-zinc-400 hover:text-purple-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               aria-label="View Switch Docs"
             >
@@ -129,7 +130,7 @@ export function DocsInteractiveBento() {
             </div>
 
             <Link
-              href="/docs/components/slider"
+              href={`${APP_ROUTES.COMPONENTS}/slider`}
               className="p-2 rounded-xl text-zinc-400 hover:text-emerald-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               aria-label="View Slider Docs"
             >
@@ -176,7 +177,7 @@ export function DocsInteractiveBento() {
             </div>
 
             <Link
-              href="/docs/components/barcode"
+              href={`${APP_ROUTES.COMPONENTS}/barcode`}
               className="p-2 rounded-xl text-zinc-400 hover:text-blue-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               aria-label="View Barcode Docs"
             >
@@ -242,7 +243,7 @@ export function DocsInteractiveBento() {
             </div>
 
             <Link
-              href="/docs/components/accordion"
+              href={`${APP_ROUTES.COMPONENTS}/accordion`}
               className="p-2 rounded-xl text-zinc-400 hover:text-amber-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
               aria-label="View Accordion Docs"
             >

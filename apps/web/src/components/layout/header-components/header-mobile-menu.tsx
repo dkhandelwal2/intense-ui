@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { APP_ROUTES } from "@/config/routes";
+import { HEADER_CONFIG } from "@/config/header";
 import { siteConfig } from "@/config/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { GithubIcon, SparkleStarIcon } from "@/assets/icons";
@@ -54,7 +56,7 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
   }, [isOpen, onClose]);
 
   const isItemActive = (href: string, matchExact?: boolean) => {
-    if (href === "/") return pathname === "/";
+    if (href === APP_ROUTES.HOME) return pathname === APP_ROUTES.HOME;
     if (matchExact) return pathname === href;
     return pathname === href || pathname.startsWith(`${href}/`);
   };
@@ -86,7 +88,7 @@ export function HeaderMobileMenu({ isOpen, onClose }: HeaderMobileMenuProps) {
       {/* Centered navigation links: animated ONLY after overlay has finished opening */}
       <div className="flex-1 flex flex-col items-center justify-center w-full max-w-2xl mx-auto">
         <ul className="flex flex-col items-center gap-6 sm:gap-8 w-full list-none p-0 m-0">
-          {siteConfig.header.navItems.map((item, idx) => {
+          {HEADER_CONFIG.navItems.map((item, idx) => {
             const isActive = isItemActive(item.href, item.matchExact);
             return (
               <motion.li
