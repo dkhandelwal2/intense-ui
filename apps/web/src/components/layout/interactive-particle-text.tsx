@@ -42,7 +42,7 @@ export function InteractiveParticleText({
   const particlesRef = useRef<Particle[]>([]);
   const animationFrameRef = useRef<number | null>(null);
   const mouseRef = useRef({ x: -9999, y: -9999, radius: 120 });
-  const scrollProgressRef = useRef(0);
+  const dprRef = useRef(1);
   const [containerHeight, setContainerHeight] = React.useState(height);
   const { resolvedTheme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
@@ -52,16 +52,10 @@ export function InteractiveParticleText({
     offset: ["start end", "end end"],
   });
 
-  useEffect(() => {
-    if (shouldReduceMotion) {
-      scrollProgressRef.current = 1;
-      return;
-    }
-    scrollProgressRef.current = scrollYProgress.get();
-    return scrollYProgress.on("change", (latest) => {
-      scrollProgressRef.current = latest;
-    });
-  }, [scrollYProgress, shouldReduceMotion]);
+  const scrollYProgressRef = useRef(scrollYProgress);
+  scrollYProgressRef.current = scrollYProgress;
+  const reducedMotionRef = useRef(shouldReduceMotion);
+  reducedMotionRef.current = shouldReduceMotion;
 
   const initParticles = useCallback(() => {
     const canvas = canvasRef.current;
@@ -80,6 +74,7 @@ export function InteractiveParticleText({
     setContainerHeight(effectiveHeight);
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dprRef.current = dpr;
     canvas.width = width * dpr;
     canvas.height = effectiveHeight * dpr;
 
@@ -217,9 +212,8 @@ export function InteractiveParticleText({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
     const render = () => {
+      const dpr = dprRef.current;
       const width = canvas.width / dpr;
       const h = canvas.height / dpr;
 
@@ -231,7 +225,9 @@ export function InteractiveParticleText({
       const mouse = mouseRef.current;
       const mouseRadius = mouse.radius;
       const mouseRadiusSq = mouseRadius * mouseRadius;
-      const scrollProgress = scrollProgressRef.current;
+      const scrollProgress = reducedMotionRef.current
+        ? 1
+        : scrollYProgressRef.current.get();
 
       if (scrollProgress > 0.005) {
         const revealSpan = 0.4;
@@ -311,7 +307,7 @@ export function InteractiveParticleText({
     const rect = canvas.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = dprRef.current;
     const logicalWidth = canvas.width / dpr;
     const logicalHeight = canvas.height / dpr;
 
@@ -338,7 +334,7 @@ export function InteractiveParticleText({
     const rect = canvas.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = dprRef.current;
     const scaleX = (canvas.width / dpr) / rect.width;
     const scaleY = (canvas.height / dpr) / rect.height;
 
@@ -375,7 +371,7 @@ export function InteractiveParticleText({
     >
       <canvas
         ref={canvasRef}
-        className="block w-full max-w-full h-full pointer-events-none"
+        className="block w-full min-w-0 max-w-full h-full pointer-events-none"
         style={{
           height: containerHeight,
         }}
