@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SponsorView } from "@/components/layout/sponsor-view";
+import { SponsorView } from "@/components/sponsor/sponsor-view";
 
 export const metadata: Metadata = {
   title: "Sponsor - Intense UI",

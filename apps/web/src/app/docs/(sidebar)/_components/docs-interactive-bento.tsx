@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Barcode } from "@/components/ui/barcode";
 import { ProgressCircular } from "@/components/ui/progress";
 import { SignaturePad } from "@/components/ui/signature-pad";
-import { APP_ROUTES } from "@/config/site";
+import { APP_ROUTES, SITE_URL } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export function DocsInteractiveBento() {
@@ -214,7 +214,7 @@ export function DocsInteractiveBento() {
 
             <div className="w-full flex items-center justify-center overflow-hidden">
               <Barcode
-                value="https://intense-ui.com"
+                value={SITE_URL}
                 format={barcodeFormat}
                 size={barcodeFormat === "qr" ? 100 : undefined}
                 height={barcodeFormat === "qr" ? undefined : 36}

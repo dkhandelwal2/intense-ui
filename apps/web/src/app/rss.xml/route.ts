@@ -13,7 +13,7 @@ function escapeXml(unsafe: string): string {
 }
 
 export async function GET() {
-  const baseUrl = siteConfig.url || "https://intense-ui.com";
+  const baseUrl = siteConfig.url || "https://intense-ui.vercel.app";
   const pubDate = new Date().toUTCString();
 
   const enabledComponents = componentsConfig.filter((c) => c.enabled);

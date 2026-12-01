@@ -5,6 +5,7 @@ const ROOT_DIR = path.join(__dirname, '../../../');
 const COMPONENTS_DIR = path.join(ROOT_DIR, 'apps/web/src/components/ui');
 const ASSETS_DIR = path.join(ROOT_DIR, 'apps/web/src/assets/svg');
 const HOOKS_DIR = path.join(ROOT_DIR, 'apps/web/src/hooks');
+const CONFIG_DIR = path.join(ROOT_DIR, 'apps/web/src/config');
 const SYNC_DIR = path.join(__dirname, '../src/components');
 const SYNC_ASSETS_DIR = path.join(__dirname, '../src/assets/svg');
 const SYNC_HOOKS_DIR = path.join(__dirname, '../src/hooks');
@@ -133,7 +134,7 @@ function detectConfigDependencies(content) {
     const base = m[1];
     for (const ext of ['.ts', '.tsx']) {
       const fileName = base.endsWith(ext) ? base : base + ext;
-      if (fs.existsSync(path.join(ROOT_DIR, 'apps/web/src/config', fileName))) {
+      if (fs.existsSync(path.join(CONFIG_DIR, fileName))) {
         configs.add(fileName);
       }
     }
@@ -203,23 +204,56 @@ function syncAssets() {
   }
 }
 
-function syncHooks() {
-  if (!fs.existsSync(HOOKS_DIR)) return;
-  ensureDir(SYNC_HOOKS_DIR);
-  for (const file of fs.readdirSync(HOOKS_DIR)) {
-    if (file.endsWith('.ts') || file.endsWith('.tsx')) {
-      fs.writeFileSync(path.join(SYNC_HOOKS_DIR, file), fs.readFileSync(path.join(HOOKS_DIR, file)));
+function resolveTransitiveDependencies(compAssetFiles, compConfigFiles, compHookFiles) {
+  const scannedHooks = new Set();
+  const scannedConfigs = new Set();
+  let changed = true;
+
+  const scanFile = (filePath) => {
+    if (!fs.existsSync(filePath)) return;
+    const content = fs.readFileSync(filePath, 'utf8');
+    detectAssetDependencies(content).forEach((af) => compAssetFiles.add(af));
+    detectConfigDependencies(content).forEach((cf) => {
+      if (!compConfigFiles.has(cf)) changed = true;
+      compConfigFiles.add(cf);
+    });
+    detectHookDependencies(content).forEach((hf) => {
+      if (!compHookFiles.has(hf)) changed = true;
+      compHookFiles.add(hf);
+    });
+  };
+
+  while (changed) {
+    changed = false;
+
+    for (const hf of Array.from(compHookFiles)) {
+      if (scannedHooks.has(hf)) continue;
+      scannedHooks.add(hf);
+      scanFile(path.join(HOOKS_DIR, hf));
+    }
+
+    for (const cf of Array.from(compConfigFiles)) {
+      if (scannedConfigs.has(cf)) continue;
+      scannedConfigs.add(cf);
+      scanFile(path.join(CONFIG_DIR, cf));
     }
   }
 }
 
-function syncConfigs() {
-  const configDir = path.join(ROOT_DIR, 'apps/web/src/config');
-  if (!fs.existsSync(configDir)) return;
-  ensureDir(REGISTRY_CONFIG_DIR);
-  for (const file of fs.readdirSync(configDir)) {
-    if (file.endsWith('.ts') || file.endsWith('.tsx')) {
-      fs.writeFileSync(path.join(REGISTRY_CONFIG_DIR, file), fs.readFileSync(path.join(configDir, file)));
+function syncSelectedFiles(sourceDir, targetDir, requiredFiles) {
+  ensureDir(targetDir);
+
+  for (const existing of fs.readdirSync(targetDir)) {
+    if ((existing.endsWith('.ts') || existing.endsWith('.tsx')) && !requiredFiles.has(existing)) {
+      try { fs.unlinkSync(path.join(targetDir, existing)); } catch {}
+    }
+  }
+
+  if (!fs.existsSync(sourceDir)) return;
+  for (const file of requiredFiles) {
+    const srcPath = path.join(sourceDir, file);
+    if (fs.existsSync(srcPath)) {
+      fs.writeFileSync(path.join(targetDir, file), fs.readFileSync(srcPath));
     }
   }
 }
@@ -233,9 +267,9 @@ function buildRegistry() {
   ensureDir(path.join(DIST_DIR, 'components'));
   ensureDir(SYNC_DIR);
   syncAssets();
-  syncHooks();
-  syncConfigs();
 
+  const allRequiredHooks = new Set();
+  const allRequiredConfigs = new Set();
   const registryIndex = [];
 
   for (const comp of available) {
@@ -284,6 +318,10 @@ function buildRegistry() {
       indexFiles.push({ path: `packages/registry/src/components/${comp.name}.tsx`, type: 'registry:file', target: `components/ui/${comp.name}.tsx` });
     }
 
+    resolveTransitiveDependencies(compAssetFiles, compConfigFiles, compHookFiles);
+    compConfigFiles.forEach((cf) => allRequiredConfigs.add(cf));
+    compHookFiles.forEach((hf) => allRequiredHooks.add(hf));
+
     for (const af of compAssetFiles) {
       const assetContent = fs.readFileSync(path.join(ASSETS_DIR, af), 'utf8');
       files.push({ name: `assets/svg/${af}`, content: assetContent, target: `assets/svg/${af}` });
@@ -291,8 +329,9 @@ function buildRegistry() {
     }
 
     for (const cf of compConfigFiles) {
-      if (fs.existsSync(path.join(REGISTRY_CONFIG_DIR, cf))) {
-        const configContent = fs.readFileSync(path.join(REGISTRY_CONFIG_DIR, cf), 'utf8');
+      const configPath = path.join(CONFIG_DIR, cf);
+      if (fs.existsSync(configPath)) {
+        const configContent = fs.readFileSync(configPath, 'utf8');
         files.push({ name: `config/${cf}`, content: configContent, target: `config/${cf}` });
         indexFiles.push({ path: `packages/registry/src/config/${cf}`, type: 'registry:file', target: `config/${cf}` });
       }
@@ -328,6 +367,9 @@ function buildRegistry() {
       files: indexFiles,
     });
   }
+
+  syncSelectedFiles(HOOKS_DIR, SYNC_HOOKS_DIR, allRequiredHooks);
+  syncSelectedFiles(CONFIG_DIR, REGISTRY_CONFIG_DIR, allRequiredConfigs);
 
   const registryJsonContent = JSON.stringify({
     $schema: registryMeta.schema.registry,
