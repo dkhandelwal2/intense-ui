@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useCallback } from "react";
 import { useTheme } from "next-themes";
+import { useScroll, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface Particle {
@@ -14,6 +15,7 @@ interface Particle {
   size: number;
   color: string;
   activeColor: string;
+  revealOffset: number;
 }
 
 interface InteractiveParticleTextProps {
@@ -40,8 +42,26 @@ export function InteractiveParticleText({
   const particlesRef = useRef<Particle[]>([]);
   const animationFrameRef = useRef<number | null>(null);
   const mouseRef = useRef({ x: -9999, y: -9999, radius: 120 });
+  const scrollProgressRef = useRef(0);
   const [containerHeight, setContainerHeight] = React.useState(height);
   const { resolvedTheme } = useTheme();
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end end"],
+  });
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      scrollProgressRef.current = 1;
+      return;
+    }
+    scrollProgressRef.current = scrollYProgress.get();
+    return scrollYProgress.on("change", (latest) => {
+      scrollProgressRef.current = latest;
+    });
+  }, [scrollYProgress, shouldReduceMotion]);
 
   const initParticles = useCallback(() => {
     const canvas = canvasRef.current;
@@ -135,9 +155,13 @@ export function InteractiveParticleText({
         const alpha = data[index + 3];
 
         if (alpha > alphaThreshold) {
+          const normX = width > 0 ? x / width : 0;
+          const jitter = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
+          const revealOffset = Math.min(0.6, normX * 0.42 + jitter * 0.18);
+
           newParticles.push({
             x,
-            y,
+            y: y + 28,
             originX: x,
             originY: y,
             vx: 0,
@@ -145,6 +169,7 @@ export function InteractiveParticleText({
             size: particleSize,
             color: restingColor,
             activeColor: accentColor,
+            revealOffset,
           });
         }
       }
@@ -206,45 +231,63 @@ export function InteractiveParticleText({
       const mouse = mouseRef.current;
       const mouseRadius = mouse.radius;
       const mouseRadiusSq = mouseRadius * mouseRadius;
+      const scrollProgress = scrollProgressRef.current;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      if (scrollProgress > 0.005) {
+        const revealSpan = 0.4;
 
-        // 1. Mouse Repulsion Physics (centered directly on cursor with zero offset)
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const distSq = dx * dx + dy * dy;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const raw = Math.min(1, Math.max(0, (scrollProgress - p.revealOffset) / revealSpan));
+          const eased = raw * raw * (3 - 2 * raw);
 
-        let isExcited = false;
+          if (eased <= 0.01) {
+            p.x = p.originX;
+            p.y = p.originY + 28;
+            p.vx = 0;
+            p.vy = 0;
+            continue;
+          }
 
-        if (distSq < mouseRadiusSq && distSq > 0) {
-          const dist = Math.sqrt(distSq);
-          const force = (mouseRadius - dist) / mouseRadius;
-          const angle = Math.atan2(dy, dx);
-          p.vx -= Math.cos(angle) * force * 6.5;
-          p.vy -= Math.sin(angle) * force * 6.5;
-          isExcited = true;
+          // 1. Mouse Repulsion Physics (centered directly on cursor with zero offset)
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const distSq = dx * dx + dy * dy;
+
+          let isExcited = false;
+
+          if (distSq < mouseRadiusSq && distSq > 0) {
+            const dist = Math.sqrt(distSq);
+            const force = (mouseRadius - dist) / mouseRadius;
+            const angle = Math.atan2(dy, dx);
+            p.vx -= Math.cos(angle) * force * 6.5;
+            p.vy -= Math.sin(angle) * force * 6.5;
+            isExcited = true;
+          }
+
+          // 2. Scroll-linked target Y + Spring Hooke's Law Return
+          const targetY = p.originY + (1 - eased) * 28;
+          const springX = (p.originX - p.x) * 0.12;
+          const springY = (targetY - p.y) * 0.12;
+
+          p.vx = (p.vx + springX) * 0.78;
+          p.vy = (p.vy + springY) * 0.78;
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // 3. Render pixel square with scroll-driven opacity & scale
+          const displacement =
+            Math.abs(p.x - p.originX) + Math.abs(p.y - targetY);
+          const renderSize = p.size * (0.45 + 0.55 * eased);
+          ctx.globalAlpha = eased;
+          ctx.fillStyle = isExcited
+            ? "#FF0084"
+            : displacement > 3
+            ? "rgba(255, 0, 132, 0.85)"
+            : p.color;
+          ctx.fillRect(p.x, p.y, renderSize, renderSize);
         }
-
-        // 2. Spring Hooke's Law Return to Origin (Crisp real-time recovery without trailing lag)
-        const springX = (p.originX - p.x) * 0.12;
-        const springY = (p.originY - p.y) * 0.12;
-
-        p.vx = (p.vx + springX) * 0.78;
-        p.vy = (p.vy + springY) * 0.78;
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // 3. Render pixel square with smooth color & alpha transition
-        const displacement =
-          Math.abs(p.x - p.originX) + Math.abs(p.y - p.originY);
-        ctx.fillStyle = isExcited
-          ? "#FF0084"
-          : displacement > 3
-          ? "rgba(255, 0, 132, 0.85)"
-          : p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
       }
 
       ctx.restore();

@@ -127,8 +127,8 @@ export function SponsorTierCard({
         <div className="flex items-center justify-between gap-2">
           <span
             className={`text-[10px] font-mono font-bold tracking-[0.16em] uppercase inline-flex items-center gap-1.5 ${tier.highlight
-                ? "text-amber-600 dark:text-amber-400"
-                : "text-zinc-500 dark:text-zinc-400"
+              ? "text-amber-600 dark:text-amber-400"
+              : "text-zinc-500 dark:text-zinc-400"
               }`}
           >
             {tier.highlight && <Sparkles className="w-3 h-3 shrink-0" />}
@@ -177,8 +177,8 @@ export function SponsorTierCard({
         {/* Live Brand Preview / Placement Slot (Solid 1px Hairline Plate) */}
         <div
           className={`p-3 rounded-xl border transition-colors ${hasBrandPreview
-              ? meta.previewAccentClass
-              : "border-zinc-200/80 dark:border-white/[0.08] bg-zinc-100/70 dark:bg-white/[0.03]"
+            ? meta.previewAccentClass
+            : "border-zinc-200/80 dark:border-white/[0.08] bg-zinc-100/70 dark:bg-white/[0.03]"
             }`}
         >
           {hasBrandPreview ? (
@@ -186,8 +186,8 @@ export function SponsorTierCard({
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
                   className={`h-7 w-7 rounded-lg text-[10px] font-mono font-black flex items-center justify-center shrink-0 ${brandLogo
-                      ? "bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/15 shadow-xs"
-                      : meta.emblemClass
+                    ? "bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/15 shadow-xs"
+                    : meta.emblemClass
                     }`}
                 >
                   {brandLogo ?? initials}
@@ -210,7 +210,7 @@ export function SponsorTierCard({
           ) : (
             <div className="flex items-center gap-2 text-[11px]">
               <Layers className={`w-3.5 h-3.5 shrink-0 ${meta.checkClass}`} />
-              <span className="font-mono text-zinc-600 dark:text-zinc-300 truncate">
+              <span className="font-mono text-zinc-600 dark:text-zinc-300">
                 {tier.hasLogoPlacement
                   ? tier.logoPlacementDetails
                   : "Directory Crest • GitHub Badge • Discord Role"}

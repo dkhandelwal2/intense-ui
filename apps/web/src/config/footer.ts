@@ -18,9 +18,15 @@ export interface FooterSocialLink {
   readonly type: "x" | "github";
 }
 
+export interface FooterOriginConfig {
+  readonly prefix: string;
+  readonly highlight: string;
+  readonly suffix: string;
+}
+
 export interface FooterBrandConfig {
   readonly badge?: string;
-  readonly origin: string;
+  readonly origin: FooterOriginConfig;
   readonly description: string;
   readonly email?: string;
 }
@@ -33,6 +39,7 @@ export interface FooterWordmarkConfig {
 export interface FooterConfig {
   readonly brand: FooterBrandConfig;
   readonly navigation: readonly FooterSection[];
+  readonly resources: readonly FooterLink[];
   readonly copyright: string;
   readonly socials: readonly FooterSocialLink[];
   readonly wordmark: FooterWordmarkConfig;
@@ -40,7 +47,11 @@ export interface FooterConfig {
 
 export const FOOTER_CONFIG: FooterConfig = {
   brand: {
-    origin: "Made with ❤️ from INDIA",
+    origin: {
+      prefix: "Made with",
+      highlight: "❤️",
+      suffix: "from INDIA",
+    },
     description:
       "Fluid spring physics, zero bloat, and enterprise-grade craftsmanship. Accessible React & Tailwind components engineered to feel alive.",
   },
@@ -62,15 +73,6 @@ export const FOOTER_CONFIG: FooterConfig = {
       ],
     },
     {
-      title: "Resources",
-      links: [
-        { label: "LLMs / AI Context", href: APP_ROUTES.LLMS, isExternal: true },
-        { label: "RSS Feed", href: APP_ROUTES.RSS, isExternal: true },
-        { label: "Sitemap", href: APP_ROUTES.SITEMAP, isExternal: true },
-        { label: "Robots Directives", href: APP_ROUTES.ROBOTS, isExternal: true },
-      ],
-    },
-    {
       title: "Legal",
       links: [
         { label: "Privacy Policy", href: APP_ROUTES.PRIVACY },
@@ -78,9 +80,15 @@ export const FOOTER_CONFIG: FooterConfig = {
       ],
     },
   ],
+  resources: [
+    { label: "LLMs / AI Context", href: APP_ROUTES.LLMS, isExternal: true },
+    { label: "RSS Feed", href: APP_ROUTES.RSS, isExternal: true },
+    { label: "Sitemap", href: APP_ROUTES.SITEMAP, isExternal: true },
+    { label: "Robots Directives", href: APP_ROUTES.ROBOTS, isExternal: true },
+  ],
   copyright: `© ${new Date().getFullYear()} Intense UI. All rights reserved.`,
   socials: [
-    { label: "X (Twitter)", href: EXTERNAL_LINKS.X, type: "x" },
+    { label: "Twitter/X", href: EXTERNAL_LINKS.X, type: "x" },
     { label: "GitHub", href: EXTERNAL_LINKS.GITHUB, type: "github" },
   ],
   wordmark: {

@@ -7,6 +7,18 @@ interface AnimatedPriceProps {
   readonly className?: string;
 }
 
+function FormattedPriceText({ value }: { readonly value: string }) {
+  const match = /^(.*?)(\.\d+)$/.exec(value);
+  if (!match) return <>{value}</>;
+
+  return (
+    <>
+      <span>{match[1]}</span>
+      <span className="text-[0.5em] font-bold opacity-65">{match[2]}</span>
+    </>
+  );
+}
+
 /**
  * Spring-animated price display that slides cleanly on currency or cadence changes.
  */
@@ -14,7 +26,11 @@ export function AnimatedPrice({ value, className = "" }: AnimatedPriceProps) {
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
-    return <span className={`tabular-nums ${className}`}>{value}</span>;
+    return (
+      <span className={`tabular-nums ${className}`}>
+        <FormattedPriceText value={value} />
+      </span>
+    );
   }
 
   return (
@@ -33,7 +49,7 @@ export function AnimatedPrice({ value, className = "" }: AnimatedPriceProps) {
           }}
           className={`inline-block tabular-nums ${className}`}
         >
-          {value}
+          <FormattedPriceText value={value} />
         </motion.span>
       </AnimatePresence>
     </span>

@@ -17,35 +17,42 @@ export function SponsorHeader({ onBecomeSponsor }: SponsorHeaderProps) {
   const { ref, spotlightProps } = useSpotlight<HTMLElement>();
   const activeComponentCount = componentsConfig.filter((c) => c.enabled).length;
 
-  const metrics = [
-    {
-      label: "MONTHLY PAGEVIEWS",
-      value: SPONSOR_STATS_CONFIG.monthlyPageviews,
-      detail: "Vercel Analytics",
-    },
-    {
-      label: "GITHUB STARS",
-      value: isLoading ? "..." : `${stars ?? 1}`,
-      detail: "Live API",
-      isLive: true,
-    },
-    {
-      label: "COMPONENTS",
-      value: `${activeComponentCount}+`,
-      detail: "MIT Open Source",
-    },
-    {
-      label: "UPTIME & LICENSE",
-      value: "100% Free",
-      detail: "Zero Paywalls",
-    },
-  ];
+  const metrics: {
+    label: string;
+    value: string;
+    subValue?: string;
+    detail: string;
+    isLive?: boolean;
+  }[] = [
+      {
+        label: "MONTHLY PAGEVIEWS",
+        value: SPONSOR_STATS_CONFIG.monthlyPageviews,
+        detail: "Vercel Analytics",
+      },
+      {
+        label: "GITHUB STARS",
+        value: isLoading ? "..." : `${stars ?? 1}`,
+        detail: "Live API",
+        isLive: true,
+      },
+      {
+        label: "COMPONENTS",
+        value: `${activeComponentCount}+`,
+        detail: "MIT Open Source",
+      },
+      {
+        label: "UPTIME & LICENSE",
+        value: "100%",
+        subValue: "Free",
+        detail: "Zero Paywalls",
+      },
+    ];
 
   return (
     <section
       ref={ref}
       {...spotlightProps}
-      className="group/hero relative w-full rounded-[28px] border border-zinc-200 dark:border-white/[0.1] bg-white/90 dark:bg-zinc-950/90 shadow-xl shadow-black/[0.04] dark:shadow-[0_24px_80px_-20px_rgba(0,0,0,0.9)]"
+      className="group/hero relative w-full rounded-[16px] sm:rounded-[28px] border border-zinc-200 dark:border-white/[0.1] bg-white/90 dark:bg-zinc-950/90 shadow-xl shadow-black/[0.04] dark:shadow-[0_24px_80px_-20px_rgba(0,0,0,0.9)]"
     >
       {/* Clipped Interior Effects */}
       <div className="relative overflow-hidden rounded-[27px]">
@@ -124,7 +131,7 @@ export function SponsorHeader({ onBecomeSponsor }: SponsorHeaderProps) {
             </button>
 
             <a
-              href="https://github.com/sponsors/dkhandelwal2"
+              href={EXTERNAL_LINKS.GITHUB}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-3 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-white/70 dark:bg-zinc-900/70 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[var(--theme-primary)]/50 hover:text-zinc-950 dark:hover:text-white transition-colors inline-flex items-center gap-1.5"
@@ -143,29 +150,27 @@ export function SponsorHeader({ onBecomeSponsor }: SponsorHeaderProps) {
         </div>
 
         {/* Integrated Architectural Hairline Telemetry Strip */}
-        <div className="relative z-10 border-t border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/70 dark:bg-zinc-900/40 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-zinc-200/80 dark:divide-white/[0.08]">
+        <div className="relative z-10 border-t border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/70 dark:bg-zinc-900/40 grid grid-cols-2 lg:grid-cols-4 border-zinc-200/80 dark:border-white/[0.08]">
           {metrics.map((metric, idx) => (
             <div
               key={metric.label}
-              className={`px-6 py-5 flex flex-col justify-between gap-1.5 transition-colors hover:bg-zinc-100/70 dark:hover:bg-white/[0.02] ${idx % 2 === 1 ? "border-l border-zinc-200/80 dark:border-white/[0.08] lg:border-l-0" : ""
-                }`}
+              className={`px-4 sm:px-6 py-4 sm:py-5 flex flex-col justify-between gap-1.5 transition-colors hover:bg-zinc-100/70 dark:hover:bg-white/[0.02] border-zinc-200/80 dark:border-white/[0.08] ${idx % 2 === 1 ? "border-l" : ""} ${idx > 0 ? "lg:border-l" : ""} ${idx >= 2 ? "border-t lg:border-t-0" : ""}`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono font-bold tracking-[0.16em] text-zinc-500 dark:text-zinc-400 uppercase">
+                <span className="text-[10px] font-mono font-bold tracking-[0.14em] sm:tracking-[0.16em] text-zinc-500 dark:text-zinc-400 uppercase">
                   {metric.label}
                 </span>
-                {metric.isLive && (
-                  <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    LIVE
-                  </span>
-                )}
               </div>
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-2xl sm:text-3xl font-black tracking-tight text-zinc-950 dark:text-white tabular-nums">
+              <div className="flex flex-col sm:flex-row items-baseline justify-between gap-x-2 gap-y-0.5">
+                <span className="text-xl sm:text-2xl xl:text-3xl font-black tracking-tight text-zinc-950 dark:text-white tabular-nums whitespace-nowrap">
                   {metric.value}
+                  {metric.subValue && (
+                    <span className="ml-1 text-xs sm:text-sm font-bold text-zinc-500 dark:text-zinc-400">
+                      {metric.subValue}
+                    </span>
+                  )}
                 </span>
-                <span className="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
+                <span className="text-[10px] sm:text-[11px] font-mono text-zinc-400 dark:text-zinc-500 whitespace-nowrap">
                   {metric.detail}
                 </span>
               </div>

@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
+import { EXTERNAL_LINKS } from "@/config/links";
 
 export type LegalDocType = "privacy" | "terms";
 
@@ -207,7 +208,7 @@ export function LegalComingSoon({ type }: LegalComingSoonProps) {
           </Link>
 
           <a
-            href="mailto:intenseui.official@gmail.com"
+            href={EXTERNAL_LINKS.MAILTO}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[var(--theme-primary)] hover:border-[var(--theme-primary)]/50 transition-all shadow-xs cursor-pointer"
           >
             <Mail className="w-4 h-4" />

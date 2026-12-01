@@ -47,8 +47,8 @@ export function SponsorControls({
             type="button"
             onClick={() => onBillingCycleChange("monthly")}
             className={`relative z-10 flex-1 lg:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer select-none ${billingCycle === "monthly"
-                ? "text-zinc-950 dark:text-white"
-                : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+              ? "text-zinc-950 dark:text-white"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
               }`}
           >
             {billingCycle === "monthly" && (
@@ -65,8 +65,8 @@ export function SponsorControls({
             type="button"
             onClick={() => onBillingCycleChange("yearly")}
             className={`relative z-10 flex-1 lg:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer select-none inline-flex items-center justify-center gap-1.5 ${billingCycle === "yearly"
-                ? "text-zinc-950 dark:text-white"
-                : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+              ? "text-zinc-950 dark:text-white"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
               }`}
           >
             {billingCycle === "yearly" && (
@@ -84,8 +84,8 @@ export function SponsorControls({
         </div>
 
         {/* 2. Live Brand Preview Input + Presets */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-1 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/[0.08] flex-1 max-w-full lg:max-w-md mx-auto w-full">
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-1.5 sm:py-1 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/[0.08] flex-1 max-w-full lg:max-w-lg mx-auto w-full min-w-0">
+          <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
             <Sparkles className="w-3.5 h-3.5 text-[var(--theme-primary)] shrink-0" />
             <input
               type="text"
@@ -94,7 +94,7 @@ export function SponsorControls({
               maxLength={22}
               aria-label="Preview your brand on the podium"
               placeholder="Try your brand on podium..."
-              className="w-full min-w-[120px] bg-transparent text-xs font-medium text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none py-1"
+              className="w-full min-w-0 bg-transparent text-xs font-medium text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none py-1"
             />
             {trimmedBrand.length > 0 && (
               <button
@@ -108,7 +108,7 @@ export function SponsorControls({
             )}
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 shrink-0">
             {BRAND_PRESETS.map((preset) => {
               const isActive = trimmedBrand.toLowerCase() === preset.toLowerCase();
               const presetLogo = getSponsorBrandLogo(preset, "w-3 h-3 shrink-0");
@@ -118,8 +118,8 @@ export function SponsorControls({
                   type="button"
                   onClick={() => onPreviewBrandChange(isActive ? "" : preset)}
                   className={`px-2 py-1 rounded-md text-[10px] font-mono font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${isActive
-                      ? "bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-xs"
-                      : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+                    ? "bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-xs"
+                    : "bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
                     }`}
                 >
                   {presetLogo}
