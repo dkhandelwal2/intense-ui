@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   motion,
   useReducedMotion,
@@ -109,7 +110,16 @@ function SocialButton({ social }: { readonly social: FooterSocialLink }) {
 
 export function ExpandingFooter() {
   const footerRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const syncScroll = () => setHasScrolled(window.scrollY > 24);
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => window.removeEventListener("scroll", syncScroll);
+  }, [pathname]);
 
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -118,6 +128,7 @@ export function ExpandingFooter() {
 
   const circleScale = useTransform(scrollYProgress, [0, 1], [0.5, 10]);
   const cardScale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
+  const backdropBlurOpacity = useTransform(scrollYProgress, [0.05, 0.6], [0, 1]);
 
   const primaryNavLinks = FOOTER_CONFIG.navigation
     .filter((section) => section.title !== "Legal")
@@ -135,6 +146,15 @@ export function ExpandingFooter() {
       ref={footerRef}
       className="relative z-10 w-full p-2.5 sm:p-5 overflow-visible select-none"
     >
+      {/* Subtle depth-of-field blur over <main> only once footer scrolls into view */}
+      {!shouldReduceMotion && hasScrolled && (
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: backdropBlurOpacity }}
+          className="pointer-events-none fixed inset-0 -z-20 backdrop-blur-[6px]"
+        />
+      )}
+
       {/* Expanding Theme Circle Backdrop (scroll reveal) */}
       <motion.div
         aria-hidden="true"
