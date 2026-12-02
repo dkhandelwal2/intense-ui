@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import {
   Sparkles,
   Zap,
@@ -21,6 +28,8 @@ export function DocsHolodeckStage() {
   const cooldownRef = useRef(false);
   const activeChapterRef = useRef<0 | 1 | 2 | 3>(0);
   const strokeTextRef = useRef<HTMLSpanElement>(null);
+  const chapterListRef = useRef<HTMLDivElement>(null);
+  const chapterTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const lastSliderRef = useRef(30);
   const lastSwitchRef = useRef(false);
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -50,6 +59,18 @@ export function DocsHolodeckStage() {
   const [activeChapter, setActiveChapter] = useState<0 | 1 | 2 | 3>(0);
   const [tactileSliderVal, setTactileSliderVal] = useState(30);
   const [hapticSwitch, setHapticSwitch] = useState(false);
+
+  useEffect(() => {
+    const list = chapterListRef.current;
+    const btn = chapterTabRefs.current[activeChapter];
+    if (!list || !btn || list.scrollWidth <= list.clientWidth) return;
+
+    const targetLeft = btn.offsetLeft - (list.clientWidth - btn.offsetWidth) / 2;
+    list.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: shouldReduceMotion ? "auto" : "smooth",
+    });
+  }, [activeChapter, shouldReduceMotion]);
 
   // Step-Lock Controller: arrests high-velocity trackpad flings so each holodeck chapter locks sequentially
   useEffect(() => {
@@ -207,26 +228,29 @@ export function DocsHolodeckStage() {
 
           {/* Titanium Header Bar */}
           <div>
-            <div className="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-3 mb-6">
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                <span className="ml-2 font-mono text-xs text-zinc-400">
+            <div className="flex items-center justify-between gap-2 border-b border-zinc-200/60 dark:border-zinc-800/60 pb-3 mb-5 sm:mb-6">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/80 shrink-0" />
+                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500/80 shrink-0" />
+                <span className="ml-1 sm:ml-2 font-mono text-[11px] sm:text-xs text-zinc-400 truncate">
                   spatial-holodeck.matrix
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-mono text-[11px] font-bold border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-mono text-[10px] sm:text-[11px] font-bold border border-emerald-500/20 whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
                   60+ FPS Real-Time
                 </span>
               </div>
             </div>
 
             {/* Quick Chapter Pill Controller */}
-            <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 overflow-x-auto hide-scrollbar mb-6 w-full sm:w-auto">
+            <div
+              ref={chapterListRef}
+              className="flex items-center justify-between sm:justify-start gap-1 sm:gap-1.5 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 overflow-x-auto hide-scrollbar mb-6 w-full sm:w-auto"
+            >
               {[
                 { label: "01. Laser Signature", short: "01. Laser", id: 0 as const },
                 { label: "02. 3D Spatial Grid", short: "02. 3D Grid", id: 1 as const },
@@ -235,17 +259,27 @@ export function DocsHolodeckStage() {
               ].map((ch) => (
                 <button
                   key={ch.id}
+                  ref={(el) => {
+                    chapterTabRefs.current[ch.id] = el;
+                  }}
                   type="button"
                   onClick={() => scrollToChapter(ch.id)}
                   className={cn(
-                    "px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-all shrink-0 cursor-pointer",
+                    "relative px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-colors shrink-0 cursor-pointer whitespace-nowrap",
                     activeChapter === ch.id
-                      ? "bg-[var(--theme-primary)] text-white shadow-md shadow-[var(--theme-primary)]/20"
+                      ? "text-white"
                       : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
                   )}
                 >
-                  <span className="hidden lg:inline">{ch.label}</span>
-                  <span className="lg:hidden">{ch.short}</span>
+                  {activeChapter === ch.id && (
+                    <motion.span
+                      layoutId={shouldReduceMotion ? undefined : "holodeck-chapter-pill"}
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-[var(--theme-primary)] shadow-md shadow-[var(--theme-primary)]/20"
+                    />
+                  )}
+                  <span className="relative z-10 hidden lg:inline">{ch.label}</span>
+                  <span className="relative z-10 lg:hidden">{ch.short}</span>
                 </button>
               ))}
             </div>
@@ -253,6 +287,14 @@ export function DocsHolodeckStage() {
 
           {/* ACTIVE CHAPTER STAGE VIEWPORT */}
           <div className="flex-1 min-h-0 flex flex-col justify-center my-auto">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeChapter}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.99 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              >
             {/* CHAPTER 0: LASER VECTOR SIGNATURE */}
             {activeChapter === 0 && (
               <div className="space-y-4">
@@ -399,12 +441,12 @@ export function DocsHolodeckStage() {
             {/* CHAPTER 3: CLI CODE EXTRUSION */}
             {activeChapter === 3 && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono text-blue-500 font-bold flex items-center gap-2">
-                    <Terminal className="w-4 h-4" />
-                    Chapter 04: One-Command Registry CLI Extrusion
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-mono text-blue-500 font-bold flex items-center gap-2 min-w-0">
+                    <Terminal className="w-4 h-4 shrink-0" />
+                    <span>Chapter 04: One-Command Registry CLI Extrusion</span>
                   </span>
-                  <span className="text-xs font-mono font-bold text-emerald-500">
+                  <span className="text-xs font-mono font-bold text-emerald-500 whitespace-nowrap shrink-0">
                     Ready to Deploy
                   </span>
                 </div>
@@ -422,15 +464,17 @@ export function DocsHolodeckStage() {
                 </div>
               </div>
             )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Bottom Stage Progress Indicator */}
-          <div className="pt-4 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between text-xs font-mono text-zinc-500">
-            <span className="flex items-center gap-2">
-              <ArrowDown className="w-3.5 h-3.5 text-[var(--theme-primary)] animate-bounce" />
+          <div className="pt-4 border-t border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-3 text-xs font-mono text-zinc-500">
+            <span className="flex items-center gap-2 min-w-0">
+              <ArrowDown className="w-3.5 h-3.5 text-[var(--theme-primary)] animate-bounce shrink-0" />
               <span>Scroll down to continue kinetic journey</span>
             </span>
-            <span className="font-bold text-[var(--theme-primary)]">
+            <span className="font-bold text-[var(--theme-primary)] whitespace-nowrap shrink-0">
               Chapter {activeChapter + 1} of 4
             </span>
           </div>

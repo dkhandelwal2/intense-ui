@@ -27,12 +27,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     offset: ["end end", "end start"],
   });
 
-  const mainBlur = useTransform(
-    mainExitProgress,
-    [0, 0.55],
-    ["blur(0px)", "blur(5px)"]
-  );
-  const mainOpacity = useTransform(mainExitProgress, [0, 0.55], [1, 0.78]);
+  const mainOpacity = useTransform(mainExitProgress, [0, 0.55], [1, 0.65]);
+  const mainBackdropOpacity = useTransform(mainExitProgress, [0, 0.55], [0, 1]);
 
   return (
     <SidebarProvider>
@@ -54,12 +50,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             style={
               shouldReduceMotion || isErrorPage
                 ? undefined
-                : { filter: mainBlur, opacity: mainOpacity }
+                : { opacity: mainOpacity }
             }
-            className={`flex-1 ${!isErrorPage ? "pt-20 z-1" : ""}`}
+            className={`relative flex-1 ${!isErrorPage ? "pt-20 z-1" : ""}`}
           >
             {children}
           </motion.main>
+          {!shouldReduceMotion && !isErrorPage && (
+            <motion.div
+              aria-hidden="true"
+              style={{ opacity: mainBackdropOpacity }}
+              className="pointer-events-none fixed inset-0 z-[5] backdrop-blur-[6px]"
+            />
+          )}
           {!isPreviewRevamp && !isComponentDocs && !isErrorPage && <ExpandingFooter />}
         </div>
       )}

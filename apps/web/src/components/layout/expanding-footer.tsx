@@ -25,7 +25,7 @@ function FooterLegalLink({ link }: { readonly link: FooterLink }) {
 
   if (link.isExternal) {
     return (
-      <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={`${cls} font-mono text-xs`}>
         {link.label}
       </a>
     );
@@ -244,7 +244,7 @@ export function ExpandingFooter() {
             </div>
 
             <div className="lg:col-span-3 order-1 lg:order-2 lg:text-right pb-1 lg:pb-6">
-              <p className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs font-mono font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
                 {FOOTER_CONFIG.copyright}
               </p>
             </div>

@@ -142,8 +142,8 @@ export function InteractiveParticleText({
     // and lower alpha cutoff (40) so scaled-down letterforms (like 'S', 'N', 'U') remain completely solid and never break apart
     const isSmallPhone = width < 440;
     const isMobile = width < 640;
-    const step = isSmallPhone ? 2 : isMobile ? 2.5 : 3.5;
-    const particleSize = isSmallPhone ? 1.8 : isMobile ? 2.2 : 3;
+    const step = isSmallPhone ? 2 : isMobile ? 2.5 : 4;
+    const particleSize = isSmallPhone ? 1.8 : isMobile ? 2.2 : 3.4;
     const alphaThreshold = isMobile ? 40 : 60;
 
     const newParticles: Particle[] = [];
