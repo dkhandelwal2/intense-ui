@@ -6,7 +6,8 @@ export type McpClientId =
   | "claude"
   | "antigravity"
   | "windsurf"
-  | "vscode";
+  | "vscode"
+  | "gpt";
 
 export interface McpClientConfig {
   readonly id: McpClientId;
@@ -35,6 +36,10 @@ const VSCODE_MCP_SNIPPET = `{
     }
   }
 }`;
+
+const CODEX_MCP_SNIPPET = `[mcp_servers.intense-ui]
+command = "npx"
+args = ["-y", "@intense-ui/mcp@latest"]`;
 
 export const MCP_CLIENTS: readonly McpClientConfig[] = [
   {
@@ -95,6 +100,18 @@ export const MCP_CLIENTS: readonly McpClientConfig[] = [
       "Create .vscode/mcp.json in your workspace root.",
       "Paste the stdio server block under servers and save.",
       "Start the server from the inline CodeLens action in .vscode/mcp.json.",
+    ],
+  },
+  {
+    id: "gpt",
+    name: "OpenAI Codex",
+    badge: "GPT",
+    configPath: "~/.codex/config.toml",
+    snippet: CODEX_MCP_SNIPPET,
+    steps: [
+      "Run codex mcp add intense-ui -- npx -y @intense-ui/mcp@latest or open ~/.codex/config.toml.",
+      "Add the [mcp_servers.intense-ui] TOML block and save the file.",
+      "Start a new Codex session to use Intense UI tools with GPT models.",
     ],
   },
 ] as const;
@@ -205,3 +222,5 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
 }`,
   },
 ] as const;
+
+export const MCP_TOOLS_AUTO_PLAY_INTERVAL_MS = 8000;

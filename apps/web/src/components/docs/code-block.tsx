@@ -155,7 +155,7 @@ export const CodeBlock = React.memo(function CodeBlock({
       )}
 
       {/* Code Area */}
-      <div className="overflow-auto subtle-scrollbar text-xs sm:text-[13px] flex-1 min-h-0 w-full">
+      <div className="overflow-auto hide-scrollbar text-xs sm:text-[13px] flex-1 min-h-0 w-full">
         {!mounted ? (
           <pre
             className="text-xs sm:text-[13px] text-zinc-800 dark:text-zinc-200 overflow-visible"

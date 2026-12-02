@@ -2,12 +2,11 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Check, Copy, FileCode2 } from "lucide-react";
+import { CodeBlock } from "@/components/docs";
 import { MCP_CLIENTS, type McpClientId } from "@/config/mcp";
 
 export function McpClientSetup() {
   const [selectedId, setSelectedId] = useState<McpClientId>("cursor");
-  const [copied, setCopied] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const tabListRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -27,16 +26,6 @@ export function McpClientSetup() {
     });
   }, [selectedId, shouldReduceMotion]);
 
-  const handleCopySnippet = async () => {
-    try {
-      await navigator.clipboard.writeText(activeClient.snippet);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard blocked
-    }
-  };
-
   return (
     <section id="setup" className="w-full space-y-8 scroll-mt-24">
       {/* Editorial Section Header */}
@@ -50,7 +39,7 @@ export function McpClientSetup() {
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-sm leading-relaxed">
-          Select your editor or AI assistant below to get the exact config path and drop-in JSON snippet.
+          Select your editor or AI assistant below to get the exact config path and drop-in config snippet.
         </p>
       </div>
 
@@ -61,7 +50,7 @@ export function McpClientSetup() {
           ref={tabListRef}
           role="tablist"
           aria-label="Select MCP client"
-          className="flex items-center gap-1 px-3 sm:px-5 py-2.5 border-b border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-zinc-900/70 overflow-x-auto"
+          className="flex items-center gap-1 px-3 sm:px-5 py-2.5 border-b border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-zinc-900/70 overflow-x-auto hide-scrollbar"
         >
           {MCP_CLIENTS.map((client) => {
             const isActive = client.id === activeClient.id;
@@ -76,13 +65,11 @@ export function McpClientSetup() {
                 aria-selected={isActive}
                 onClick={() => {
                   setSelectedId(client.id);
-                  setCopied(false);
                 }}
-                className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
-                  isActive
+                className={`relative px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${isActive
                     ? "text-zinc-950 dark:text-white"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
-                }`}
+                  }`}
               >
                 {isActive && (
                   <motion.div
@@ -138,46 +125,17 @@ export function McpClientSetup() {
             </div>
           </div>
 
-          {/* Right: JSON Configuration Code Block */}
-          <div className="lg:col-span-7 bg-zinc-50/90 dark:bg-black flex flex-col justify-between">
-            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-zinc-100/90 dark:bg-zinc-900/80 border-b border-zinc-200/80 dark:border-zinc-800 text-xs font-mono text-zinc-600 dark:text-zinc-300">
-              <div className="flex items-center gap-2 min-w-0">
-                <FileCode2 className="w-3.5 h-3.5 text-[var(--theme-primary)] shrink-0" />
-                <span className="truncate">{activeClient.configPath}</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopySnippet}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-800 hover:bg-zinc-200/70 dark:hover:bg-zinc-700 border border-zinc-200/80 dark:border-transparent text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer shrink-0"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                      Copied
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy JSON</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.pre
-                key={activeClient.id}
-                initial={shouldReduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="p-5 sm:p-6 text-xs sm:text-sm font-mono text-zinc-800 dark:text-zinc-100 overflow-x-auto leading-relaxed flex-1"
-              >
-                <code>{activeClient.snippet}</code>
-              </motion.pre>
-            </AnimatePresence>
+          {/* Right: Configuration CodeBlock */}
+          <div className="lg:col-span-7 flex flex-col">
+            <CodeBlock
+              code={activeClient.snippet}
+              language={
+                activeClient.configPath.endsWith(".toml") ? "toml" : "json"
+              }
+              filename={activeClient.configPath}
+              showLineNumbers
+              className="h-full rounded-none border-0 shadow-none"
+            />
           </div>
         </div>
       </div>

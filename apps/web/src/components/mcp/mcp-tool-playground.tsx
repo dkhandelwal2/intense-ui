@@ -2,16 +2,14 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Bot, Check, Copy, Pause, Play, Terminal } from "lucide-react";
-import { MCP_TOOLS } from "@/config/mcp";
-
-const AUTO_ADVANCE_MS = 4000;
+import { Bot, Pause, Play, Terminal } from "lucide-react";
+import { CodeBlock } from "@/components/docs";
+import { MCP_TOOLS, MCP_TOOLS_AUTO_PLAY_INTERVAL_MS } from "@/config/mcp";
 
 export function McpToolPlayground() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [activeTab, setActiveTab] = useState<"response" | "request">("response");
-  const [copiedPayload, setCopiedPayload] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const toolListRef = useRef<HTMLDivElement>(null);
   const toolRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -32,13 +30,11 @@ export function McpToolPlayground() {
     if (!isPlaying || shouldReduceMotion) return;
     const timer = window.setInterval(() => {
       setSelectedIndex((prev) => (prev + 1) % MCP_TOOLS.length);
-      setCopiedPayload(false);
-    }, AUTO_ADVANCE_MS);
+    }, MCP_TOOLS_AUTO_PLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [isPlaying, shouldReduceMotion]);
 
   const handleSelectTool = (index: number) => {
-    setCopiedPayload(false);
     if (index === selectedIndex) {
       setIsPlaying((prev) => !prev);
       return;
@@ -52,16 +48,6 @@ export function McpToolPlayground() {
     activeTab === "response"
       ? activeTool.responsePayload
       : activeTool.requestPayload;
-
-  const handleCopyPayload = async () => {
-    try {
-      await navigator.clipboard.writeText(displayedJson);
-      setCopiedPayload(true);
-      window.setTimeout(() => setCopiedPayload(false), 2000);
-    } catch {
-      // Clipboard blocked
-    }
-  };
 
   return (
     <section className="w-full space-y-8">
@@ -85,7 +71,7 @@ export function McpToolPlayground() {
         {/* Left: Tool Selector List (horizontal compact strip on <lg, vertical list on lg+) */}
         <div
           ref={toolListRef}
-          className="lg:col-span-5 flex lg:flex-col overflow-x-auto lg:overflow-visible divide-x lg:divide-x-0 lg:divide-y divide-zinc-200/80 dark:divide-white/[0.08] border-b lg:border-b-0 lg:border-r border-zinc-200/80 dark:border-white/[0.08]"
+          className="lg:col-span-5 flex lg:flex-col overflow-x-auto lg:overflow-visible divide-x lg:divide-x-0 lg:divide-y divide-zinc-200/80 dark:divide-white/[0.08] border-b lg:border-b-0 lg:border-r border-zinc-200/80 dark:border-white/[0.08] hide-scrollbar"
         >
           {MCP_TOOLS.map((tool, index) => {
             const isSelected = index === selectedIndex;
@@ -102,20 +88,25 @@ export function McpToolPlayground() {
                   showPause ? `Pause ${tool.name}` : `Play ${tool.name}`
                 }
                 onClick={() => handleSelectTool(index)}
-                className={`relative shrink-0 lg:shrink lg:w-full text-left px-4 py-3.5 lg:p-6 transition-colors cursor-pointer flex items-center lg:items-start justify-between gap-3 lg:gap-4 overflow-hidden ${
-                  isSelected
-                    ? "bg-zinc-100/80 dark:bg-white/[0.04]"
-                    : "hover:bg-zinc-50 dark:hover:bg-white/[0.02]"
-                }`}
+                className={`relative shrink-0 lg:shrink lg:w-full text-left px-4 py-3.5 lg:p-6 transition-colors cursor-pointer flex items-center lg:items-start justify-between gap-3 lg:gap-4 overflow-hidden ${isSelected
+                  ? ""
+                  : "hover:bg-zinc-50 dark:hover:bg-white/[0.02]"
+                  }`}
               >
-                <div className="space-y-1.5 min-w-0">
+                {isSelected && (
+                  <motion.div
+                    layoutId={shouldReduceMotion ? undefined : "mcp-tool-active-bg"}
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 bg-zinc-100/80 dark:bg-white/[0.04] pointer-events-none"
+                  />
+                )}
+                <div className="relative z-10 space-y-1.5 min-w-0">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`h-2 w-2 rounded-full shrink-0 ${
-                        isSelected
-                          ? "bg-[var(--theme-primary)]"
-                          : "bg-zinc-300 dark:bg-zinc-700"
-                      }`}
+                      className={`h-2 w-2 rounded-full shrink-0 transition-colors duration-200 ${isSelected
+                        ? "bg-[var(--theme-primary)]"
+                        : "bg-zinc-300 dark:bg-zinc-700"
+                        }`}
                     />
                     <span className="font-mono text-xs sm:text-sm font-bold text-zinc-950 dark:text-white whitespace-nowrap lg:truncate">
                       {tool.name}
@@ -127,16 +118,15 @@ export function McpToolPlayground() {
                 </div>
                 {showPause ? (
                   <Pause
-                    className="w-3.5 h-3.5 shrink-0 lg:mt-1 text-[var(--theme-primary)]"
+                    className="relative z-10 w-3.5 h-3.5 shrink-0 lg:mt-1 text-[var(--theme-primary)]"
                     aria-hidden="true"
                   />
                 ) : (
                   <Play
-                    className={`w-3.5 h-3.5 shrink-0 lg:mt-1 transition-colors ${
-                      isSelected
-                        ? "text-[var(--theme-primary)]"
-                        : "text-zinc-400 dark:text-zinc-600"
-                    }`}
+                    className={`relative z-10 w-3.5 h-3.5 shrink-0 lg:mt-1 transition-colors ${isSelected
+                      ? "text-[var(--theme-primary)]"
+                      : "text-zinc-400 dark:text-zinc-600"
+                      }`}
                     aria-hidden="true"
                   />
                 )}
@@ -146,11 +136,11 @@ export function McpToolPlayground() {
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{
-                      duration: AUTO_ADVANCE_MS / 1000,
+                      duration: MCP_TOOLS_AUTO_PLAY_INTERVAL_MS / 1000,
                       ease: "linear",
                     }}
                     style={{ transformOrigin: "left center" }}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--theme-primary)]/70"
+                    className="z-10 absolute inset-x-0 bottom-0 h-[2px] bg-[var(--theme-primary)]/70"
                   />
                 )}
               </button>
@@ -165,16 +155,27 @@ export function McpToolPlayground() {
             <div className="h-7 w-7 rounded-lg bg-[var(--theme-primary)]/12 dark:bg-[var(--theme-primary)]/15 border border-[var(--theme-primary)]/25 dark:border-[var(--theme-primary)]/30 text-[var(--theme-primary)] flex items-center justify-center shrink-0 mt-0.5">
               <Bot className="w-3.5 h-3.5" />
             </div>
-            <div className="space-y-1 min-w-0">
+            <div className="space-y-1 min-w-0 flex-1">
               <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                 Sample Agent Prompt
               </span>
-              <p className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                &ldquo;{activeTool.samplePrompt}&rdquo;
-              </p>
-              <p className="lg:hidden text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                {activeTool.summary}
-              </p>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTool.name}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                  className="space-y-1"
+                >
+                  <p className="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    &ldquo;{activeTool.samplePrompt}&rdquo;
+                  </p>
+                  <p className="lg:hidden text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    {activeTool.summary}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
 
@@ -184,59 +185,50 @@ export function McpToolPlayground() {
               <button
                 type="button"
                 onClick={() => setActiveTab("response")}
-                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                  activeTab === "response"
-                    ? "bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 font-semibold shadow-xs border border-zinc-200/70 dark:border-transparent"
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-                }`}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${activeTab === "response"
+                  ? "bg-white dark:bg-zinc-800 text-emerald-600 dark:text-emerald-400 font-semibold shadow-xs border border-zinc-200/70 dark:border-transparent"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
               >
                 Response
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("request")}
-                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                  activeTab === "request"
-                    ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-semibold shadow-xs border border-zinc-200/70 dark:border-transparent"
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-                }`}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${activeTab === "request"
+                  ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-semibold shadow-xs border border-zinc-200/70 dark:border-transparent"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
               >
                 tools/call
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyPayload}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-            >
-              {copiedPayload ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
+            <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
+              application/json
+            </span>
           </div>
 
           {/* JSON Payload Output */}
-          <AnimatePresence mode="wait">
-            <motion.pre
-              key={`${activeTool.name}-${activeTab}`}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16 }}
-              className="p-4 sm:p-6 text-[11px] sm:text-sm font-mono text-zinc-800 dark:text-zinc-200 overflow-x-auto whitespace-pre-wrap break-words sm:whitespace-pre sm:break-normal leading-relaxed flex-1"
-            >
-              <code>{displayedJson}</code>
-            </motion.pre>
-          </AnimatePresence>
+          <div className="flex-1 flex flex-col min-h-[260px] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activeTool.name}-${activeTab}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="flex-1 flex flex-col min-h-0"
+              >
+                <CodeBlock
+                  code={displayedJson}
+                  language="json"
+                  showLineNumbers
+                  className="flex-1 rounded-none border-0 shadow-none"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
           <div className="px-5 py-2.5 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500">
             <span className="inline-flex items-center gap-1.5">

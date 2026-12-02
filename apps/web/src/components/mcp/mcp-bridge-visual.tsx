@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Bot, CheckCircle2, Sparkles, Terminal } from "lucide-react";
+import { CodeBlock, WindowDots } from "@/components/docs";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -79,11 +80,7 @@ export function McpBridgeVisual() {
         {/* Top Window Chrome + Scenario Tabs */}
         <div className="px-4 sm:px-5 py-3 border-b border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-zinc-900/70 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-            </div>
+            <WindowDots size="sm" />
             <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
               @intense-ui/mcp • agent-sandbox
             </span>
@@ -164,16 +161,19 @@ export function McpBridgeVisual() {
             </div>
 
             <AnimatePresence mode="wait">
-              <motion.pre
+              <motion.div
                 key={current.key}
-                initial={shouldReduceMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.16 }}
-                className="p-4 rounded-xl bg-white dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-white/[0.08] font-mono text-xs text-zinc-800 dark:text-zinc-200 overflow-x-auto leading-relaxed"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
               >
-                <code>{current.jsxPreview}</code>
-              </motion.pre>
+                <CodeBlock
+                  code={current.jsxPreview}
+                  language="tsx"
+                  showLineNumbers
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
 
