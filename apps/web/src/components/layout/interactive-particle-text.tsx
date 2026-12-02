@@ -97,22 +97,25 @@ export function InteractiveParticleText({
     // without triggering vendor-prefix parser drops (e.g., -apple-system in Chrome)
     const fontStack = (size: number) => `900 ${size}px system-ui, sans-serif`;
 
-    const maxAllowedWidth = Math.floor(width * (width < 640 ? 0.88 : 0.90));
-    const maxAllowedHeight = Math.floor(effectiveHeight * 0.65);
+    const maxAllowedWidth = Math.floor(width * (width < 640 ? 0.94 : 0.98));
+    const maxAllowedHeight = Math.floor(effectiveHeight * 0.88);
 
     // Initial conservative estimate: ~10 chars in bold font
     let fontSize = Math.min(
       Math.floor(maxAllowedWidth / 5.5),
       maxAllowedHeight
     );
-    fontSize = Math.max(14, Math.min(fontSize, 140));
+    fontSize = Math.max(14, Math.min(fontSize, 240));
 
     offCtx.font = fontStack(fontSize);
     let measuredWidth = offCtx.measureText(text).width;
 
-    // Scale directly to target width
+    // Scale directly to target width, clamped to vertical bounds
     if (measuredWidth > 0) {
-      fontSize = Math.floor(fontSize * (maxAllowedWidth / measuredWidth));
+      fontSize = Math.min(
+        maxAllowedHeight,
+        Math.floor(fontSize * (maxAllowedWidth / measuredWidth))
+      );
       offCtx.font = fontStack(fontSize);
       measuredWidth = offCtx.measureText(text).width;
     }
@@ -126,10 +129,11 @@ export function InteractiveParticleText({
 
     offCtx.clearRect(0, 0, width, effectiveHeight);
     offCtx.font = fontStack(fontSize);
-    offCtx.textAlign = "center";
-    offCtx.textBaseline = "middle";
+    const alignLeft = width >= 1024;
+    offCtx.textAlign = alignLeft ? "left" : "center";
+    offCtx.textBaseline = "bottom";
     offCtx.fillStyle = "#ffffff";
-    offCtx.fillText(text, width / 2, effectiveHeight / 2);
+    offCtx.fillText(text, alignLeft ? 2 : width / 2, effectiveHeight - 4);
 
     const imgData = offCtx.getImageData(0, 0, width, effectiveHeight);
     const data = imgData.data;
@@ -205,14 +209,22 @@ export function InteractiveParticleText({
     };
   }, [initParticles]);
 
-  // Main 60+ FPS physics render loop
+  // Main 60+ FPS physics render loop (pauses automatically when offscreen)
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    let isVisible = true;
+
     const render = () => {
+      if (!isVisible) {
+        animationFrameRef.current = null;
+        return;
+      }
+
       const dpr = dprRef.current;
       const width = canvas.width / dpr;
       const h = canvas.height / dpr;
@@ -290,9 +302,23 @@ export function InteractiveParticleText({
       animationFrameRef.current = requestAnimationFrame(render);
     };
 
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        isVisible = entry.isIntersecting;
+        if (isVisible && animationFrameRef.current === null) {
+          animationFrameRef.current = requestAnimationFrame(render);
+        }
+      },
+      { rootMargin: "120px" }
+    );
+    intersectionObserver.observe(container);
+
     render();
 
     return () => {
+      intersectionObserver.disconnect();
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }

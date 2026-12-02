@@ -1,131 +1,256 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { Mail } from "lucide-react";
 import { GithubIcon, XTwitterIcon } from "@/assets/icons";
 import { Logo } from "@/components/layout/header-components/logo";
-import { FOOTER_CONFIG, type FooterLink } from "@/config/footer";
+import {
+  FOOTER_CONFIG,
+  type FooterLink,
+  type FooterSocialLink,
+} from "@/config/footer";
+import { FooterNewsletter } from "./footer-newsletter";
 import { InteractiveParticleText } from "./interactive-particle-text";
 
-function FooterNavLink({
-  link,
-  className = "",
-}: {
-  readonly link: FooterLink;
-  readonly className?: string;
-}) {
-  const baseClass = `hover:text-zinc-950 dark:hover:text-white transition-colors ${className}`;
+function FooterLegalLink({ link }: { readonly link: FooterLink }) {
+  const cls =
+    "text-sm font-semibold tracking-[-0.03em] text-zinc-900 dark:text-zinc-200 hover:text-[var(--theme-primary)] transition-colors duration-300 whitespace-nowrap";
 
   if (link.isExternal) {
     return (
-      <a
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={baseClass}
-      >
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
         {link.label}
       </a>
     );
   }
 
   return (
-    <Link href={link.href} className={baseClass}>
+    <Link href={link.href} className={cls}>
       {link.label}
     </Link>
   );
 }
 
-export function ExpandingFooter() {
+function BulletNavLink({ link }: { readonly link: FooterLink }) {
+  const content = (
+    <>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-x-3.5 -inset-y-1.5 rounded-full bg-[var(--theme-primary)] scale-75 opacity-0 group-hover/nav:scale-100 group-hover/nav:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      />
+      <span
+        aria-hidden="true"
+        className="relative z-10 h-[7px] w-[7px] rounded-full bg-zinc-900 dark:bg-zinc-200 group-hover/nav:bg-white group-hover/nav:scale-125 transition-all duration-300 shrink-0"
+      />
+      <span className="relative z-10 overflow-hidden leading-[1.25]">
+        <span className="block text-zinc-900 dark:text-zinc-100 group-hover/nav:-translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
+          {link.label}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 text-white translate-y-full group-hover/nav:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        >
+          {link.label}
+        </span>
+      </span>
+    </>
+  );
+
+  const cls =
+    "group/nav relative inline-flex items-center gap-2.5 sm:gap-3 w-fit text-lg sm:text-2xl lg:text-[26px] font-semibold tracking-[-0.04em] cursor-pointer";
+
+  if (link.isExternal) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {content}
+      </a>
+    );
+  }
 
   return (
-    <footer className="relative w-full border-t border-zinc-200/80 dark:border-white/10 bg-background text-foreground overflow-hidden select-none">
-      {/* Subtle ambient brand glow for spatial depth */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gradient-to-b from-[var(--theme-primary)]/10 to-transparent blur-3xl -z-10" />
+    <Link href={link.href} className={cls}>
+      {content}
+    </Link>
+  );
+}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-20 lg:pt-16 pb-4">
-        {/* Row 1: Brand details (left) & Navigation links (right) */}
-        <div className="flex flex-col lg:flex-row justify-between items-start gap-8 sm:gap-10 lg:gap-16 pb-8 sm:pb-10 border-b border-black/5 dark:border-white/10">
-          {/* Left Column: Brand Identity, Origin & Socials */}
-          <div className="max-w-sm lg:max-w-xs xl:max-w-sm space-y-4">
-            <div className="flex items-center gap-3">
-              <Logo className="h-8 sm:h-9" />
-            </div>
+function SocialButton({ social }: { readonly social: FooterSocialLink }) {
+  const Icon =
+    social.type === "x"
+      ? XTwitterIcon
+      : social.type === "email"
+        ? Mail
+        : GithubIcon;
+  const isMailto = social.href.startsWith("mailto:");
+  return (
+    <a
+      href={social.href}
+      target={isMailto ? undefined : "_blank"}
+      rel={isMailto ? undefined : "noopener noreferrer"}
+      aria-label={social.label}
+      title={social.label}
+      className="group/soc relative h-11 w-11 rounded-full bg-[#fffffa] dark:bg-zinc-900 border border-zinc-200/70 dark:border-white/10 flex items-center justify-center overflow-hidden transition-transform duration-300 active:scale-95"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 rounded-full bg-[var(--theme-primary)] scale-0 group-hover/soc:scale-100 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      />
+      <Icon className="relative z-10 w-4 h-4 text-zinc-900 dark:text-zinc-200 group-hover/soc:text-white group-hover/soc:scale-110 transition-all duration-300" />
+    </a>
+  );
+}
 
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed">
-              {FOOTER_CONFIG.brand.description}
-            </p>
+export function ExpandingFooter() {
+  const footerRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
 
-            <div className="flex items-center gap-4 pt-1 text-zinc-500 dark:text-zinc-400">
-              {FOOTER_CONFIG.socials.map((social) => {
-                const Icon = social.type === "x" ? XTwitterIcon : GithubIcon;
-                return (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center gap-2"
-                    aria-label={social.label}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </a>
-                );
-              })}
-            </div>
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
 
-            <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 text-center sm:text-left">
-              {FOOTER_CONFIG.brand.origin.prefix}{" "}
-              <span className="text-red-500 animate-pulse">
-                {FOOTER_CONFIG.brand.origin.highlight}
-              </span>{" "}
-              {FOOTER_CONFIG.brand.origin.suffix}
-            </div>
-          </div>
+  const circleScale = useTransform(scrollYProgress, [0, 1], [0.5, 10]);
+  const cardScale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
 
-          {/* Right Column: Navigation Links mapped from config */}
-          <nav className="grid grid-cols-3 gap-8 sm:gap-10 lg:gap-12 xl:gap-16 pt-1">
-            {FOOTER_CONFIG.navigation.map((section) => (
-              <div key={section.title} className="space-y-3">
-                <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-mono">
-                  {section.title}
-                </div>
-                <ul className="space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
-                  {section.links.map((link) => (
-                    <li key={link.href}>
-                      <FooterNavLink link={link} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
+  const primaryNavLinks = FOOTER_CONFIG.navigation
+    .filter((section) => section.title !== "Legal")
+    .flatMap((section) => section.links);
+  const legalLinks =
+    FOOTER_CONFIG.navigation.find((section) => section.title === "Legal")?.links ?? [];
 
-        {/* Row 2: Copyright (left) & Resource Links (right, single line) */}
-        <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-6 text-xs text-zinc-500 dark:text-zinc-400">
-          <div>{FOOTER_CONFIG.copyright}</div>
+  const [leadSentence, ...restSentences] =
+    FOOTER_CONFIG.brand.description.split(". ");
+  const firstPart = leadSentence ? `${leadSentence}.` : FOOTER_CONFIG.brand.description;
+  const secondPart = restSentences.join(". ");
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-2">
-            {FOOTER_CONFIG.resources.map((link) => (
-              <FooterNavLink
-                key={link.href}
-                link={link}
-                className="whitespace-nowrap"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+  return (
+    <footer
+      ref={footerRef}
+      className="relative z-10 w-full p-2.5 sm:p-5 overflow-visible select-none"
+    >
+      {/* Expanding Theme Circle Backdrop (scroll reveal) */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scale: shouldReduceMotion ? 10 : circleScale }}
+        className="pointer-events-none absolute top-[calc(50%-300px)] left-[calc(50%-300px)] w-[600px] h-[600px] rounded-full bg-[var(--theme-primary)] will-change-transform"
+      />
 
-      {/* Bottom Hero: Particle Canvas Wordmark */}
-      <div className="relative w-full overflow-hidden flex justify-center items-end sm:py-8"
-        style={{ maskImage: 'linear-gradient(rgb(0, 0, 0) 60%, rgba(0, 0, 0, 0))' }}
+      {/* Rounded Outer Card Container */}
+      <motion.div
+        style={{ scale: shouldReduceMotion ? 1 : cardScale }}
+        className="relative z-10 w-full rounded-[28px] sm:rounded-[40px] bg-[#f7f7ed] dark:bg-[#0c0c0e] text-zinc-900 dark:text-zinc-100 border border-black/5 dark:border-white/10 pt-12 sm:pt-16 lg:pt-20 overflow-hidden will-change-transform"
       >
-        <InteractiveParticleText
-          text={FOOTER_CONFIG.wordmark.text}
-          height={FOOTER_CONFIG.wordmark.height}
-        />
-      </div>
-    </footer >
+        <div className="max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col gap-10 sm:gap-12 lg:gap-14">
+          {/* 1. Top Section: Brand Identity (Left) + Editorial Statement & CLI Copy (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left: Logo + Origin + Newsletter */}
+            <div className="lg:col-span-6 space-y-7">
+              <div className="space-y-3">
+                <Logo imageClassName="h-9 w-[126px] sm:h-11 sm:w-[154px]" />
+              </div>
+              <p className="text-xl sm:text-2xl lg:text-[28px] font-semibold tracking-[-0.04em] leading-[1.3] max-w-[600px]">
+                <span className="text-zinc-500 dark:text-zinc-400">{firstPart} </span>
+                {secondPart && (
+                  <span className="text-zinc-900 dark:text-white">{secondPart}</span>
+                )}
+              </p>
+              <p className="text-xs font-mono font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-[240px]">
+                {FOOTER_CONFIG.brand.origin.prefix}{" "}
+                <span className="text-red-500 animate-pulse">
+                  {FOOTER_CONFIG.brand.origin.highlight}
+                </span>{" "}
+                {FOOTER_CONFIG.brand.origin.suffix}
+              </p>
+            </div>
+
+            {/* Right: Two-Tone Editorial Statement + Quick CLI Copy Control */}
+            <div className="lg:col-span-6 space-y-8 pt-1">
+              <FooterNewsletter />
+            </div>
+          </div>
+
+          {/* 2. Middle Section: Socials/Legal/Resources (Left on lg, below Nav on mobile) + 3x2 Bullet Navigation (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-8 sm:gap-10">
+              {/* Socials */}
+              <div className="space-y-3">
+                <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+                  Socials
+                </div>
+                <div className="flex items-center gap-2.5">
+                  {FOOTER_CONFIG.socials.map((social) => (
+                    <SocialButton key={social.href} social={social} />
+                  ))}
+                </div>
+              </div>
+
+              {/* Legal */}
+              <div className="space-y-3">
+                <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+                  Legal
+                </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {legalLinks.map((link) => (
+                    <FooterLegalLink key={link.href} link={link} />
+                  ))}
+                </div>
+              </div>
+
+              {/* Indexing */}
+              <div className="space-y-3">
+                <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+                  Indexing
+                </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {FOOTER_CONFIG.resources.map((link) => (
+                    <FooterLegalLink key={link.href} link={link} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Navigation Links */}
+            <nav
+              aria-label="Footer navigation"
+              className="lg:col-span-6 order-1 lg:order-2 space-y-5"
+            >
+              <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+                Navigation
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-x-4 sm:gap-x-10 gap-y-3 sm:gap-y-4">
+                {primaryNavLinks.map((link) => (
+                  <li key={link.href}>
+                    <BulletNavLink link={link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          {/* 3. Bottom Section: Interactive Particle Wordmark (Left 9 cols) + Copyright (Right 3 cols) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
+            <div className="lg:col-span-9 order-2 lg:order-1 w-full overflow-hidden flex justify-start items-end">
+              <InteractiveParticleText
+                text={FOOTER_CONFIG.wordmark.text}
+                height={240}
+              />
+            </div>
+
+            <div className="lg:col-span-3 order-1 lg:order-2 lg:text-right pb-1 lg:pb-6">
+              <p className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+                {FOOTER_CONFIG.copyright}
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </footer>
   );
 }

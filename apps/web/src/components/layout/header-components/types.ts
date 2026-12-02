@@ -43,5 +43,6 @@ export interface AnimatedThemeTogglerProps
 
 export interface LogoProps {
   className?: string;
+  imageClassName?: string;
   onClick?: () => void;
 }

@@ -15,7 +15,7 @@ export interface FooterSection {
 export interface FooterSocialLink {
   readonly label: string;
   readonly href: string;
-  readonly type: "x" | "github";
+  readonly type: "x" | "github" | "email";
 }
 
 export interface FooterOriginConfig {
@@ -90,6 +90,7 @@ export const FOOTER_CONFIG: FooterConfig = {
   socials: [
     { label: "Twitter/X", href: EXTERNAL_LINKS.X, type: "x" },
     { label: "GitHub", href: EXTERNAL_LINKS.GITHUB, type: "github" },
+    { label: "Email", href: `mailto:${EXTERNAL_LINKS.EMAIL}`, type: "email" },
   ],
   wordmark: {
     text: "INTENSE UI",
@@ -98,3 +99,5 @@ export const FOOTER_CONFIG: FooterConfig = {
 } as const;
 
 export type FooterConfigType = typeof FOOTER_CONFIG;
+
+export const QUICK_EMAIL_CMD = EXTERNAL_LINKS.EMAIL;

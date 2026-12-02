@@ -9,7 +9,7 @@ import { LogoProps } from "./types";
 /**
  * Standard brand Logo component for Intense UI
  */
-export function Logo({ className, onClick }: LogoProps) {
+export function Logo({ className, imageClassName, onClick }: LogoProps) {
   return (
     <Link
       href={APP_ROUTES.HOME}
@@ -23,7 +23,10 @@ export function Logo({ className, onClick }: LogoProps) {
         alt="Intense UI"
         width={98}
         height={28}
-        className="h-6 w-[84px] sm:h-7 sm:w-[98px] aspect-[7/2] object-contain dark:hidden transition-transform duration-200 group-hover:scale-[1.02]"
+        className={cn(
+          "h-6 w-[84px] sm:h-7 sm:w-[98px] aspect-[7/2] object-contain dark:hidden transition-transform duration-200 group-hover:scale-[1.02]",
+          imageClassName
+        )}
         priority
         unoptimized
       />
@@ -33,7 +36,10 @@ export function Logo({ className, onClick }: LogoProps) {
         alt="Intense UI"
         width={98}
         height={28}
-        className="h-6 w-[84px] sm:h-7 sm:w-[98px] aspect-[7/2] object-contain hidden dark:block transition-transform duration-200 group-hover:scale-[1.02]"
+        className={cn(
+          "h-6 w-[84px] sm:h-7 sm:w-[98px] aspect-[7/2] object-contain hidden dark:block transition-transform duration-200 group-hover:scale-[1.02]",
+          imageClassName
+        )}
         priority
         unoptimized
       />

@@ -58,6 +58,10 @@ pnpm-debug.log*
 **/.DS_Store
 Thumbs.db
 
+# Local demo newsletter CSV
+.newsletter-subscribers.csv
+**/.newsletter-subscribers.csv
+
 # IDE & Editor Folders
 .idea/
 **/.idea/
