@@ -224,7 +224,7 @@ export function ExpandingFooter() {
               <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
                 Navigation
               </div>
-              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-x-4 sm:gap-x-10 gap-y-3 sm:gap-y-4">
+              <ul className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-x-4 sm:gap-x-10 gap-y-3 sm:gap-y-4">
                 {primaryNavLinks.map((link) => (
                   <li key={link.href}>
                     <BulletNavLink link={link} />

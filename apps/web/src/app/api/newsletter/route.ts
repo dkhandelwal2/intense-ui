@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveMx } from "node:dns/promises";
 import { appendFile, access, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -43,6 +44,26 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number }
   timestamps.push(now);
   rateLimitStore.set(ip, timestamps);
   return { allowed: true, retryAfterSec: 0 };
+}
+
+async function hasValidMxRecord(email: string): Promise<boolean> {
+  const domain = email.split("@")[1];
+  if (!domain) return false;
+
+  try {
+    const records = await Promise.race([
+      resolveMx(domain),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    ]);
+    if (records === null) return true; // Fail open on DNS timeout
+    return records.some((r) => Boolean(r.exchange));
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    if (code === "ENOTFOUND" || code === "ENODATA" || code === "ESERVFAIL") {
+      return false;
+    }
+    return true;
+  }
 }
 
 function escapeCsvCell(value: string): string {
@@ -111,6 +132,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: "This email is already subscribed.", duplicate: true },
         { status: 409 }
+      );
+    }
+
+    const domainHasMx = await hasValidMxRecord(rawEmail);
+    if (!domainHasMx) {
+      return NextResponse.json(
+        { error: "Please enter an email address with a valid mail domain." },
+        { status: 400 }
       );
     }
 
