@@ -8,7 +8,7 @@ import { ShowcaseHero } from "@/components/components-showcase/showcase-hero";
 import { ShowcaseCard } from "@/components/components-showcase/showcase-card";
 import {
   BENTO_ORDER,
-  getBentoSpanClass,
+  computeBentoSpanClasses,
   getComponentCategory,
   type ComponentCategoryId,
 } from "@/components/components-showcase/constants";
@@ -62,6 +62,15 @@ export default function ComponentsPage() {
     });
   }, [enabledComponents, activeCategory, searchQuery]);
 
+  const bentoSpanClasses = useMemo(
+    () =>
+      computeBentoSpanClasses(
+        filteredComponents.map((c) => c.slug),
+        isDefaultBento
+      ),
+    [filteredComponents, isDefaultBento]
+  );
+
   const handleResetFilters = () => {
     setSearchQuery("");
     setActiveCategory("all");
@@ -100,7 +109,7 @@ export default function ComponentsPage() {
                 component={component}
                 index={idx}
                 preview={preview}
-                spanClass={getBentoSpanClass(component.slug, isDefaultBento)}
+                spanClass={bentoSpanClasses[idx]}
                 searchQuery={searchQuery}
               />
             );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -129,6 +130,10 @@ export function ExpandingFooter() {
   const circleScale = useTransform(scrollYProgress, [0, 1], [0.5, 10]);
   const cardScale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
   const backdropBlurOpacity = useTransform(scrollYProgress, [0.05, 0.6], [0, 1]);
+  const watermarkOpacity = useTransform(scrollYProgress, [0.15, 0.85], [0, 1]);
+  const watermarkScale = useTransform(scrollYProgress, [0.15, 0.9], [0.7, 1]);
+  const watermarkRotate = useTransform(scrollYProgress, [0.15, 0.9], [-28, -12]);
+  const watermarkY = useTransform(scrollYProgress, [0.15, 0.9], [36, 0]);
 
   const primaryNavLinks = FOOTER_CONFIG.navigation
     .filter((section) => section.title !== "Legal")
@@ -167,7 +172,32 @@ export function ExpandingFooter() {
         style={{ scale: shouldReduceMotion ? 1 : cardScale }}
         className="relative z-10 w-full rounded-[28px] sm:rounded-[40px] bg-[#f7f7ed] dark:bg-[#0c0c0e] text-zinc-900 dark:text-zinc-100 border border-black/5 dark:border-white/10 pt-12 sm:pt-16 lg:pt-20 overflow-hidden will-change-transform"
       >
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col gap-10 sm:gap-12 lg:gap-14">
+        {/* Top-right logo icon watermark (scroll reveal) */}
+        <motion.div
+          aria-hidden="true"
+          style={
+            shouldReduceMotion
+              ? { opacity: 1, rotate: -12 }
+              : {
+                opacity: watermarkOpacity,
+                scale: watermarkScale,
+                rotate: watermarkRotate,
+                y: watermarkY,
+              }
+          }
+          className="pointer-events-none absolute -top-10 -right-10 sm:-top-16 sm:-right-16 h-48 w-48 sm:h-72 sm:w-72 lg:h-88 lg:w-88 select-none will-change-transform"
+        >
+          <Image
+            src="/logo-icon.png"
+            alt=""
+            width={360}
+            height={360}
+            unoptimized
+            className="h-full w-full object-contain opacity-[0.045] dark:opacity-[0.06]"
+          />
+        </motion.div>
+
+        <div className="relative z-10 max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col gap-10 sm:gap-12 lg:gap-14">
           {/* 1. Top Section: Brand Identity (Left) + Editorial Statement & CLI Copy (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left: Logo + Origin + Newsletter */}
