@@ -10,6 +10,7 @@ import { Barcode } from "@/components/ui/barcode";
 import { ProgressCircular } from "@/components/ui/progress";
 import { SignaturePad } from "@/components/ui/signature-pad";
 import { APP_ROUTES } from "@/config/routes";
+import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
 import { SITE_URL } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -288,7 +289,7 @@ export function DocsInteractiveBento() {
           href={APP_ROUTES.COMPONENTS}
           className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[var(--theme-primary)] via-pink-600 to-purple-600 text-white font-bold text-sm shadow-xl shadow-[var(--theme-primary)]/20 hover:opacity-95 transition-all cursor-pointer active:scale-95"
         >
-          <span>Explore All 14+ Primitives</span>
+          <span>Explore All {ENABLED_COMPONENTS_COUNT} Primitives</span>
           <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>

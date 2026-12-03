@@ -27,3 +27,7 @@ export const componentsConfig: ComponentConfig[] = registryConfig.map((c) => {
     description: c.description,
   };
 });
+
+export const ENABLED_COMPONENTS_COUNT = componentsConfig.filter(
+  (c) => c.enabled
+).length;

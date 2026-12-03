@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useGitHubStars } from "@/hooks/use-github-stars";
 import { useSpotlight } from "@/hooks/use-spotlight";
-import { componentsConfig } from "@/config/components";
+import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
 import { SPONSOR_STATS_CONFIG } from "@/config/sponsor";
 import { EXTERNAL_LINKS } from "@/config/links";
 
@@ -15,7 +15,6 @@ interface SponsorHeaderProps {
 export function SponsorHeader({ onBecomeSponsor }: SponsorHeaderProps) {
   const { stars, isLoading } = useGitHubStars();
   const { ref, spotlightProps } = useSpotlight<HTMLElement>();
-  const activeComponentCount = componentsConfig.filter((c) => c.enabled).length;
 
   const metrics: {
     label: string;
@@ -37,7 +36,7 @@ export function SponsorHeader({ onBecomeSponsor }: SponsorHeaderProps) {
       },
       {
         label: "COMPONENTS",
-        value: `${activeComponentCount}+`,
+        value: `${ENABLED_COMPONENTS_COUNT}+`,
         detail: "MIT Open Source",
       },
       {

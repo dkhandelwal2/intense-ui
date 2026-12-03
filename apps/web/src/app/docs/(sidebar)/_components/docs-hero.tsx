@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Terminal, Check, Copy, Flame } from "lucide-react";
 import { toast } from "sonner";
 import { APP_ROUTES } from "@/config/routes";
+import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
 
 export function DocsHero() {
   const [copied, setCopied] = useState(false);
@@ -104,7 +105,9 @@ export function DocsHero() {
         className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-2xl text-left"
       >
         <div className="p-3 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 shadow-xs">
-          <div className="text-xl font-black text-zinc-900 dark:text-zinc-100">14+</div>
+          <div className="text-xl font-black text-zinc-900 dark:text-zinc-100">
+            {ENABLED_COMPONENTS_COUNT}+
+          </div>
           <div className="text-[10.5px] font-mono text-zinc-500">Live UI Primitives</div>
         </div>
         <div className="p-3 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 shadow-xs">

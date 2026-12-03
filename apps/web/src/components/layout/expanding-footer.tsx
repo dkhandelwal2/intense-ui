@@ -191,7 +191,7 @@ export function ExpandingFooter() {
             </div>
 
             {/* Right: Two-Tone Editorial Statement + Quick CLI Copy Control */}
-            <div className="lg:col-span-6 space-y-8 pt-1">
+            <div className="lg:col-span-6 space-y-8 h-full flex flex-col justify-end">
               <FooterNewsletter />
             </div>
           </div>

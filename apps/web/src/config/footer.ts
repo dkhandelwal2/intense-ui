@@ -50,7 +50,7 @@ export const FOOTER_CONFIG: FooterConfig = {
     origin: {
       prefix: "Made with",
       highlight: "❤️",
-      suffix: "from INDIA",
+      suffix: "from India 🇮🇳",
     },
     description:
       "Fluid spring physics, zero bloat, and enterprise-grade craftsmanship. Accessible React & Tailwind components engineered to feel alive.",
