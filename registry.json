@@ -659,6 +659,59 @@
       ]
     },
     {
+      "name": "recorder",
+      "type": "registry:ui",
+      "title": "Recorder",
+      "description": "A beautifully designed, accessible Recorder component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/recorder/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/recorder/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/recorder/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/recorder-avatar.tsx",
+          "type": "registry:file",
+          "target": "components/ui/recorder/recorder-avatar.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/recorder-controls.tsx",
+          "type": "registry:file",
+          "target": "components/ui/recorder/recorder-controls.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/recorder-playback.tsx",
+          "type": "registry:file",
+          "target": "components/ui/recorder/recorder-playback.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/recorder-waveform.tsx",
+          "type": "registry:file",
+          "target": "components/ui/recorder/recorder-waveform.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/recorder.tsx",
+          "type": "registry:file",
+          "target": "components/ui/recorder/recorder.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/recorder/types.ts"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:ui",
       "title": "Signature Pad",

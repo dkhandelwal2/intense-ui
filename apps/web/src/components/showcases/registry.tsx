@@ -46,6 +46,11 @@ import { separatorShowcaseDefinition, DEFAULT_SEPARATOR_PROPS, SeparatorCustomPr
 import { tooltipShowcaseDefinition, DEFAULT_TOOLTIP_PROPS, TooltipCustomProps } from "@/components/showcases/tooltip";
 import { barcodeShowcaseDefinition, DEFAULT_BARCODE_PROPS, BarcodeCustomProps } from "@/components/showcases/barcode";
 import { progressShowcaseDefinition } from "@/components/showcases/progress";
+import {
+  recorderShowcaseDefinition,
+  DEFAULT_RECORDER_PROPS,
+  RecorderCustomProps,
+} from "@/components/showcases/recorder";
 import { timerShowcaseDefinition } from "@/components/showcases/timer";
 import { githubActivityShowcaseDefinition } from "@/components/showcases/github-activity";
 import {
@@ -75,6 +80,7 @@ export {
   DEFAULT_TOOLTIP_PROPS,
   DEFAULT_BARCODE_PROPS,
   DEFAULT_SIGNATURE_PAD_PROPS,
+  DEFAULT_RECORDER_PROPS,
   DEFAULT_GENERIC_PROPS,
 };
 export type {
@@ -90,6 +96,7 @@ export type {
   TooltipCustomProps,
   BarcodeCustomProps,
   SignaturePadCustomProps,
+  RecorderCustomProps,
   GenericCustomProps,
 };
 
@@ -198,6 +205,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "tooltip": tooltipShowcaseDefinition,
   "barcode": barcodeShowcaseDefinition,
   "progress": progressShowcaseDefinition,
+  "recorder": recorderShowcaseDefinition,
   "timer": timerShowcaseDefinition,
   "stopwatch": timerShowcaseDefinition,
   "github-activity": githubActivityShowcaseDefinition,

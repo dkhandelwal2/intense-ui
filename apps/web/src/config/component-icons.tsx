@@ -19,6 +19,7 @@ import {
   Timer as TimerIcon,
   Activity,
   PenTool,
+  Mic,
 } from "lucide-react";
 
 export type ComponentIconType = React.ComponentType<{ className?: string }>;
@@ -51,6 +52,7 @@ export const COMPONENT_ICONS: Record<string, ComponentIconType> = {
   "stopwatch": TimerIcon,
   "github-activity": Activity,
   "signature-pad": PenTool,
+  "recorder": Mic,
 };
 
 /**

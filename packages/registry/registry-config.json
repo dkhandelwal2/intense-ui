@@ -48,6 +48,12 @@
     "enabled": true
   },
   {
+    "name": "recorder",
+    "title": "Recorder",
+    "description": "A beautifully designed, accessible Recorder component.",
+    "enabled": true
+  },
+  {
     "name": "separator",
     "title": "Separator",
     "description": "Visual divider separating sections of content.",

@@ -32,6 +32,7 @@ import { Barcode } from "@/components/ui/barcode";
 import { ProgressCircular } from "@/components/ui/progress";
 import { StepCarousel } from "@/components/ui/step-carousel";
 import { Timer } from "@/components/ui/timer";
+import { Recorder } from "@/components/ui/recorder";
 
 // ---------------------------------------------------------------------------
 // Compact mini-card previews (used in index grid / listing cards)
@@ -190,6 +191,12 @@ const TimerCardPreview = (
   </div>
 );
 
+const RecorderCardPreview = (
+  <div className="flex items-center justify-center scale-[0.75]">
+    <Recorder />
+  </div>
+);
+
 // ---------------------------------------------------------------------------
 // Card-grid mini previews — keyed by both title-case name and slug
 // ---------------------------------------------------------------------------
@@ -233,6 +240,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "github-activity": GithubActivityCardPreview,
   "Signature Pad": SignaturePadCardPreview,
   "signature-pad": SignaturePadCardPreview,
+  "Recorder": RecorderCardPreview,
+  "recorder": RecorderCardPreview,
 };
 
 // ---------------------------------------------------------------------------
