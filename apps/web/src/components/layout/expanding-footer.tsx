@@ -181,7 +181,7 @@ export function ExpandingFooter() {
       {/* Rounded Outer Card Container */}
       <motion.div
         style={{ scale: shouldReduceMotion ? 1 : cardScale }}
-        className="relative z-10 w-full rounded-[28px] sm:rounded-[40px] bg-[#f7f7ed] dark:bg-[#0c0c0e] text-zinc-900 dark:text-zinc-100 border border-black/5 dark:border-white/10 pt-12 sm:pt-16 lg:pt-20 overflow-hidden will-change-transform"
+        className="relative z-10 w-full rounded-[28px] sm:rounded-[40px] bg-[#f7f7ed] dark:bg-[#0c0c0e] text-zinc-900 dark:text-zinc-100 border border-black/5 dark:border-white/10 pt-10 pb-8 sm:pt-14 sm:pb-12 lg:pt-16 lg:pb-14 overflow-hidden will-change-transform"
       >
         {/* Top-right logo icon watermark (scroll reveal) */}
         <motion.div
@@ -296,15 +296,15 @@ export function ExpandingFooter() {
           </div>
 
           {/* 3. Bottom Section: Interactive Particle Wordmark (Left 9 cols) + Copyright (Right 3 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end">
-            <div className="lg:col-span-9 order-2 lg:order-1 w-full overflow-hidden flex justify-start items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
+            <div className="lg:col-span-9 order-2 lg:order-1 w-full overflow-hidden flex justify-start items-center">
               <InteractiveParticleText
                 text={FOOTER_CONFIG.wordmark.text}
-                height={240}
+                height={180}
               />
             </div>
 
-            <div className="lg:col-span-3 order-1 lg:order-2 lg:text-right pb-1 lg:pb-6">
+            <div className="lg:col-span-3 order-1 lg:order-2 lg:text-right">
               <p className="text-xs font-mono font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
                 {FOOTER_CONFIG.copyright}
               </p>

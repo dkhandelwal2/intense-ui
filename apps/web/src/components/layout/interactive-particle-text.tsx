@@ -44,6 +44,7 @@ export function InteractiveParticleText({
   const mouseRef = useRef({ x: -9999, y: -9999, radius: 120 });
   const dprRef = useRef(1);
   const wakeRef = useRef<(() => void) | null>(null);
+  const lastWidthRef = useRef(0);
   const lastScrollRef = useRef(-1);
   const [containerHeight, setContainerHeight] = React.useState(height);
   const { resolvedTheme } = useTheme();
@@ -67,11 +68,11 @@ export function InteractiveParticleText({
     const width = container.clientWidth;
     if (width === 0) return;
 
-    // Adaptively scale canvas height on narrow screens to prevent excessive vertical empty gaps
+    // Adaptively scale canvas height proportionally to container width so text sits with symmetric vertical space
     const effectiveHeight =
       width < 640
-        ? Math.min(height, Math.max(130, Math.floor(width * 0.38)))
-        : height;
+        ? Math.min(height, Math.max(84, Math.floor(width * 0.24)))
+        : Math.min(height, Math.max(120, Math.floor(width * 0.18)));
 
     setContainerHeight(effectiveHeight);
 
@@ -133,9 +134,9 @@ export function InteractiveParticleText({
     offCtx.font = fontStack(fontSize);
     const alignLeft = width >= 1024;
     offCtx.textAlign = alignLeft ? "left" : "center";
-    offCtx.textBaseline = "bottom";
+    offCtx.textBaseline = "middle";
     offCtx.fillStyle = "#ffffff";
-    offCtx.fillText(text, alignLeft ? 2 : width / 2, effectiveHeight - 4);
+    offCtx.fillText(text, alignLeft ? 2 : width / 2, effectiveHeight / 2);
 
     const imgData = offCtx.getImageData(0, 0, width, effectiveHeight);
     const data = imgData.data;
@@ -177,6 +178,9 @@ export function InteractiveParticleText({
     }
 
     particlesRef.current = newParticles;
+    lastWidthRef.current = width;
+    lastScrollRef.current = -1;
+    wakeRef.current?.();
   }, [text, height, resolvedTheme]);
 
   useEffect(() => {
@@ -188,7 +192,8 @@ export function InteractiveParticleText({
     let resizeTimer: ReturnType<typeof setTimeout>;
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        if (entry.contentRect.width > 0) {
+        const nextWidth = entry.contentRect.width;
+        if (nextWidth > 0 && Math.abs(nextWidth - lastWidthRef.current) > 1) {
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => {
             initParticles();
@@ -331,7 +336,10 @@ export function InteractiveParticleText({
         const entry = entries[0];
         if (!entry) return;
         isVisible = entry.isIntersecting;
-        if (isVisible) wake();
+        if (isVisible) {
+          lastScrollRef.current = -1;
+          wake();
+        }
       },
       { rootMargin: "120px" }
     );
