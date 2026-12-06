@@ -295,17 +295,17 @@ export function ExpandingFooter() {
             </nav>
           </div>
 
-          {/* 3. Bottom Section: Interactive Particle Wordmark (Left 9 cols) + Copyright (Right 3 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
-            <div className="lg:col-span-9 order-2 lg:order-1 w-full overflow-hidden flex justify-start items-center">
+          {/* 3. Bottom Section: Full-Width Interactive Particle Wordmark + Copyright at Bottom */}
+          <div className="flex flex-col items-center gap-4 sm:gap-6 w-full">
+            <div className="w-full overflow-hidden">
               <InteractiveParticleText
                 text={FOOTER_CONFIG.wordmark.text}
-                height={180}
+                height={240}
               />
             </div>
 
-            <div className="lg:col-span-3 order-1 lg:order-2 lg:text-right">
-              <p className="text-xs font-mono font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
+            <div className="w-full border-t border-black/5 dark:border-white/[0.06] pt-4 sm:pt-5 flex justify-center">
+              <p className="text-xs font-mono font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400 text-center">
                 {FOOTER_CONFIG.copyright}
               </p>
             </div>

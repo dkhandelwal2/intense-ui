@@ -68,11 +68,11 @@ export function InteractiveParticleText({
     const width = container.clientWidth;
     if (width === 0) return;
 
-    // Adaptively scale canvas height proportionally to container width so text sits with symmetric vertical space
+    // Adaptively scale canvas height proportionally to container width so text fills full width cleanly
     const effectiveHeight =
       width < 640
         ? Math.min(height, Math.max(84, Math.floor(width * 0.24)))
-        : Math.min(height, Math.max(120, Math.floor(width * 0.18)));
+        : Math.min(height, Math.max(140, Math.floor(width * 0.17)));
 
     setContainerHeight(effectiveHeight);
 
@@ -132,11 +132,10 @@ export function InteractiveParticleText({
 
     offCtx.clearRect(0, 0, width, effectiveHeight);
     offCtx.font = fontStack(fontSize);
-    const alignLeft = width >= 1024;
-    offCtx.textAlign = alignLeft ? "left" : "center";
+    offCtx.textAlign = "center";
     offCtx.textBaseline = "middle";
     offCtx.fillStyle = "#ffffff";
-    offCtx.fillText(text, alignLeft ? 2 : width / 2, effectiveHeight / 2);
+    offCtx.fillText(text, width / 2, effectiveHeight / 2);
 
     const imgData = offCtx.getImageData(0, 0, width, effectiveHeight);
     const data = imgData.data;

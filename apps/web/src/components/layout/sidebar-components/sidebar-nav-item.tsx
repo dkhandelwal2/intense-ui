@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, type MotionValue } from "framer-motion";
@@ -25,9 +26,22 @@ export function SidebarNavItem({
   const pathname = usePathname();
   const isActive = pathname === item.href;
   const Icon = item.icon;
+  const itemRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isActive) return;
+    const rafId = window.requestAnimationFrame(() => {
+      itemRef.current?.scrollIntoView?.({
+        block: "nearest",
+        inline: "nearest",
+        behavior: "smooth",
+      });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isActive]);
 
   const content = (
-    <div className="group relative flex items-center select-none w-full h-[44px] px-3.5">
+    <div ref={itemRef} className="group relative flex items-center select-none w-full h-[44px] px-3.5">
       {/* ── 1. Left Glowing Neon Indicator Bar on Sidebar Card Outer Border ── */}
       {isActive && (
         <span className="absolute rounded-full bg-[var(--theme-primary)] z-30 pointer-events-none shadow-[0_0_8px_var(--theme-primary),0_0_16px_var(--theme-primary)] left-0 top-1/2 -translate-y-1/2 w-[3px] h-[16px]" />
