@@ -43,6 +43,8 @@ export function InteractiveParticleText({
   const animationFrameRef = useRef<number | null>(null);
   const mouseRef = useRef({ x: -9999, y: -9999, radius: 120 });
   const dprRef = useRef(1);
+  const wakeRef = useRef<(() => void) | null>(null);
+  const lastScrollRef = useRef(-1);
   const [containerHeight, setContainerHeight] = React.useState(height);
   const { resolvedTheme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
@@ -73,7 +75,7 @@ export function InteractiveParticleText({
 
     setContainerHeight(effectiveHeight);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
     dprRef.current = dpr;
     canvas.width = width * dpr;
     canvas.height = effectiveHeight * dpr;
@@ -209,7 +211,7 @@ export function InteractiveParticleText({
     };
   }, [initParticles]);
 
-  // Main 60+ FPS physics render loop (pauses automatically when offscreen)
+  // Main 60+ FPS physics render loop (pauses when offscreen or particles settle)
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -220,10 +222,8 @@ export function InteractiveParticleText({
     let isVisible = true;
 
     const render = () => {
-      if (!isVisible) {
-        animationFrameRef.current = null;
-        return;
-      }
+      animationFrameRef.current = null;
+      if (!isVisible) return;
 
       const dpr = dprRef.current;
       const width = canvas.width / dpr;
@@ -240,6 +240,10 @@ export function InteractiveParticleText({
       const scrollProgress = reducedMotionRef.current
         ? 1
         : scrollYProgressRef.current.get();
+
+      const scrollMoved = Math.abs(scrollProgress - lastScrollRef.current) > 0.001;
+      lastScrollRef.current = scrollProgress;
+      let needsNextFrame = scrollMoved;
 
       if (scrollProgress > 0.005) {
         const revealSpan = 0.4;
@@ -287,6 +291,15 @@ export function InteractiveParticleText({
           // 3. Render pixel square with scroll-driven opacity & scale
           const displacement =
             Math.abs(p.x - p.originX) + Math.abs(p.y - targetY);
+          if (
+            isExcited ||
+            displacement > 0.15 ||
+            Math.abs(p.vx) > 0.05 ||
+            Math.abs(p.vy) > 0.05
+          ) {
+            needsNextFrame = true;
+          }
+
           const renderSize = p.size * (0.45 + 0.55 * eased);
           ctx.globalAlpha = eased;
           ctx.fillStyle = isExcited
@@ -299,17 +312,26 @@ export function InteractiveParticleText({
       }
 
       ctx.restore();
-      animationFrameRef.current = requestAnimationFrame(render);
+      if (needsNextFrame && isVisible) {
+        animationFrameRef.current = requestAnimationFrame(render);
+      }
     };
+
+    const wake = () => {
+      if (isVisible && animationFrameRef.current === null) {
+        animationFrameRef.current = requestAnimationFrame(render);
+      }
+    };
+    wakeRef.current = wake;
+
+    const unsubscribeScroll = scrollYProgressRef.current.on("change", wake);
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
         isVisible = entry.isIntersecting;
-        if (isVisible && animationFrameRef.current === null) {
-          animationFrameRef.current = requestAnimationFrame(render);
-        }
+        if (isVisible) wake();
       },
       { rootMargin: "120px" }
     );
@@ -318,9 +340,12 @@ export function InteractiveParticleText({
     render();
 
     return () => {
+      wakeRef.current = null;
+      unsubscribeScroll();
       intersectionObserver.disconnect();
-      if (animationFrameRef.current) {
+      if (animationFrameRef.current !== null) {
         cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = null;
       }
     };
   }, []);
@@ -346,6 +371,7 @@ export function InteractiveParticleText({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     updatePointerCoords(e.clientX, e.clientY);
+    wakeRef.current?.();
   };
 
   const handlePointerLeave = () => {
@@ -381,6 +407,7 @@ export function InteractiveParticleText({
       p.vx += Math.cos(angle) * shockForce + (Math.random() - 0.5) * 6;
       p.vy += Math.sin(angle) * shockForce - Math.random() * 8; // upward bias
     }
+    wakeRef.current?.();
   };
 
   return (

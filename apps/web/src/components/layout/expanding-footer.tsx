@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   motion,
+  useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -114,9 +115,14 @@ export function ExpandingFooter() {
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [isBlurActive, setIsBlurActive] = useState(false);
 
   useEffect(() => {
-    const syncScroll = () => setHasScrolled(window.scrollY > 24);
+    const syncScroll = () => {
+      const scrolled = window.scrollY > 24;
+      setHasScrolled(scrolled);
+      if (!scrolled) setIsBlurActive(false);
+    };
     syncScroll();
     window.addEventListener("scroll", syncScroll, { passive: true });
     return () => window.removeEventListener("scroll", syncScroll);
@@ -127,13 +133,17 @@ export function ExpandingFooter() {
     offset: ["start end", "end end"],
   });
 
-  const circleScale = useTransform(scrollYProgress, [0, 1], [0.5, 10]);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const next = latest > 0.08 && window.scrollY > 24;
+    setIsBlurActive((prev) => (prev === next ? prev : next));
+  });
+
+  const circleScale = useTransform(scrollYProgress, [0, 1], [0.5, 5.5]);
   const cardScale = useTransform(scrollYProgress, [0, 1], [0.85, 1]);
-  const backdropBlurOpacity = useTransform(scrollYProgress, [0.05, 0.6], [0, 1]);
   const watermarkOpacity = useTransform(scrollYProgress, [0.15, 0.85], [0, 1]);
-  const watermarkScale = useTransform(scrollYProgress, [0.15, 0.9], [0.7, 1]);
-  const watermarkRotate = useTransform(scrollYProgress, [0.15, 0.9], [-28, -12]);
-  const watermarkY = useTransform(scrollYProgress, [0.15, 0.9], [36, 0]);
+  const watermarkScale = useTransform(scrollYProgress, [0.15, 0.9], [0.75, 1]);
+  const watermarkRotate = useTransform(scrollYProgress, [0.15, 0.9], [-24, -12]);
+  const watermarkY = useTransform(scrollYProgress, [0.15, 0.9], [28, 0]);
 
   const primaryNavLinks = FOOTER_CONFIG.navigation
     .filter((section) => section.title !== "Legal")
@@ -153,18 +163,19 @@ export function ExpandingFooter() {
     >
       {/* Subtle depth-of-field blur over <main> only once footer scrolls into view */}
       {!shouldReduceMotion && hasScrolled && (
-        <motion.div
+        <div
           aria-hidden="true"
-          style={{ opacity: backdropBlurOpacity }}
-          className="pointer-events-none fixed inset-0 -z-20 backdrop-blur-[6px]"
+          className={`pointer-events-none fixed inset-0 -z-20 transform-gpu bg-background/70 md:bg-background/35 md:backdrop-blur-[6px] transition-opacity duration-300 ${
+            isBlurActive ? "opacity-100" : "opacity-0"
+          }`}
         />
       )}
 
       {/* Expanding Theme Circle Backdrop (scroll reveal) */}
       <motion.div
         aria-hidden="true"
-        style={{ scale: shouldReduceMotion ? 10 : circleScale }}
-        className="pointer-events-none absolute top-[calc(50%-300px)] left-[calc(50%-300px)] w-[600px] h-[600px] rounded-full bg-[var(--theme-primary)] will-change-transform"
+        style={{ scale: shouldReduceMotion ? 5.5 : circleScale }}
+        className="pointer-events-none absolute top-[calc(50%-250px)] left-[calc(50%-250px)] w-[500px] h-[500px] rounded-full bg-[var(--theme-primary)] will-change-transform"
       />
 
       {/* Rounded Outer Card Container */}
@@ -185,7 +196,7 @@ export function ExpandingFooter() {
                 y: watermarkY,
               }
           }
-          className="pointer-events-none absolute -top-10 -right-10 sm:-top-16 sm:-right-16 h-48 w-48 sm:h-72 sm:w-72 lg:h-88 lg:w-88 select-none will-change-transform"
+          className="pointer-events-none absolute -top-10 -right-10 sm:-top-16 sm:-right-16 h-48 w-48 sm:h-72 sm:w-72 lg:h-88 lg:w-88 select-none"
         >
           <Image
             src="/logo-icon.png"
