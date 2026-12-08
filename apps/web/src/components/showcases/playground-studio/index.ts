@@ -20,3 +20,4 @@ export * from "./signature-pad-playground-studio";
 export * from "./signature-pad-color-step";
 export * from "./recorder-playground-studio";
 export * from "./scratch-card-playground-studio";
+export * from "./emoji-reaction-playground-studio";

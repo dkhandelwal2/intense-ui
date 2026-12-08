@@ -21,6 +21,7 @@ import {
   PenTool,
   Mic,
   Ticket,
+  SmilePlus,
 } from "lucide-react";
 
 export type ComponentIconType = React.ComponentType<{ className?: string }>;
@@ -55,6 +56,7 @@ export const COMPONENT_ICONS: Record<string, ComponentIconType> = {
   "signature-pad": PenTool,
   "recorder": Mic,
   "scratch-card": Ticket,
+  "emoji-reaction": SmilePlus,
 };
 
 /**

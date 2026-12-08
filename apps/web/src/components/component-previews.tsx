@@ -34,6 +34,7 @@ import { StepCarousel } from "@/components/ui/step-carousel";
 import { Timer } from "@/components/ui/timer";
 import { Recorder } from "@/components/ui/recorder";
 import { ScratchCard } from "@/components/ui/scratch-card";
+import { EmojiReaction } from "@/components/ui/emoji-reaction";
 
 // ---------------------------------------------------------------------------
 // Compact mini-card previews (used in index grid / listing cards)
@@ -221,6 +222,18 @@ const ScratchCardCardPreview = (
   </div>
 );
 
+const EmojiReactionCardPreview = (
+  <div className="flex items-center justify-center scale-[0.82]">
+    <EmojiReaction
+      variant="bar"
+      size="sm"
+      spreadCount={8}
+      showCounts={false}
+      emojis={["❤️", "🔥", "🎉", "😂", "🚀"]}
+    />
+  </div>
+);
+
 // ---------------------------------------------------------------------------
 // Card-grid mini previews — keyed by both title-case name and slug
 // ---------------------------------------------------------------------------
@@ -268,6 +281,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "recorder": RecorderCardPreview,
   "Scratch Card": ScratchCardCardPreview,
   "scratch-card": ScratchCardCardPreview,
+  "Emoji Reaction": EmojiReactionCardPreview,
+  "emoji-reaction": EmojiReactionCardPreview,
 };
 
 // ---------------------------------------------------------------------------

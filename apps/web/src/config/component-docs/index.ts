@@ -7,6 +7,7 @@ import { separatorDoc } from "./separator";
 import { breadcrumbDoc } from "./breadcrumb";
 import { skeletonDoc } from "./skeleton";
 import { colorGridDoc } from "./color-grid";
+import { emojiReactionDoc } from "./emoji-reaction";
 import { accordionDoc } from "./accordion";
 import { navBarDoc } from "./nav-bar";
 import { stepCarouselDoc } from "./step-carousel";
@@ -29,6 +30,7 @@ export * from "./separator";
 export * from "./breadcrumb";
 export * from "./skeleton";
 export * from "./color-grid";
+export * from "./emoji-reaction";
 export * from "./nav-bar";
 export * from "./step-carousel";
 export * from "./barcode";
@@ -55,6 +57,7 @@ const DOCS_MAP: Record<string, ComponentDocData> = {
   "skeleton": skeletonDoc,
   "color-grid": colorGridDoc,
   "color-palette": colorGridDoc,
+  "emoji-reaction": emojiReactionDoc,
   "step-carousel": stepCarouselDoc,
   "step-player": stepCarouselDoc,
   "barcode": barcodeDoc,

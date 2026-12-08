@@ -56,6 +56,11 @@ import {
   DEFAULT_SCRATCH_CARD_PROPS,
   ScratchCardCustomProps,
 } from "@/components/showcases/scratch-card";
+import {
+  emojiReactionShowcaseDefinition,
+  DEFAULT_EMOJI_REACTION_PROPS,
+  EmojiReactionCustomProps,
+} from "@/components/showcases/emoji-reaction";
 import { timerShowcaseDefinition } from "@/components/showcases/timer";
 import { githubActivityShowcaseDefinition } from "@/components/showcases/github-activity";
 import {
@@ -87,6 +92,7 @@ export {
   DEFAULT_SIGNATURE_PAD_PROPS,
   DEFAULT_RECORDER_PROPS,
   DEFAULT_SCRATCH_CARD_PROPS,
+  DEFAULT_EMOJI_REACTION_PROPS,
   DEFAULT_GENERIC_PROPS,
 };
 export type {
@@ -104,6 +110,7 @@ export type {
   SignaturePadCustomProps,
   RecorderCustomProps,
   ScratchCardCustomProps,
+  EmojiReactionCustomProps,
   GenericCustomProps,
 };
 
@@ -214,6 +221,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "progress": progressShowcaseDefinition,
   "recorder": recorderShowcaseDefinition,
   "scratch-card": scratchCardShowcaseDefinition,
+  "emoji-reaction": emojiReactionShowcaseDefinition,
   "timer": timerShowcaseDefinition,
   "stopwatch": timerShowcaseDefinition,
   "github-activity": githubActivityShowcaseDefinition,

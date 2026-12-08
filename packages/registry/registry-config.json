@@ -30,6 +30,12 @@
     "enabled": true
   },
   {
+    "name": "emoji-reaction",
+    "title": "Emoji Reaction",
+    "description": "A beautifully designed, accessible Emoji Reaction component.",
+    "enabled": true
+  },
+  {
     "name": "github-activity",
     "title": "Github Activity",
     "description": "A beautifully designed, accessible Github Activity component.",

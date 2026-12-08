@@ -342,6 +342,59 @@
       ]
     },
     {
+      "name": "emoji-reaction",
+      "type": "registry:ui",
+      "title": "Emoji Reaction",
+      "description": "A beautifully designed, accessible Emoji Reaction component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/emoji-reaction/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/emoji-bundle-data.ts",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/emoji-bundle-data.ts"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/emoji-bundle-popover.tsx",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/emoji-bundle-popover.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/emoji-bundle.ts",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/emoji-bundle.ts"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/emoji-reaction.tsx",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/emoji-reaction.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/emoji-spread-layer.tsx",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/emoji-spread-layer.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/types.ts"
+        }
+      ]
+    },
+    {
       "name": "github-activity",
       "type": "registry:ui",
       "title": "Github Activity",
