@@ -7,6 +7,7 @@ export * from "./components/github-activity";
 export * from "./components/nav-bar";
 export * from "./components/progress";
 export * from "./components/recorder";
+export * from "./components/scratch-card";
 export * from "./components/signature-pad";
 export * from "./components/slider";
 export * from "./components/step-carousel";

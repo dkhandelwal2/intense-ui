@@ -712,6 +712,43 @@
       ]
     },
     {
+      "name": "scratch-card",
+      "type": "registry:ui",
+      "title": "Scratch Card",
+      "description": "A beautifully designed, accessible Scratch Card component.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/scratch-card/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/scratch-card/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/scratch-card/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/scratch-card/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/scratch-card/paint-foil.ts",
+          "type": "registry:file",
+          "target": "components/ui/scratch-card/paint-foil.ts"
+        },
+        {
+          "path": "packages/registry/src/components/scratch-card/scratch-card.tsx",
+          "type": "registry:file",
+          "target": "components/ui/scratch-card/scratch-card.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/scratch-card/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/scratch-card/types.ts"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:ui",
       "title": "Signature Pad",

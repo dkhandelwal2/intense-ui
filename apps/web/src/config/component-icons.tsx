@@ -20,6 +20,7 @@ import {
   Activity,
   PenTool,
   Mic,
+  Ticket,
 } from "lucide-react";
 
 export type ComponentIconType = React.ComponentType<{ className?: string }>;
@@ -53,6 +54,7 @@ export const COMPONENT_ICONS: Record<string, ComponentIconType> = {
   "github-activity": Activity,
   "signature-pad": PenTool,
   "recorder": Mic,
+  "scratch-card": Ticket,
 };
 
 /**

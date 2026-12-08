@@ -33,6 +33,7 @@ import { ProgressCircular } from "@/components/ui/progress";
 import { StepCarousel } from "@/components/ui/step-carousel";
 import { Timer } from "@/components/ui/timer";
 import { Recorder } from "@/components/ui/recorder";
+import { ScratchCard } from "@/components/ui/scratch-card";
 
 // ---------------------------------------------------------------------------
 // Compact mini-card previews (used in index grid / listing cards)
@@ -197,6 +198,29 @@ const RecorderCardPreview = (
   </div>
 );
 
+const ScratchCardCardPreview = (
+  <div className="flex items-center justify-center scale-[0.72]">
+    <ScratchCard
+      width={240}
+      height={140}
+      variant="gift-ribbon"
+      foilPreset="silver"
+      coverText="Scratch to unwrap"
+      showProgress={false}
+      showReset={false}
+    >
+      <div className="flex flex-col items-center justify-center gap-1 p-3 text-center">
+        <span className="text-[10px] font-semibold uppercase tracking-widest text-amber-500">
+          Reward
+        </span>
+        <span className="font-mono text-lg font-bold tracking-wider text-foreground">
+          INTENSE30
+        </span>
+      </div>
+    </ScratchCard>
+  </div>
+);
+
 // ---------------------------------------------------------------------------
 // Card-grid mini previews — keyed by both title-case name and slug
 // ---------------------------------------------------------------------------
@@ -242,6 +266,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "signature-pad": SignaturePadCardPreview,
   "Recorder": RecorderCardPreview,
   "recorder": RecorderCardPreview,
+  "Scratch Card": ScratchCardCardPreview,
+  "scratch-card": ScratchCardCardPreview,
 };
 
 // ---------------------------------------------------------------------------

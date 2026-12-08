@@ -13,6 +13,7 @@ import { stepCarouselDoc } from "./step-carousel";
 import { barcodeDoc } from "./barcode";
 import { progressDoc } from "./progress";
 import { recorderDoc } from "./recorder";
+import { scratchCardDoc } from "./scratch-card";
 import { timerDoc } from "./timer";
 import { githubActivityDoc } from "./github-activity";
 import { signaturePadDoc } from "./signature-pad";
@@ -33,6 +34,7 @@ export * from "./step-carousel";
 export * from "./barcode";
 export * from "./progress";
 export * from "./recorder";
+export * from "./scratch-card";
 export * from "./timer";
 export * from "./github-activity";
 export * from "./signature-pad";
@@ -46,6 +48,7 @@ const DOCS_MAP: Record<string, ComponentDocData> = {
   "slider": sliderDoc,
   "progress": progressDoc,
   "recorder": recorderDoc,
+  "scratch-card": scratchCardDoc,
   "tooltip": tooltipDoc,
   "separator": separatorDoc,
   "breadcrumb": breadcrumbDoc,

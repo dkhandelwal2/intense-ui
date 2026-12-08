@@ -54,6 +54,12 @@
     "enabled": true
   },
   {
+    "name": "scratch-card",
+    "title": "Scratch Card",
+    "description": "A beautifully designed, accessible Scratch Card component.",
+    "enabled": true
+  },
+  {
     "name": "separator",
     "title": "Separator",
     "description": "Visual divider separating sections of content.",

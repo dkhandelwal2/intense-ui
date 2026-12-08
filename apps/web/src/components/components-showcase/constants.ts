@@ -23,6 +23,7 @@ const SLUG_CATEGORY_MAP: Record<string, Exclude<ComponentCategoryId, "all">> = {
   switch: "inputs",
   slider: "inputs",
   "signature-pad": "inputs",
+  "scratch-card": "inputs",
   accordion: "navigation",
   breadcrumb: "navigation",
   "nav-bar": "navigation",
@@ -55,6 +56,7 @@ export function getCategoryLabel(slug: string): string {
 export const BENTO_ORDER: readonly string[] = [
   "github-activity",
   "signature-pad",
+  "scratch-card",
   "button",
   "switch",
   "slider",

@@ -51,6 +51,11 @@ import {
   DEFAULT_RECORDER_PROPS,
   RecorderCustomProps,
 } from "@/components/showcases/recorder";
+import {
+  scratchCardShowcaseDefinition,
+  DEFAULT_SCRATCH_CARD_PROPS,
+  ScratchCardCustomProps,
+} from "@/components/showcases/scratch-card";
 import { timerShowcaseDefinition } from "@/components/showcases/timer";
 import { githubActivityShowcaseDefinition } from "@/components/showcases/github-activity";
 import {
@@ -81,6 +86,7 @@ export {
   DEFAULT_BARCODE_PROPS,
   DEFAULT_SIGNATURE_PAD_PROPS,
   DEFAULT_RECORDER_PROPS,
+  DEFAULT_SCRATCH_CARD_PROPS,
   DEFAULT_GENERIC_PROPS,
 };
 export type {
@@ -97,6 +103,7 @@ export type {
   BarcodeCustomProps,
   SignaturePadCustomProps,
   RecorderCustomProps,
+  ScratchCardCustomProps,
   GenericCustomProps,
 };
 
@@ -206,6 +213,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "barcode": barcodeShowcaseDefinition,
   "progress": progressShowcaseDefinition,
   "recorder": recorderShowcaseDefinition,
+  "scratch-card": scratchCardShowcaseDefinition,
   "timer": timerShowcaseDefinition,
   "stopwatch": timerShowcaseDefinition,
   "github-activity": githubActivityShowcaseDefinition,
