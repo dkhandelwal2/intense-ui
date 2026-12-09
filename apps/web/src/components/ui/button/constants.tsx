@@ -24,10 +24,10 @@ export const VARIANT_STYLES = {
 } as const;
 
 export const ACTION_CONFIGS = {
-  delete: { label: "Delete", prompt: "Are you sure?", success: "Deleted!", icon: Trash2, pillBg: "bg-red-600 hover:bg-red-500", accent: "text-red-600 dark:text-red-500", confirmBtn: "bg-white text-red-600 hover:bg-zinc-100" },
-  confirm: { label: "Confirm", prompt: "Proceed?", success: "Confirmed!", icon: Check, pillBg: "bg-emerald-600 hover:bg-emerald-500", accent: "text-emerald-600 dark:text-emerald-500", confirmBtn: "bg-white text-emerald-700 hover:bg-zinc-100" },
-  archive: { label: "Archive", prompt: "Archive item?", success: "Archived!", icon: Archive, pillBg: "bg-amber-600 hover:bg-amber-500", accent: "text-amber-600 dark:text-amber-500", confirmBtn: "bg-white text-amber-700 hover:bg-zinc-100" },
-  discard: { label: "Discard", prompt: "Discard?", success: "Discarded!", icon: AlertTriangle, pillBg: "bg-zinc-800 hover:bg-zinc-700", accent: "text-zinc-600 dark:text-zinc-400", confirmBtn: "bg-white text-zinc-950 hover:bg-zinc-100" },
+  delete: { label: "Delete", holdLabel: "Hold to Delete", prompt: "Are you sure?", success: "Deleted!", icon: Trash2, pillBg: "bg-red-600 hover:bg-red-500", holdFill: "bg-red-600", accent: "text-red-600 dark:text-red-500", confirmBtn: "bg-white text-red-600 hover:bg-zinc-100" },
+  confirm: { label: "Confirm", holdLabel: "Hold to Confirm", prompt: "Proceed?", success: "Confirmed!", icon: Check, pillBg: "bg-emerald-600 hover:bg-emerald-500", holdFill: "bg-emerald-600", accent: "text-emerald-600 dark:text-emerald-500", confirmBtn: "bg-white text-emerald-700 hover:bg-zinc-100" },
+  archive: { label: "Archive", holdLabel: "Hold to Archive", prompt: "Archive item?", success: "Archived!", icon: Archive, pillBg: "bg-amber-600 hover:bg-amber-500", holdFill: "bg-amber-600", accent: "text-amber-600 dark:text-amber-500", confirmBtn: "bg-white text-amber-700 hover:bg-zinc-100" },
+  discard: { label: "Discard", holdLabel: "Hold to Discard", prompt: "Discard?", success: "Discarded!", icon: AlertTriangle, pillBg: "bg-zinc-800 hover:bg-zinc-700", holdFill: "bg-zinc-800", accent: "text-zinc-600 dark:text-zinc-400", confirmBtn: "bg-white text-zinc-950 hover:bg-zinc-100" },
 };
 
 export const PLATFORM_ICONS: Record<string, React.ReactNode> = {

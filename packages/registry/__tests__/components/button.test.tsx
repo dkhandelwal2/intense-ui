@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { Button } from "../../src/components/button";
 
@@ -39,5 +39,36 @@ describe("Button Component", () => {
     render(<Button rounded>Pill Button</Button>);
     const btn = screen.getByRole("button");
     expect(btn.className).toContain("rounded-full");
+  });
+
+  it("supports hold-to-confirm mode and cancels on early release", () => {
+    vi.useFakeTimers();
+    const onConfirm = vi.fn();
+    render(
+      <Button
+        variant="confirmation"
+        confirmAction="delete"
+        confirmType="hold"
+        holdDuration={600}
+        onConfirm={onConfirm}
+      />
+    );
+
+    const btn = screen.getByRole("button", { name: "Hold to Delete" });
+    fireEvent.pointerDown(btn);
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
+    fireEvent.pointerUp(btn);
+    expect(onConfirm).not.toHaveBeenCalled();
+
+    fireEvent.pointerDown(btn);
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("Deleted!")).toBeInTheDocument();
+
+    vi.useRealTimers();
   });
 });

@@ -116,3 +116,6 @@ export type {
   AnimatedPenSquiggleIconProps,
 } from "./pen-squiggle-icon";
 
+export { HoldWaveFill } from "./hold-wave-fill";
+export type { HoldWaveFillProps } from "./hold-wave-fill";
+

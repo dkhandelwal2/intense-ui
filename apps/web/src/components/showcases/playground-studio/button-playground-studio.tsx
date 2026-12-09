@@ -122,10 +122,19 @@ export function ButtonPlaygroundStudio({ customProps, onChange, className, hideP
               },
             ]),
         {
-          id: "confirm-mode", label: "Icon-Based Confirmation", spec: "Morphing squircle icon instead of pill text", thumbnail: <span className="text-sm">🔲</span>,
-          actionType: "toggle" as const, toggleChecked: customProps.confirmType === "icon",
-          onToggleChange: (checked: boolean) => onChange((p) => ({ ...p, confirmType: checked ? "icon" : "pill", variant: "confirmation" })),
-          onSelect: () => onChange((p) => ({ ...p, confirmType: p.confirmType === "icon" ? "pill" : "icon", variant: "confirmation" })),
+          id: "confirm-pill", label: "Pill Confirmation", spec: "Expandable inline pill with confirm/cancel", thumbnail: <span className="text-sm">💊</span>,
+          isSelected: customProps.confirmType === "pill" && customProps.variant === "confirmation",
+          onSelect: () => onChange((p) => ({ ...p, confirmType: "pill", variant: "confirmation" })),
+        },
+        {
+          id: "confirm-icon", label: "Icon-Based Confirmation", spec: "Morphing squircle icon instead of pill text", thumbnail: <span className="text-sm">🔲</span>,
+          isSelected: customProps.confirmType === "icon" && customProps.variant === "confirmation",
+          onSelect: () => onChange((p) => ({ ...p, confirmType: "icon", variant: "confirmation" })),
+        },
+        {
+          id: "confirm-hold", label: "Hold to Confirm", spec: "Press & hold fill sweep to confirm action", thumbnail: <span className="text-sm">👆</span>,
+          isSelected: customProps.confirmType === "hold" && customProps.variant === "confirmation",
+          onSelect: () => onChange((p) => ({ ...p, confirmType: "hold", variant: "confirmation" })),
         },
         ...CONFIRM_ACTIONS.map((act) => ({
           id: `act-${act.id}`, label: act.label, spec: act.spec, thumbnail: <span className="text-sm">{act.badge}</span>,

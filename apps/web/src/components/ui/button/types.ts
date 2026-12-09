@@ -19,7 +19,8 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   loading?: boolean;
   onShare?: (platform: string) => void;
   confirmAction?: "delete" | "confirm" | "archive" | "discard";
-  confirmType?: "pill" | "icon";
+  confirmType?: "pill" | "icon" | "hold";
+  holdDuration?: number;
   onConfirm?: () => void;
 }
 
@@ -27,7 +28,8 @@ export interface ConfirmationButtonProps {
   className?: string;
   size?: "sm" | "md" | "lg";
   action?: "delete" | "confirm" | "archive" | "discard";
-  type?: "pill" | "icon";
+  type?: "pill" | "icon" | "hold";
+  holdDuration?: number;
   label?: string;
   confirmLabel?: string;
   cancelLabel?: string;

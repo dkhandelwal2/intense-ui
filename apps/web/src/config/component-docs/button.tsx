@@ -59,8 +59,9 @@ export const buttonDoc: ComponentDocData = {
     {
       title: "Confirmation Props",
       props: [
-        { prop: "confirmType", type: '"pill" | "icon"', defaultValue: '"pill"', description: "Morphing layout: 'pill' with label or 'icon' squircle micro-interaction." },
+        { prop: "confirmType", type: '"pill" | "icon" | "hold"', defaultValue: '"pill"', description: "Confirmation interaction: 'pill' morph, 'icon' squircle, or 'hold' press-and-hold fill sweep." },
         { prop: "confirmAction", type: '"delete" | "confirm" | "archive" | "discard"', defaultValue: '"delete"', description: "Action color and preset prompt theme." },
+        { prop: "holdDuration", type: "number", defaultValue: "1400", description: "Hold duration in milliseconds required to trigger confirmation when confirmType='hold'." },
         { prop: "onConfirm", type: "() => void", defaultValue: "-", description: "Callback triggered upon user confirmation." },
         { prop: "label", type: "string", defaultValue: "-", description: "Custom label text for initial idle state." },
         { prop: "confirmLabel", type: "string", defaultValue: "-", description: "Accessible label for confirm button." },

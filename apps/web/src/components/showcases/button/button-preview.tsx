@@ -79,7 +79,16 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
             <Button variant="confirmation" confirmAction="discard" confirmType="icon" onConfirm={() => setLastAction("Discarded (Icon)")} />
           </div>
         </div>
-        <span className="text-xs text-muted-foreground font-mono">{lastAction ? `${lastAction} executed in place!` : "Click any button to trigger in-place inline confirmation"}</span>
+        <div className="flex flex-col items-center gap-4 pt-2">
+          <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">3. Hold Mode (Press &amp; Hold)</span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Button variant="confirmation" confirmAction="delete" confirmType="hold" onConfirm={() => setLastAction("Deleted (Hold)")} />
+            <Button variant="confirmation" confirmAction="confirm" confirmType="hold" onConfirm={() => setLastAction("Confirmed (Hold)")} />
+            <Button variant="confirmation" confirmAction="archive" confirmType="hold" onConfirm={() => setLastAction("Archived (Hold)")} />
+            <Button variant="confirmation" confirmAction="discard" confirmType="hold" onConfirm={() => setLastAction("Discarded (Hold)")} />
+          </div>
+        </div>
+        <span className="text-xs text-muted-foreground font-mono">{lastAction ? `${lastAction} executed in place!` : "Click or press & hold any button to confirm"}</span>
       </div>
     );
   }

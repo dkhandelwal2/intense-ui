@@ -35,6 +35,13 @@ export default function ConfirmationButtonDemo() {
         <Button variant="confirmation" confirmAction="delete" confirmType="icon" onConfirm={() => console.log("Deleted (Icon)")} />
         <Button variant="confirmation" confirmAction="confirm" confirmType="icon" onConfirm={() => console.log("Confirmed (Icon)")} />
       </div>
+      {/* 3. Hold Mode (Press & Hold) */}
+      <div className="flex flex-wrap gap-4">
+        <Button variant="confirmation" confirmAction="delete" confirmType="hold" onConfirm={() => console.log("Deleted (Hold)")} />
+        <Button variant="confirmation" confirmAction="confirm" confirmType="hold" onConfirm={() => console.log("Confirmed (Hold)")} />
+        <Button variant="confirmation" confirmAction="archive" confirmType="hold" onConfirm={() => console.log("Archived (Hold)")} />
+        <Button variant="confirmation" confirmAction="discard" confirmType="hold" onConfirm={() => console.log("Discarded (Hold)")} />
+      </div>
     </div>
   );
 }`,

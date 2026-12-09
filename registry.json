@@ -305,6 +305,11 @@
           "target": "assets/svg/index.ts"
         },
         {
+          "path": "packages/registry/src/assets/svg/hold-wave-fill.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/hold-wave-fill.tsx"
+        },
+        {
           "path": "packages/registry/src/assets/svg/social-icons.tsx",
           "type": "registry:file",
           "target": "assets/svg/social-icons.tsx"

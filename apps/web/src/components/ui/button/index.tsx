@@ -17,7 +17,7 @@ export * from "./share-button";
 export function Button({
   children, className, variant = "default", size = "md", color, shareVariant,
   platforms, rounded = false, loading = false, onShare, confirmAction,
-  confirmType, onConfirm, onClick, disabled, ...props
+  confirmType, holdDuration, onConfirm, onClick, disabled, ...props
 }: ButtonProps) {
   const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
 
@@ -29,6 +29,7 @@ export function Button({
       <ConfirmationButton
         action={confirmAction || (variant === "delete" ? "delete" : "confirm")}
         type={confirmType || (size === "icon" ? "icon" : "pill")}
+        holdDuration={holdDuration}
         size={size === "icon" ? "md" : size}
         onConfirm={onConfirm}
         className={className}

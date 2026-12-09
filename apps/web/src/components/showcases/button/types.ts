@@ -8,7 +8,7 @@ export interface ButtonCustomProps {
   showIcon: boolean;
   iconPosition: "left" | "right";
   confirmAction: "delete" | "confirm" | "archive" | "discard";
-  confirmType: "pill" | "icon";
+  confirmType: "pill" | "icon" | "hold";
   shareVariant?: "default" | "glow" | "neumorphic";
   shareColor?: string;
   includeYoutube?: boolean;

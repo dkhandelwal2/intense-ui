@@ -31,7 +31,7 @@ export default function ShareButtonDemo() {
   if (props.variant === "confirmation") {
     const sizePart = props.size !== "md" ? `\n      size="${props.size}"` : "";
     const actionPart = props.confirmAction ? `\n      confirmAction="${props.confirmAction}"` : "";
-    const typePart = props.confirmType === "icon" ? `\n      confirmType="icon"` : "";
+    const typePart = props.confirmType !== "pill" ? `\n      confirmType="${props.confirmType}"` : "";
     return `import { Button } from "@/components/ui/button";
 
 export default function ConfirmationButtonDemo() {
