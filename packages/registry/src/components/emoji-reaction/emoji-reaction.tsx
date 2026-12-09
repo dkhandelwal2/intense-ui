@@ -335,7 +335,7 @@ export function EmojiReaction({
                   sizeConfig.buttonClass,
                   isSelected
                     ? "bg-black/8 dark:bg-white/15"
-                    : "hover:bg-black/5 dark:hover:bg-white/10"
+                    : ""
                 )}
               >
                 <span className="leading-none">{emoji}</span>
