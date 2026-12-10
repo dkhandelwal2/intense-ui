@@ -333,9 +333,6 @@ export function EmojiReaction({
                 className={cn(
                   "relative z-10 flex items-center justify-center rounded-full p-1 transition-colors cursor-pointer shrink-0",
                   sizeConfig.buttonClass,
-                  isSelected
-                    ? "bg-black/8 dark:bg-white/15"
-                    : ""
                 )}
               >
                 <span className="leading-none">{emoji}</span>
