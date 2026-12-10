@@ -1,0 +1,45 @@
+MIT License + Commons Clause License Condition v1.0 + Attribution
+
+Copyright (c) 2026 Deepak Khandelwal / Intense UI (https://intense-ui.vercel.app)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. Copyright & Attribution Notice
+The above copyright notice, this permission notice, and attribution to
+Intense UI (https://intense-ui.vercel.app) shall be included in all copies or
+substantial portions of the Software.
+
+Any project, application, or product that incorporates any portion of the
+Software must display a visible credit and link to https://intense-ui.vercel.app
+(for example, in the site footer, an about/credits page, or the project README).
+
+2. Commons Clause License Condition v1.0
+Without limiting other conditions in the License, the grant of rights under the
+License will not include, and the License does not grant to you, the right to
+Sell the Software.
+
+For purposes of the foregoing, "Sell" means practicing any or all of the
+rights granted to you under the License to provide to third parties, for a fee
+or other consideration (including without limitation fees for hosting or
+consulting/support services related to the Software), a product or service whose
+value derives, entirely or substantially, from the functionality of the
+Software. Specifically, you may NOT resell, redistribute, package, or port the
+components themselves as a standalone UI component library, template kit, or
+registry service.
+
+You MAY freely use, modify, and ship the Software inside your own personal or
+commercial applications, websites, and closed-source products.
+
+3. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
