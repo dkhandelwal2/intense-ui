@@ -1,12 +1,17 @@
 <div align="center">
 
-# Intense UI
+  <a href="https://intense-ui.vercel.app">
+    <img src="./apps/web/public/repoImage.png" alt="Intense UI" width="1200" height="630" />
+  </a>
 
 **Animated React & Tailwind CSS components, micro-interactions, and copy-paste registry primitives for modern web apps.**
 
-[![License](https://img.shields.io/badge/License-MIT%20%2B%20Commons%20Clause-blue.svg)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-0a0a0a?logo=nextdotjs&logoColor=FF0084)](https://nextjs.org/)
+[![Tailwind](https://img.shields.io/badge/Tailwind_CSS-0a0a0a?logo=tailwindcss&logoColor=FF0084)](https://tailwindcss.com/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-0a0a0a?logo=javascript&logoColor=FF0084)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![TypeScript](https://img.shields.io/badge/TypeScript-0a0a0a?logo=typescript&logoColor=FF0084)](https://www.typescriptlang.org/)
+[![Shadcn](https://img.shields.io/badge/shadcn-registry-FF0084?labelColor=0a0a0a)](https://ui.shadcn.com/)
+[![License](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause%20%2B%20Attribution-0a0a0a?labelColor=0a0a0a&color=FF0084)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 [Website](https://intense-ui.vercel.app) · [Components](https://intense-ui.vercel.app/docs/components) · [Installation](https://intense-ui.vercel.app/docs/installation) · [MCP Setup](https://intense-ui.vercel.app/mcp)
