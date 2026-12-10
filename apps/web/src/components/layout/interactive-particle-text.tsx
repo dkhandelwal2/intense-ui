@@ -13,9 +13,20 @@ interface Particle {
   vx: number;
   vy: number;
   size: number;
-  color: string;
-  activeColor: string;
+  mass: number;
+  friction: number;
+  springStrength: number;
+  splashAbility: number;
+  randomOffset: number;
   revealOffset: number;
+}
+
+interface RippleWave {
+  x: number;
+  y: number;
+  startTime: number;
+  duration: number;
+  maxRadius: number;
 }
 
 interface InteractiveParticleTextProps {
@@ -24,13 +35,30 @@ interface InteractiveParticleTextProps {
   height?: number;
 }
 
+function lerpChannel(a: number, b: number, t: number): number {
+  return Math.round(a + (b - a) * t);
+}
+
+function lerpRgb(
+  c1: readonly [number, number, number],
+  c2: readonly [number, number, number],
+  t: number
+): string {
+  const clamped = Math.max(0, Math.min(1, t));
+  return `rgb(${lerpChannel(c1[0], c2[0], clamped)}, ${lerpChannel(
+    c1[1],
+    c2[1],
+    clamped
+  )}, ${lerpChannel(c1[2], c2[2], clamped)})`;
+}
+
 /**
  * Interactive Particle Text Canvas
- * Replicates the signature ShitUI-style pixel particle wordmark:
- * - Geometric dot-matrix pixel grid rendering
- * - Radial cursor repulsion field on mousemove
- * - Shockwave blast explosion with spring-back recovery on click
- * - Smooth DPR 2x retina rendering
+ * - Geometric pixel-grid wordmark with crisp device-pixel squares
+ * - Per-particle randomized spring return (bouncy elastic overshoot)
+ * - Repulsive cursor field with wake drag, alternating swirl & fast-swipe splash
+ * - Expanding Gaussian-windowed click ripple shockwaves
+ * - Energy-interpolated brand colors & subtle idle diagonal sparkle
  */
 export function InteractiveParticleText({
   text = "INTENSE UI",
@@ -40,12 +68,23 @@ export function InteractiveParticleText({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const particlesRef = useRef<Particle[]>([]);
+  const ripplesRef = useRef<RippleWave[]>([]);
   const animationFrameRef = useRef<number | null>(null);
-  const mouseRef = useRef({ x: -9999, y: -9999, radius: 120 });
+  const mouseRef = useRef({
+    x: -9999,
+    y: -9999,
+    prevX: -9999,
+    prevY: -9999,
+    vx: 0,
+    vy: 0,
+    radius: 130,
+  });
   const dprRef = useRef(1);
+  const bleedYRef = useRef(0);
   const wakeRef = useRef<(() => void) | null>(null);
   const lastWidthRef = useRef(0);
   const lastScrollRef = useRef(-1);
+  const isDarkRef = useRef(true);
   const [containerHeight, setContainerHeight] = React.useState(height);
   const { resolvedTheme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
@@ -68,7 +107,6 @@ export function InteractiveParticleText({
     const width = container.clientWidth;
     if (width === 0) return;
 
-    // Adaptively scale canvas height proportionally to container width so text fills full width cleanly
     const effectiveHeight =
       width < 640
         ? Math.min(height, Math.max(84, Math.floor(width * 0.24)))
@@ -77,33 +115,26 @@ export function InteractiveParticleText({
     setContainerHeight(effectiveHeight);
 
     const dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
+    const bleedY = width < 640 ? 56 : 110;
     dprRef.current = dpr;
+    bleedYRef.current = bleedY;
     canvas.width = width * dpr;
-    canvas.height = effectiveHeight * dpr;
+    canvas.height = (effectiveHeight + bleedY * 2) * dpr;
 
-    const isDark =
+    isDarkRef.current =
       resolvedTheme === "dark" ||
       document.documentElement.classList.contains("dark");
 
-    const restingColor = isDark ? "rgba(244, 244, 245, 0.95)" : "rgba(24, 24, 27, 0.95)";
-    const accentColor = "#FF0084"; // Intense UI signature brand color
-
-    // Offscreen sampling canvas
     const offscreen = document.createElement("canvas");
     offscreen.width = width;
     offscreen.height = effectiveHeight;
     const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
     if (!offCtx) return;
 
-    // Dynamically scale font size with guaranteed bounds
-    // In Canvas 2D, "900 ${size}px system-ui, sans-serif" is universally valid across all platforms
-    // without triggering vendor-prefix parser drops (e.g., -apple-system in Chrome)
     const fontStack = (size: number) => `900 ${size}px system-ui, sans-serif`;
-
     const maxAllowedWidth = Math.floor(width * (width < 640 ? 0.94 : 0.98));
     const maxAllowedHeight = Math.floor(effectiveHeight * 0.88);
 
-    // Initial conservative estimate: ~10 chars in bold font
     let fontSize = Math.min(
       Math.floor(maxAllowedWidth / 5.5),
       maxAllowedHeight
@@ -113,7 +144,6 @@ export function InteractiveParticleText({
     offCtx.font = fontStack(fontSize);
     let measuredWidth = offCtx.measureText(text).width;
 
-    // Scale directly to target width, clamped to vertical bounds
     if (measuredWidth > 0) {
       fontSize = Math.min(
         maxAllowedHeight,
@@ -123,7 +153,6 @@ export function InteractiveParticleText({
       measuredWidth = offCtx.measureText(text).width;
     }
 
-    // Safety clamp: strictly guarantee the rendered text fits within maxAllowedWidth
     while (measuredWidth > maxAllowedWidth && fontSize > 12) {
       fontSize -= 1;
       offCtx.font = fontStack(fontSize);
@@ -140,13 +169,11 @@ export function InteractiveParticleText({
     const imgData = offCtx.getImageData(0, 0, width, effectiveHeight);
     const data = imgData.data;
 
-    // Adaptive sampling density: On mobile/responsive screens, use higher particle density (2px grid step)
-    // and lower alpha cutoff (40) so scaled-down letterforms (like 'S', 'N', 'U') remain completely solid and never break apart
     const isSmallPhone = width < 440;
     const isMobile = width < 640;
-    const step = isSmallPhone ? 2 : isMobile ? 2.5 : 4;
-    const particleSize = isSmallPhone ? 1.8 : isMobile ? 2.2 : 3.4;
-    const alphaThreshold = isMobile ? 40 : 60;
+    const step = isSmallPhone ? 2 : isMobile ? 2.5 : 3.2;
+    const particleSize = isSmallPhone ? 1.8 : isMobile ? 2.2 : 3;
+    const alphaThreshold = isMobile ? 45 : 95;
 
     const newParticles: Particle[] = [];
 
@@ -157,19 +184,23 @@ export function InteractiveParticleText({
 
         if (alpha > alphaThreshold) {
           const normX = width > 0 ? x / width : 0;
-          const jitter = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
+          const jitter =
+            ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
           const revealOffset = Math.min(0.6, normX * 0.42 + jitter * 0.18);
 
           newParticles.push({
             x,
-            y: y + 28,
+            y: y + bleedY + 28,
             originX: x,
-            originY: y,
+            originY: y + bleedY,
             vx: 0,
             vy: 0,
             size: particleSize,
-            color: restingColor,
-            activeColor: accentColor,
+            mass: 0.82 + Math.random() * 0.42,
+            friction: 0.915 + Math.random() * 0.03,
+            springStrength: 0.045 + Math.random() * 0.02,
+            splashAbility: Math.random() < 0.16 ? 1.6 : 1,
+            randomOffset: Math.random() * Math.PI * 2,
             revealOffset,
           });
         }
@@ -215,12 +246,12 @@ export function InteractiveParticleText({
     };
   }, [initParticles]);
 
-  // Main 60+ FPS physics render loop (pauses when offscreen or particles settle)
+  // Main 60+ FPS spring & ripple render loop
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
     let isVisible = true;
@@ -232,29 +263,54 @@ export function InteractiveParticleText({
       const dpr = dprRef.current;
       const width = canvas.width / dpr;
       const h = canvas.height / dpr;
+      const now = performance.now();
+      const timeSec = now * 0.001;
 
       ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, width, h);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const particles = particlesRef.current;
       const mouse = mouseRef.current;
       const mouseRadius = mouse.radius;
       const mouseRadiusSq = mouseRadius * mouseRadius;
+      const mouseSpeed = Math.hypot(mouse.vx, mouse.vy);
+      // Decay mouse velocity each frame so cursor wake settles smoothly
+      mouse.vx *= 0.65;
+      mouse.vy *= 0.65;
+
+      // Filter active click ripples
+      const ripples = ripplesRef.current.filter(
+        (r) => now - r.startTime < r.duration
+      );
+      ripplesRef.current = ripples;
+
       const scrollProgress = reducedMotionRef.current
         ? 1
         : scrollYProgressRef.current.get();
 
-      const scrollMoved = Math.abs(scrollProgress - lastScrollRef.current) > 0.001;
+      const scrollMoved =
+        Math.abs(scrollProgress - lastScrollRef.current) > 0.001;
       lastScrollRef.current = scrollProgress;
-      let needsNextFrame = scrollMoved;
+
+      const isDark = isDarkRef.current;
+      const primaryRgb: readonly [number, number, number] = isDark
+        ? [244, 244, 245]
+        : [24, 24, 27];
+      const secondaryRgb: readonly [number, number, number] = [255, 0, 132];
+      const highlightRgb: readonly [number, number, number] = [255, 133, 196];
+
+      let needsNextFrame =
+        scrollMoved || ripples.length > 0 || mouseSpeed > 0.25;
 
       if (scrollProgress > 0.005) {
         const revealSpan = 0.4;
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          const raw = Math.min(1, Math.max(0, (scrollProgress - p.revealOffset) / revealSpan));
+          const raw = Math.min(
+            1,
+            Math.max(0, (scrollProgress - p.revealOffset) / revealSpan)
+          );
           const eased = raw * raw * (3 - 2 * raw);
 
           if (eased <= 0.01) {
@@ -265,53 +321,116 @@ export function InteractiveParticleText({
             continue;
           }
 
-          // 1. Mouse Repulsion Physics (centered directly on cursor with zero offset)
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
+          // 1. Repulsive Cursor Field + Wake Drag + Swirl + Fast-Swipe Splash
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
           const distSq = dx * dx + dy * dy;
 
-          let isExcited = false;
+          if (distSq < mouseRadiusSq && distSq > 0.0001) {
+            const d = Math.sqrt(distSq);
+            const falloff = Math.pow(1 - d / mouseRadius, 1.45);
+            const nx = dx / d;
+            const ny = dy / d;
 
-          if (distSq < mouseRadiusSq && distSq > 0) {
-            const dist = Math.sqrt(distSq);
-            const force = (mouseRadius - dist) / mouseRadius;
-            const angle = Math.atan2(dy, dx);
-            p.vx -= Math.cos(angle) * force * 6.5;
-            p.vy -= Math.sin(angle) * force * 6.5;
-            isExcited = true;
+            const pushForce = (13 / p.mass) * falloff;
+            p.vx += nx * pushForce;
+            p.vy += ny * pushForce;
+
+            if (mouseSpeed > 0.3) {
+              p.vx += (0.36 / p.mass) * falloff * mouse.vx;
+              p.vy += (0.36 / p.mass) * falloff * mouse.vy;
+            }
+
+            const swirlDir = i % 2 === 0 ? 1 : -1;
+            const swirlForce = (0.15 * mouseSpeed + 1.2) * falloff * 0.45 * swirlDir;
+            p.vx += -ny * swirlForce;
+            p.vy += nx * swirlForce;
+
+            if (mouseSpeed > 5.5 && p.splashAbility > 1) {
+              p.vy -= (0.35 * mouseSpeed + 2.5) * falloff;
+              p.vx += 4 * Math.sin(p.randomOffset) * falloff;
+            }
           }
 
-          // 2. Scroll-linked target Y + Spring Hooke's Law Return
-          const targetY = p.originY + (1 - eased) * 28;
-          const springX = (p.originX - p.x) * 0.12;
-          const springY = (targetY - p.y) * 0.12;
+          // 2. Expanding Gaussian Click Ripple Waves
+          for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
+            const r = ripples[rIdx];
+            const progress = (now - r.startTime) / r.duration;
+            const ringR = progress * r.maxRadius;
+            const band = 32 + (1 - progress) * 20;
+            const rdx = p.x - r.x;
+            const rdy = p.y - r.y;
+            const rDist = Math.hypot(rdx, rdy);
+            const diff = Math.abs(rDist - ringR);
 
-          p.vx = (p.vx + springX) * 0.78;
-          p.vy = (p.vy + springY) * 0.78;
+            if (diff < band && rDist > 0.01) {
+              const wave =
+                Math.exp(-Math.pow(diff / (0.5 * band), 2)) *
+                Math.sin(progress * Math.PI) *
+                (11 / p.mass);
+              p.vx += (rdx / rDist) * wave;
+              p.vy += (rdy / rDist) * wave;
+            }
+          }
+
+          // 3. Per-Particle Bouncy Spring Return
+          const targetY = p.originY + (1 - eased) * 28;
+          p.vx += (p.originX - p.x) * p.springStrength;
+          p.vy += (targetY - p.y) * p.springStrength;
+
+          p.vx *= p.friction;
+          p.vy *= p.friction;
 
           p.x += p.vx;
           p.y += p.vy;
 
-          // 3. Render pixel square with scroll-driven opacity & scale
-          const displacement =
-            Math.abs(p.x - p.originX) + Math.abs(p.y - targetY);
-          if (
-            isExcited ||
-            displacement > 0.15 ||
-            Math.abs(p.vx) > 0.05 ||
-            Math.abs(p.vy) > 0.05
-          ) {
+          const distFromHome = Math.hypot(p.x - p.originX, p.y - targetY);
+          const speed = Math.hypot(p.vx, p.vy);
+
+          if (distFromHome > 0.12 || speed > 0.04) {
             needsNextFrame = true;
           }
 
-          const renderSize = p.size * (0.45 + 0.55 * eased);
+          // 4. Energy-based RGB blending + subtle idle sparkle
+          const energy = Math.min(
+            1,
+            Math.max(0, (distFromHome / 22) * 0.72 + (speed / 3.2) * 0.55)
+          );
+
+          let fillColor: string;
+          if (energy > 0.75 && distFromHome > 25) {
+            const highlightT = Math.min(1, (distFromHome - 25) / 25);
+            fillColor = lerpRgb(secondaryRgb, highlightRgb, highlightT);
+          } else if (energy > 0.02) {
+            fillColor = lerpRgb(primaryRgb, secondaryRgb, energy);
+          } else if (!reducedMotionRef.current) {
+            const sparkle = Math.sin(
+              0.03 * p.originX + 0.03 * p.originY + 1.5 * timeSec + p.randomOffset
+            );
+            if (sparkle > 0.92) {
+              fillColor = lerpRgb(
+                primaryRgb,
+                highlightRgb,
+                (sparkle - 0.92) * 2.2
+              );
+            } else {
+              fillColor = lerpRgb(primaryRgb, secondaryRgb, 0);
+            }
+          } else {
+            fillColor = lerpRgb(primaryRgb, secondaryRgb, 0);
+          }
+
+          // Crisp device-pixel square with subtle 0.4px grid gap
+          const scaledPixel = p.size * (0.45 + 0.55 * eased) * dpr;
+          const rectSize = Math.max(1, scaledPixel - 0.4);
           ctx.globalAlpha = eased;
-          ctx.fillStyle = isExcited
-            ? "#FF0084"
-            : displacement > 3
-            ? "rgba(255, 0, 132, 0.85)"
-            : p.color;
-          ctx.fillRect(p.x, p.y, renderSize, renderSize);
+          ctx.fillStyle = fillColor;
+          ctx.fillRect(
+            Math.round(p.x * dpr - 0.5 * scaledPixel),
+            Math.round(p.y * dpr - 0.5 * scaledPixel),
+            rectSize,
+            rectSize
+          );
         }
       }
 
@@ -357,8 +476,6 @@ export function InteractiveParticleText({
     };
   }, []);
 
-  // Update pointer coordinates with exact logical coordinate mapping
-  // Accounts for CSS scaling (footerScale), animated width, and high-DPR displays
   const updatePointerCoords = useCallback((clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -366,14 +483,24 @@ export function InteractiveParticleText({
     if (rect.width === 0 || rect.height === 0) return;
 
     const dpr = dprRef.current;
-    const logicalWidth = canvas.width / dpr;
-    const logicalHeight = canvas.height / dpr;
+    const scaleX = canvas.width / dpr / rect.width;
+    const scaleY = canvas.height / dpr / rect.height;
 
-    const scaleX = logicalWidth / rect.width;
-    const scaleY = logicalHeight / rect.height;
+    const nextX = (clientX - rect.left) * scaleX;
+    const nextY = (clientY - rect.top) * scaleY;
 
-    mouseRef.current.x = (clientX - rect.left) * scaleX;
-    mouseRef.current.y = (clientY - rect.top) * scaleY;
+    const m = mouseRef.current;
+    if (m.x > -9000) {
+      m.vx = nextX - m.x;
+      m.vy = nextY - m.y;
+    } else {
+      m.vx = 0;
+      m.vy = 0;
+    }
+    m.prevX = m.x;
+    m.prevY = m.y;
+    m.x = nextX;
+    m.y = nextY;
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -384,9 +511,10 @@ export function InteractiveParticleText({
   const handlePointerLeave = () => {
     mouseRef.current.x = -9999;
     mouseRef.current.y = -9999;
+    mouseRef.current.vx = 0;
+    mouseRef.current.vy = 0;
   };
 
-  // Click shockwave particle explosion
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -394,28 +522,26 @@ export function InteractiveParticleText({
     if (rect.width === 0 || rect.height === 0) return;
 
     const dpr = dprRef.current;
-    const scaleX = (canvas.width / dpr) / rect.width;
-    const scaleY = (canvas.height / dpr) / rect.height;
+    const scaleX = canvas.width / dpr / rect.width;
+    const scaleY = canvas.height / dpr / rect.height;
 
     const clickX = (e.clientX - rect.left) * scaleX;
     const clickY = (e.clientY - rect.top) * scaleY;
 
-    const particles = particlesRef.current;
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const dx = p.x - clickX;
-      const dy = p.y - clickY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      const angle = Math.atan2(dy, dx);
-      // Falloff shockwave: closer particles get blasted harder
-      const shockForce = Math.max(0, 18 - dist * 0.04) + Math.random() * 8;
-
-      p.vx += Math.cos(angle) * shockForce + (Math.random() - 0.5) * 6;
-      p.vy += Math.sin(angle) * shockForce - Math.random() * 8; // upward bias
-    }
+    ripplesRef.current = [
+      ...ripplesRef.current.slice(-5),
+      {
+        x: clickX,
+        y: clickY,
+        startTime: performance.now(),
+        duration: 900,
+        maxRadius: 420,
+      },
+    ];
     wakeRef.current?.();
   };
+
+  const bleedY = bleedYRef.current;
 
   return (
     <div
@@ -424,20 +550,21 @@ export function InteractiveParticleText({
       onPointerLeave={handlePointerLeave}
       onClick={handleClick}
       className={cn(
-        "relative w-full max-w-full overflow-hidden select-none cursor-pointer flex justify-center items-center pointer-events-auto",
+        "relative w-full max-w-full overflow-visible select-none cursor-pointer flex justify-center items-center pointer-events-auto",
         className
       )}
       style={{ height: containerHeight }}
     >
       <canvas
         ref={canvasRef}
-        className="block w-full min-w-0 max-w-full h-full pointer-events-none"
+        className="block w-full min-w-0 max-w-full pointer-events-none absolute inset-x-0"
         style={{
-          height: containerHeight,
+          top: -bleedY,
+          height: containerHeight + bleedY * 2,
+          imageRendering: "pixelated",
         }}
       />
-      {/* Subtle bottom gradual fade overlay (matches ShitUI style) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-12 bg-gradient-to-t from-background via-background/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-12" />
     </div>
   );
 }

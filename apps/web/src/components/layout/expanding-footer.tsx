@@ -297,7 +297,7 @@ export function ExpandingFooter() {
 
           {/* 3. Bottom Section: Full-Width Interactive Particle Wordmark + Copyright at Bottom */}
           <div className="flex flex-col items-center gap-4 sm:gap-6 w-full">
-            <div className="w-full overflow-hidden">
+            <div className="w-full overflow-visible">
               <InteractiveParticleText
                 text={FOOTER_CONFIG.wordmark.text}
                 height={240}
