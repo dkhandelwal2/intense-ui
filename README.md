@@ -128,3 +128,15 @@ Licensed under **MIT + Commons Clause v1.0 + Attribution**. See [LICENSE](./LICE
 
 - Issues & Pull Requests: [GitHub Issues](https://github.com/dkhandelwal2/intense-ui/issues)
 - Email: [intenseui.official@gmail.com](mailto:intenseui.official@gmail.com)
+
+---
+
+<div align="center">
+  <a href="https://intense-ui.vercel.app">
+    <img src="./apps/web/public/logo-icon.png" alt="intense Logo" width="60" />
+  </a>
+  <br /><br />
+  <p>
+    Made with ❤️ from India
+  </p>
+</div>
