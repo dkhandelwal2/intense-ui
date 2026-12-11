@@ -105,4 +105,42 @@ describe("MorphingChart", () => {
 
     expect(screen.getByText("YouTube")).toBeInTheDocument();
   });
+
+  it("caps and normalizes total item percentages to at most 100%", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const overLimitItems = [
+      {
+        id: "a",
+        name: "Alpha",
+        amount: 600,
+        formattedAmount: "$600",
+        percentage: 60,
+        barHeightPercent: 60,
+      },
+      {
+        id: "b",
+        name: "Beta",
+        amount: 500,
+        formattedAmount: "$500",
+        percentage: 50,
+        barHeightPercent: 50,
+      },
+      {
+        id: "c",
+        name: "Gamma",
+        amount: 400,
+        formattedAmount: "$400",
+        percentage: 40,
+        barHeightPercent: 40,
+      },
+    ];
+
+    render(<MorphingChart items={overLimitItems} />);
+
+    expect(warnSpy).toHaveBeenCalledTimes(1);
+    expect(screen.getByText("40%")).toBeInTheDocument();
+    expect(screen.getByText("33%")).toBeInTheDocument();
+    expect(screen.getByText("27%")).toBeInTheDocument();
+    warnSpy.mockRestore();
+  });
 });

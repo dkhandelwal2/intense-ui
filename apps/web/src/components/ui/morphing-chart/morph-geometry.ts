@@ -1,3 +1,5 @@
+import type { MorphingChartItem } from "./types";
+
 export type MorphPhase =
   | "chart"
   | "to-list-collapse"
@@ -108,4 +110,46 @@ export function computeItemMorphFrame(params: {
     case "to-chart-move":
       return { x: tokenChartX, y: barTop + 4, width: TOKEN_SIZE, height: TOKEN_SIZE, borderRadius: TOKEN_SIZE / 2, delay: chartIdx * 0.032 };
   }
+}
+
+/**
+ * Ensures item percentages are non-negative and their total never exceeds 100%.
+ * When total > 100, scales items proportionally to sum to 100 using largest-remainder rounding.
+ */
+export function normalizeMorphingChartItems(
+  items: readonly MorphingChartItem[]
+): MorphingChartItem[] {
+  const sanitized = items.map((item) => ({
+    ...item,
+    percentage: Number.isFinite(item.percentage) ? Math.max(0, item.percentage) : 0,
+  }));
+
+  const total = sanitized.reduce((sum, item) => sum + item.percentage, 0);
+  if (total <= 100 || total === 0) {
+    return sanitized;
+  }
+
+  if (process.env.NODE_ENV !== "production") {
+    console.warn(
+      `[MorphingChart] Total item percentage (${total}%) exceeds 100%. Scaling values proportionally to 100%.`
+    );
+  }
+
+  const exact = sanitized.map((item) => (item.percentage / total) * 100);
+  const floored = exact.map((val) => Math.floor(val));
+  let remainder = 100 - floored.reduce((sum, val) => sum + val, 0);
+
+  const rankedByFraction = exact
+    .map((val, idx) => ({ idx, frac: val - floored[idx] }))
+    .sort((a, b) => b.frac - a.frac);
+
+  for (let i = 0; i < rankedByFraction.length && remainder > 0; i++) {
+    floored[rankedByFraction[i].idx] += 1;
+    remainder -= 1;
+  }
+
+  return sanitized.map((item, idx) => ({
+    ...item,
+    percentage: floored[idx],
+  }));
 }

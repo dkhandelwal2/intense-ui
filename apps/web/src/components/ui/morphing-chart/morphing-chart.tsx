@@ -8,6 +8,7 @@ import {
   STAGE_VIEWPORT_HEIGHT,
   computeItemMorphFrame,
   computeStageMetrics,
+  normalizeMorphingChartItems,
   type MorphPhase,
   type SortOrder,
 } from "./morph-geometry";
@@ -19,7 +20,7 @@ export function MorphingChart({
   view: controlledView,
   defaultView = "chart",
   onViewChange,
-  items = DEFAULT_MORPHING_CHART_ITEMS,
+  items: rawItems = DEFAULT_MORPHING_CHART_ITEMS,
   showFilters = true,
   showFilterLabel = false,
   filterLabel = "Filters",
@@ -32,6 +33,7 @@ export function MorphingChart({
 }: MorphingChartProps) {
   const shouldReduceMotion = useReducedMotion();
   const isControlled = controlledView !== undefined;
+  const items = useMemo(() => normalizeMorphingChartItems(rawItems), [rawItems]);
 
   const [internalView, setInternalView] = useState<MorphingChartView>(defaultView);
   const activeView = isControlled ? controlledView : internalView;
