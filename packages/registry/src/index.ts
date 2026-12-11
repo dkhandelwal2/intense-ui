@@ -13,5 +13,6 @@ export * from "./components/signature-pad";
 export * from "./components/slider";
 export * from "./components/step-carousel";
 export * from "./components/switch";
+export * from "./components/tag-picker";
 export * from "./components/timer";
 export * from "./components/tooltip";

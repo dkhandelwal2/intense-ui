@@ -102,6 +102,12 @@
     "enabled": true
   },
   {
+    "name": "tag-picker",
+    "title": "Tag Picker",
+    "description": "A beautifully designed, accessible Tag Picker component.",
+    "enabled": true
+  },
+  {
     "name": "timer",
     "title": "Timer",
     "description": "A beautifully designed, accessible Timer component.",

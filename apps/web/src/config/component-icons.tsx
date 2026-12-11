@@ -22,6 +22,7 @@ import {
   Mic,
   Ticket,
   SmilePlus,
+  Tag,
 } from "lucide-react";
 
 export type ComponentIconType = React.ComponentType<{ className?: string }>;
@@ -57,6 +58,7 @@ export const COMPONENT_ICONS: Record<string, ComponentIconType> = {
   "recorder": Mic,
   "scratch-card": Ticket,
   "emoji-reaction": SmilePlus,
+  "tag-picker": Tag,
 };
 
 /**

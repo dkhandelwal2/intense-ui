@@ -35,6 +35,7 @@ export const PlaygroundStudioOptionsPanel = React.memo(function PlaygroundStudio
             {step.rows.map((row) => (
               <div
                 key={row.id}
+                title={row.spec ? `${row.label} — ${row.spec}` : row.label}
                 onClick={
                   row.actionType === "toggle"
                     ? () => row.onToggleChange?.(!row.toggleChecked)
@@ -49,6 +50,7 @@ export const PlaygroundStudioOptionsPanel = React.memo(function PlaygroundStudio
               >
                 <div className="min-w-0 pr-1.5">
                   <div
+                    title={row.label}
                     className={cn(
                       "text-[10.5px] 2xl:text-xs font-bold truncate leading-tight",
                       row.isSelected
@@ -58,7 +60,10 @@ export const PlaygroundStudioOptionsPanel = React.memo(function PlaygroundStudio
                   >
                     {row.label}
                   </div>
-                  <div className="text-[8.5px] 2xl:text-[9px] text-zinc-400 dark:text-zinc-500 font-mono truncate">
+                  <div
+                    title={row.spec}
+                    className="text-[8.5px] 2xl:text-[9px] text-zinc-400 dark:text-zinc-500 font-mono truncate"
+                  >
                     {row.spec}
                   </div>
                 </div>

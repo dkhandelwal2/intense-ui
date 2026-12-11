@@ -972,6 +972,39 @@
       ]
     },
     {
+      "name": "tag-picker",
+      "type": "registry:ui",
+      "title": "Tag Picker",
+      "description": "A beautifully designed, accessible Tag Picker component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/tag-picker/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/tag-picker/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/tag-picker/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/tag-picker/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/tag-picker/tag-picker.tsx",
+          "type": "registry:file",
+          "target": "components/ui/tag-picker/tag-picker.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/tag-picker/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/tag-picker/types.ts"
+        }
+      ]
+    },
+    {
       "name": "timer",
       "type": "registry:ui",
       "title": "Timer",

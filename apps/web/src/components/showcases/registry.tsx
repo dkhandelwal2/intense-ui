@@ -61,6 +61,11 @@ import {
   DEFAULT_EMOJI_REACTION_PROPS,
   EmojiReactionCustomProps,
 } from "@/components/showcases/emoji-reaction";
+import {
+  tagPickerShowcaseDefinition,
+  DEFAULT_TAG_PICKER_PROPS,
+  TagPickerCustomProps,
+} from "@/components/showcases/tag-picker";
 import { timerShowcaseDefinition } from "@/components/showcases/timer";
 import { githubActivityShowcaseDefinition } from "@/components/showcases/github-activity";
 import {
@@ -93,6 +98,7 @@ export {
   DEFAULT_RECORDER_PROPS,
   DEFAULT_SCRATCH_CARD_PROPS,
   DEFAULT_EMOJI_REACTION_PROPS,
+  DEFAULT_TAG_PICKER_PROPS,
   DEFAULT_GENERIC_PROPS,
 };
 export type {
@@ -111,6 +117,7 @@ export type {
   RecorderCustomProps,
   ScratchCardCustomProps,
   EmojiReactionCustomProps,
+  TagPickerCustomProps,
   GenericCustomProps,
 };
 
@@ -222,6 +229,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "recorder": recorderShowcaseDefinition,
   "scratch-card": scratchCardShowcaseDefinition,
   "emoji-reaction": emojiReactionShowcaseDefinition,
+  "tag-picker": tagPickerShowcaseDefinition,
   "timer": timerShowcaseDefinition,
   "stopwatch": timerShowcaseDefinition,
   "github-activity": githubActivityShowcaseDefinition,

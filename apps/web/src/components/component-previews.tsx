@@ -35,6 +35,7 @@ import { Timer } from "@/components/ui/timer";
 import { Recorder } from "@/components/ui/recorder";
 import { ScratchCard } from "@/components/ui/scratch-card";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
+import { TagPicker } from "@/components/ui/tag-picker";
 
 // ---------------------------------------------------------------------------
 // Compact mini-card previews (used in index grid / listing cards)
@@ -234,6 +235,24 @@ const EmojiReactionCardPreview = (
   </div>
 );
 
+const TagPickerCardPreview = (
+  <div className="flex w-full max-w-[320px] items-center justify-center scale-[0.82]">
+    <TagPicker
+      size="sm"
+      tags={[
+        "Node",
+        "JavaScript",
+        "Express",
+        "React",
+        "Vue",
+        "Next",
+        "TypeScript",
+        "Svelte",
+      ]}
+    />
+  </div>
+);
+
 // ---------------------------------------------------------------------------
 // Card-grid mini previews — keyed by both title-case name and slug
 // ---------------------------------------------------------------------------
@@ -283,6 +302,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "scratch-card": ScratchCardCardPreview,
   "Emoji Reaction": EmojiReactionCardPreview,
   "emoji-reaction": EmojiReactionCardPreview,
+  "Tag Picker": TagPickerCardPreview,
+  "tag-picker": TagPickerCardPreview,
 };
 
 // ---------------------------------------------------------------------------
