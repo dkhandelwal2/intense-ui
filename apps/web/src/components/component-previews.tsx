@@ -36,6 +36,7 @@ import { Recorder } from "@/components/ui/recorder";
 import { ScratchCard } from "@/components/ui/scratch-card";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { TagPicker } from "@/components/ui/tag-picker";
+import { MorphingChart } from "@/components/ui/morphing-chart";
 
 // ---------------------------------------------------------------------------
 // Compact mini-card previews (used in index grid / listing cards)
@@ -253,6 +254,12 @@ const TagPickerCardPreview = (
   </div>
 );
 
+const MorphingChartCardPreview = (
+  <div className="flex w-full items-center justify-center scale-[0.76]">
+    <MorphingChart />
+  </div>
+);
+
 // ---------------------------------------------------------------------------
 // Card-grid mini previews — keyed by both title-case name and slug
 // ---------------------------------------------------------------------------
@@ -304,6 +311,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "emoji-reaction": EmojiReactionCardPreview,
   "Tag Picker": TagPickerCardPreview,
   "tag-picker": TagPickerCardPreview,
+  "Morphing Chart": MorphingChartCardPreview,
+  "morphing-chart": MorphingChartCardPreview,
 };
 
 // ---------------------------------------------------------------------------

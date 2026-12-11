@@ -22,3 +22,4 @@ export * from "./recorder-playground-studio";
 export * from "./scratch-card-playground-studio";
 export * from "./emoji-reaction-playground-studio";
 export * from "./tag-picker-playground-studio";
+export * from "./morphing-chart-playground-studio";

@@ -66,10 +66,12 @@ export const DeckCodeViewer = React.memo(function DeckCodeViewer({
 
       {/* Code & Props Panel Area */}
       {activeCodeTab === "props" ? (
-        <div className="p-3 rounded-xl bg-muted/40 border border-border text-foreground overflow-y-auto subtle-scrollbar flex-1 min-h-0">
-          {propsTable || (
-            <p className="text-xs text-muted-foreground">No props documentation available.</p>
-          )}
+        <div className="rounded-xl bg-muted/40 border border-border text-foreground overflow-hidden flex-1 min-h-0 flex flex-col">
+          <div className="px-3 pb-3 pt-0 overflow-y-auto subtle-scrollbar flex-1 min-h-0">
+            {propsTable || (
+              <p className="pt-3 text-xs text-muted-foreground">No props documentation available.</p>
+            )}
+          </div>
         </div>
       ) : (
         <div className="relative rounded-xl border border-border flex-1 min-h-0 flex flex-col overflow-hidden w-full h-full">

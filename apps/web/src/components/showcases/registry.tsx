@@ -66,6 +66,11 @@ import {
   DEFAULT_TAG_PICKER_PROPS,
   TagPickerCustomProps,
 } from "@/components/showcases/tag-picker";
+import {
+  morphingChartShowcaseDefinition,
+  DEFAULT_MORPHING_CHART_PROPS,
+  MorphingChartCustomProps,
+} from "@/components/showcases/morphing-chart";
 import { timerShowcaseDefinition } from "@/components/showcases/timer";
 import { githubActivityShowcaseDefinition } from "@/components/showcases/github-activity";
 import {
@@ -99,6 +104,7 @@ export {
   DEFAULT_SCRATCH_CARD_PROPS,
   DEFAULT_EMOJI_REACTION_PROPS,
   DEFAULT_TAG_PICKER_PROPS,
+  DEFAULT_MORPHING_CHART_PROPS,
   DEFAULT_GENERIC_PROPS,
 };
 export type {
@@ -118,6 +124,7 @@ export type {
   ScratchCardCustomProps,
   EmojiReactionCustomProps,
   TagPickerCustomProps,
+  MorphingChartCustomProps,
   GenericCustomProps,
 };
 
@@ -230,6 +237,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "scratch-card": scratchCardShowcaseDefinition,
   "emoji-reaction": emojiReactionShowcaseDefinition,
   "tag-picker": tagPickerShowcaseDefinition,
+  "morphing-chart": morphingChartShowcaseDefinition,
   "timer": timerShowcaseDefinition,
   "stopwatch": timerShowcaseDefinition,
   "github-activity": githubActivityShowcaseDefinition,

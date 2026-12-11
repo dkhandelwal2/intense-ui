@@ -623,6 +623,74 @@
       ]
     },
     {
+      "name": "morphing-chart",
+      "type": "registry:ui",
+      "title": "Morphing Chart",
+      "description": "A beautifully designed, accessible Morphing Chart component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/morphing-chart/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morphing-chart/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morphing-chart/morph-geometry.ts",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/morph-geometry.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morphing-chart/morphing-chart-header.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/morphing-chart-header.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morphing-chart/morphing-chart-item.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/morphing-chart-item.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morphing-chart/morphing-chart.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/morphing-chart.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morphing-chart/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/morphing-chart/types.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/index.ts",
+          "type": "registry:file",
+          "target": "assets/svg/index.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/morphing-chart-brand-icons.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/morphing-chart-brand-icons.tsx"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/morphing-chart-switcher-icon.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/morphing-chart-switcher-icon.tsx"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/morphing-chart-water-fill.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/morphing-chart-water-fill.tsx"
+        }
+      ]
+    },
+    {
       "name": "nav-bar",
       "type": "registry:ui",
       "title": "Nav Bar",

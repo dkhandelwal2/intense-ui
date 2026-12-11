@@ -119,3 +119,15 @@ export type {
 export { HoldWaveFill } from "./hold-wave-fill";
 export type { HoldWaveFillProps } from "./hold-wave-fill";
 
+export { MorphingChartBrandIcon } from "./morphing-chart-brand-icons";
+export type {
+  MorphingChartBrandIconKey,
+  MorphingChartBrandIconProps,
+} from "./morphing-chart-brand-icons";
+
+export { MorphingChartSwitcherIcon } from "./morphing-chart-switcher-icon";
+export type { MorphingChartSwitcherIconProps } from "./morphing-chart-switcher-icon";
+
+export { MorphingChartWaterFill } from "./morphing-chart-water-fill";
+export type { MorphingChartWaterFillProps } from "./morphing-chart-water-fill";
+

@@ -16,6 +16,7 @@ import { progressDoc } from "./progress";
 import { recorderDoc } from "./recorder";
 import { scratchCardDoc } from "./scratch-card";
 import { tagPickerDoc } from "./tag-picker";
+import { morphingChartDoc } from "./morphing-chart";
 import { timerDoc } from "./timer";
 import { githubActivityDoc } from "./github-activity";
 import { signaturePadDoc } from "./signature-pad";
@@ -39,6 +40,7 @@ export * from "./progress";
 export * from "./recorder";
 export * from "./scratch-card";
 export * from "./tag-picker";
+export * from "./morphing-chart";
 export * from "./timer";
 export * from "./github-activity";
 export * from "./signature-pad";
@@ -54,6 +56,7 @@ const DOCS_MAP: Record<string, ComponentDocData> = {
   "recorder": recorderDoc,
   "scratch-card": scratchCardDoc,
   "tag-picker": tagPickerDoc,
+  "morphing-chart": morphingChartDoc,
   "tooltip": tooltipDoc,
   "separator": separatorDoc,
   "breadcrumb": breadcrumbDoc,

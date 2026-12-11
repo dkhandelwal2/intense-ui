@@ -42,6 +42,12 @@
     "enabled": true
   },
   {
+    "name": "morphing-chart",
+    "title": "Morphing Chart",
+    "description": "A beautifully designed, accessible Morphing Chart component.",
+    "enabled": true
+  },
+  {
     "name": "nav-bar",
     "title": "Nav Bar",
     "description": "A beautifully designed, accessible Nav Bar component.",

@@ -5,6 +5,7 @@ export * from "./components/button";
 export * from "./components/color-grid";
 export * from "./components/emoji-reaction";
 export * from "./components/github-activity";
+export * from "./components/morphing-chart";
 export * from "./components/nav-bar";
 export * from "./components/progress";
 export * from "./components/recorder";
