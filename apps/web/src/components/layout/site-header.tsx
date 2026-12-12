@@ -89,13 +89,9 @@ export function SiteHeader() {
                 : "bg-background/80 dark:bg-[#0c0c0e]/80 border-zinc-200/40 dark:border-white/10 lg:border-transparent shadow-none"
             )}
           >
-            {/* Left side: Logo & Version Badge */}
+            {/* Left side: Logo */}
             <div className="flex items-center gap-3 shrink-0">
               <Logo onClick={handleCloseMenu} />
-              <span className="hidden xl:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                v0.1.0 Beta
-              </span>
             </div>
 
             {/* Center: Navigation Menu Tabs (Desktop lg:) */}

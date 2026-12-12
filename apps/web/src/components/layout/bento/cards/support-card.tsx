@@ -149,7 +149,6 @@ export function SupportCard({ componentName, className, style }: SupportCardProp
                 height={15}
                 className=""
               />
-              <span className="text-[8px] font-mono text-muted-foreground font-semibold">v0.1.0</span>
             </div>
             <div className="font-mono text-[10px] font-bold text-foreground truncate">
               &lt;{componentName} /&gt;

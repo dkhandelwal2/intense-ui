@@ -19,7 +19,7 @@ interface DeckCardDescriptor {
   customIcon?: React.ReactNode;
   iconColor?: string;
   title: string;
-  badge: string;
+  badge?: string;
   badgeClass?: string;
   paddingClass?: string;
   onClickFront?: () => void;
@@ -49,7 +49,6 @@ export const BentoCardDeck = React.memo(function BentoCardDeck({
       id: 4,
       customIcon: <AnimatedTerminalIcon size="sm" />,
       title: "CLI Installation",
-      badge: "v0.1.0",
       renderContent: () => (
         <InstallTabContent
           slug={slug}
@@ -119,11 +118,6 @@ export const BentoCardDeck = React.memo(function BentoCardDeck({
                   {card.customIcon ? card.customIcon : Icon ? <Icon className={cn("w-4 h-4 shrink-0", card.iconColor)} /> : null}
                   <span className="font-mono text-[11px] font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">{card.title}</span>
                 </div>
-              </div>
-              <div className="flex items-center gap-2 pr-1 shrink-0">
-                <span className={cn("px-2 py-0.5 rounded-full bg-muted text-[10px] font-mono text-muted-foreground font-semibold", card.badgeClass)}>
-                  {card.badge}
-                </span>
               </div>
             </div>
 

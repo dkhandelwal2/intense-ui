@@ -33,9 +33,7 @@ export function DocsHero() {
       >
         <span className="flex items-center gap-1.5 text-[var(--theme-primary)] font-extrabold font-mono">
           <Flame className="w-3.5 h-3.5 animate-pulse" />
-          <span>v0.1.0</span>
         </span>
-        <span className="w-1 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         <span className="font-semibold text-zinc-800 dark:text-zinc-200">
           The Spatial UI Component Architecture
         </span>
