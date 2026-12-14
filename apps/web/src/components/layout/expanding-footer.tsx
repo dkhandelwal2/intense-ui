@@ -165,9 +165,8 @@ export function ExpandingFooter() {
       {!shouldReduceMotion && hasScrolled && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none fixed inset-0 -z-20 transform-gpu bg-background/70 md:bg-background/35 md:backdrop-blur-[6px] transition-opacity duration-300 ${
-            isBlurActive ? "opacity-100" : "opacity-0"
-          }`}
+          className={`pointer-events-none fixed inset-0 -z-20 transform-gpu bg-background/70 transition-opacity duration-300 ${isBlurActive ? "opacity-100" : "opacity-0"
+            }`}
         />
       )}
 
@@ -208,7 +207,7 @@ export function ExpandingFooter() {
           />
         </motion.div>
 
-        <div className="relative z-10 max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col gap-10 sm:gap-12 lg:gap-14">
+        <div className="relative z-10 max-w-[1600px] mx-auto px-5 sm:px-10 flex flex-col gap-6 sm:gap-8 lg:gap-10">
           {/* 1. Top Section: Brand Identity (Left) + Editorial Statement & CLI Copy (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left: Logo + Origin + Newsletter */}
@@ -239,7 +238,7 @@ export function ExpandingFooter() {
 
           {/* 2. Middle Section: Socials/Legal/Resources (Left on lg, below Nav on mobile) + 3x2 Bullet Navigation (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-8 sm:gap-10">
+            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col gap-8 sm:gap-6">
               {/* Socials */}
               <div className="space-y-3">
                 <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
@@ -285,7 +284,7 @@ export function ExpandingFooter() {
               <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
                 Navigation
               </div>
-              <ul className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-x-4 sm:gap-x-10 gap-y-3 sm:gap-y-4">
+              <ul className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-x-4 sm:gap-x-10 gap-y-3 sm:gap-y-4">
                 {primaryNavLinks.map((link) => (
                   <li key={link.href}>
                     <BulletNavLink link={link} />

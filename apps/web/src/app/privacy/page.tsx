@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { LegalComingSoon } from "@/components/layout/legal-coming-soon";
+import { LegalDocument } from "@/components/layout/legal-document";
+import { PRIVACY_POLICY_DOC } from "@/config/legal-docs";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - Intense UI",
   description:
-    "Intense UI Privacy Policy details and data sovereignty commitments. Zero telemetry, completely open-source.",
+    "Intense UI Privacy Policy: zero component telemetry, local browser preferences, optional newsletter and API demo disclosures.",
 };
 
 export default function PrivacyPage() {
-  return <LegalComingSoon type="privacy" />;
+  return <LegalDocument doc={PRIVACY_POLICY_DOC} />;
 }

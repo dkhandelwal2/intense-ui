@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { LegalComingSoon } from "@/components/layout/legal-coming-soon";
+import { LegalDocument } from "@/components/layout/legal-document";
+import { TERMS_AND_CONDITIONS_DOC } from "@/config/legal-docs";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions - Intense UI",
   description:
-    "Intense UI Terms and Conditions, permissive MIT open-source license, and commercial software usage guidelines.",
+    "Intense UI Terms and Conditions, permissive MIT open-source license, commercial usage rights, and registry guidelines.",
 };
 
 export default function TermsPage() {
-  return <LegalComingSoon type="terms" />;
+  return <LegalDocument doc={TERMS_AND_CONDITIONS_DOC} />;
 }
