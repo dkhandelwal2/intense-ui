@@ -21,6 +21,7 @@ import {
 } from "@/config/footer";
 import { FooterNewsletter } from "./footer-newsletter";
 import { InteractiveParticleText } from "./interactive-particle-text";
+import { Separator } from "../ui/separator";
 
 function FooterLegalLink({ link }: { readonly link: FooterLink }) {
   const cls =
@@ -199,7 +200,7 @@ export function ExpandingFooter() {
         >
           <Image
             src="/logo-icon.png"
-            alt=""
+            alt="IntenseUI Logo"
             width={360}
             height={360}
             unoptimized
@@ -242,7 +243,7 @@ export function ExpandingFooter() {
               {/* Socials */}
               <div className="space-y-3">
                 <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
-                  Socials
+                  Let's connect
                 </div>
                 <div className="flex items-center gap-2.5">
                   {FOOTER_CONFIG.socials.map((social) => (
@@ -264,7 +265,7 @@ export function ExpandingFooter() {
               </div>
 
               {/* Indexing */}
-              <div className="space-y-3">
+              {/* <div className="space-y-3">
                 <div className="text-xs font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400">
                   Indexing
                 </div>
@@ -273,7 +274,7 @@ export function ExpandingFooter() {
                     <FooterLegalLink key={link.href} link={link} />
                   ))}
                 </div>
-              </div>
+              </div> */}
             </div>
 
             {/* Right: Navigation Links */}
@@ -303,10 +304,17 @@ export function ExpandingFooter() {
               />
             </div>
 
-            <div className="w-full border-t border-black/5 dark:border-white/[0.06] pt-4 sm:pt-5 flex justify-center">
+            <Separator />
+
+            <div className="w-full pt-4 sm:pt-5 flex sm:justify-between sm:flex-row flex-col-reverse items-center justify-between sm:gap-0 gap-4">
               <p className="text-xs font-mono font-semibold tracking-[-0.025em] text-zinc-500 dark:text-zinc-400 text-center">
                 {FOOTER_CONFIG.copyright}
               </p>
+              <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
+                {FOOTER_CONFIG.resources.map((link) => (
+                  <FooterLegalLink key={link.href} link={link} />
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -14,3 +14,10 @@ export const APP_ROUTES = {
 } as const;
 
 export type AppRoute = (typeof APP_ROUTES)[keyof typeof APP_ROUTES];
+
+export const API_ROUTES = {
+  NEWSLETTER: "/api/newsletter",
+  GITHUB_STARS: "/api/github-stars",
+} as const;
+
+export type ApiRoute = (typeof API_ROUTES)[keyof typeof API_ROUTES];

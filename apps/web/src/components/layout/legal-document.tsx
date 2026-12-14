@@ -22,6 +22,7 @@ import { RichLegalText } from "./legal/rich-legal-text";
 import { LegalCalendarBadge } from "./legal/legal-calendar-badge";
 import { LegalToc, useLegalScrollSpy } from "./legal/legal-toc";
 import { LegalSectionCard } from "./legal/legal-section-card";
+import { ExploreBanner } from "../docs";
 
 export interface LegalDocumentProps {
   doc: LegalDocumentConfig;
@@ -44,9 +45,9 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
   };
 
   return (
-    <div className="relative w-full px-4 sm:px-6 md:px-8 pt-8 sm:pt-14 pb-16 sm:pb-24">
+    <div className="relative w-full px-4 sm:px-6 md:px-8 pt-8 sm:pt-14 pb-16 sm:pb-48">
       {/* Subtle top ambient glow */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[760px] h-[240px] sm:h-[340px] bg-gradient-to-b from-[var(--theme-primary)]/10 via-pink-500/5 to-transparent blur-3xl -z-10" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[760px] h-[240px] sm:h-[340px] bg-gradient-to-b from-[var(--legal-accent)]/10 via-pink-500/5 to-transparent blur-3xl -z-10" />
 
       <div className="mx-auto w-full max-w-4xl space-y-10">
         {/* Clean Editorial Header */}
@@ -58,7 +59,7 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
         >
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-3 min-w-0">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold tracking-wider uppercase text-[var(--theme-primary)]">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold tracking-wider uppercase text-[var(--legal-accent)]">
                 <Icon className="w-3.5 h-3.5" />
                 <span>{doc.badge}</span>
               </div>
@@ -86,7 +87,7 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
               return (
                 <div key={item.title} className="space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    <HighlightIcon className="w-3.5 h-3.5 text-[var(--theme-primary)] shrink-0" />
+                    <HighlightIcon className="w-3.5 h-3.5 text-[var(--legal-accent)] shrink-0" />
                     <span>{item.title}</span>
                   </div>
                   <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
@@ -121,15 +122,15 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
             {/* Interactive Next-Document & Contact Cards */}
             <div className="mt-12 pt-8 border-t border-black/[0.07] dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Direct Contact / Copy Card */}
-              <div className="group relative overflow-hidden rounded-2xl p-5 border border-black/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-zinc-900/50 hover:border-[var(--theme-primary)]/40 hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 flex flex-col justify-between gap-4">
+              <div className="group relative overflow-hidden rounded-2xl p-5 border border-black/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-zinc-900/50 hover:border-[var(--legal-accent)]/40 hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 flex flex-col justify-between gap-4">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[var(--theme-primary)]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[var(--legal-accent)]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
                 />
 
                 <div className="relative flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-xl bg-[var(--theme-primary)]/10 border border-[var(--theme-primary)]/20 flex items-center justify-center text-[var(--theme-primary)] shrink-0">
+                    <span className="w-8 h-8 rounded-xl bg-[var(--legal-accent)]/10 border border-[var(--legal-accent)]/20 flex items-center justify-center text-[var(--legal-accent)] shrink-0">
                       <Mail className="w-4 h-4" />
                     </span>
                     <span className="text-[10.5px] font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -142,7 +143,7 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
                     whileTap={{ scale: 0.94 }}
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono border border-black/[0.07] dark:border-white/[0.08] bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:border-[var(--theme-primary)]/35 hover:text-[var(--theme-primary)] transition-colors cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono border border-black/[0.07] dark:border-white/[0.08] bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:border-[var(--legal-accent)]/35 hover:text-[var(--legal-accent)] transition-colors cursor-pointer shrink-0"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       {emailCopied ? (
@@ -175,7 +176,7 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
                 <div className="relative space-y-1">
                   <a
                     href={EXTERNAL_LINKS.MAILTO}
-                    className="block text-[14.5px] font-semibold text-zinc-900 dark:text-zinc-100 hover:text-[var(--theme-primary)] transition-colors truncate"
+                    className="block text-[14.5px] font-semibold text-zinc-900 dark:text-zinc-100 hover:text-[var(--legal-accent)] transition-colors truncate"
                   >
                     {EXTERNAL_LINKS.EMAIL}
                   </a>
@@ -188,16 +189,16 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
               {/* Next Document Card */}
               <Link
                 href={doc.crossLink.href}
-                className="group relative overflow-hidden rounded-2xl p-5 border border-black/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-zinc-900/50 hover:border-[var(--theme-primary)]/45 hover:bg-[var(--theme-primary)]/[0.03] hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 flex flex-col justify-between gap-4"
+                className="group relative overflow-hidden rounded-2xl p-5 border border-black/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-zinc-900/50 hover:border-[var(--legal-accent)]/45 hover:bg-[var(--legal-accent)]/[0.03] hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 flex flex-col justify-between gap-4"
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[var(--theme-primary)]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[var(--legal-accent)]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
                 />
 
                 <div className="relative flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-8 h-8 rounded-xl bg-[var(--theme-primary)]/10 border border-[var(--theme-primary)]/20 flex items-center justify-center text-[var(--theme-primary)] shrink-0">
+                    <span className="w-8 h-8 rounded-xl bg-[var(--legal-accent)]/10 border border-[var(--legal-accent)]/20 flex items-center justify-center text-[var(--legal-accent)] shrink-0">
                       {doc.crossLink.href === "/privacy" ? (
                         <ShieldCheck className="w-4 h-4" />
                       ) : (
@@ -209,13 +210,13 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
                     </span>
                   </div>
 
-                  <span className="w-7 h-7 rounded-full border border-black/[0.08] dark:border-white/[0.09] bg-zinc-100/70 dark:bg-zinc-800/70 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:border-[var(--theme-primary)]/40 group-hover:bg-[var(--theme-primary)]/10 group-hover:text-[var(--theme-primary)] transition-all shrink-0">
+                  <span className="w-7 h-7 rounded-full border border-black/[0.08] dark:border-white/[0.09] bg-zinc-100/70 dark:bg-zinc-800/70 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:border-[var(--legal-accent)]/40 group-hover:bg-[var(--legal-accent)]/10 group-hover:text-[var(--legal-accent)] transition-all shrink-0">
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
 
                 <div className="relative space-y-1">
-                  <span className="block text-[14.5px] font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-[var(--theme-primary)] transition-colors">
+                  <span className="block text-[14.5px] font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-[var(--legal-accent)] transition-colors">
                     {doc.crossLink.label}
                   </span>
                   <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -228,6 +229,7 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
             </div>
           </div>
         </div>
+        <ExploreBanner accentColor="var(--legal-accent)" />
       </div>
     </div>
   );

@@ -36,7 +36,7 @@ export const RichLegalText = React.memo(function RichLegalText({ text }: { text:
               href={part}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--theme-primary)] underline decoration-[var(--theme-primary)]/40 underline-offset-4 hover:decoration-[var(--theme-primary)] transition-colors break-all"
+              className="inline-flex items-center gap-1 font-mono text-[12.5px] font-medium text-[var(--legal-accent)] underline decoration-[var(--legal-accent)]/40 underline-offset-4 hover:decoration-[var(--legal-accent)] transition-colors break-all"
             >
               <span>{part}</span>
               <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -49,7 +49,7 @@ export const RichLegalText = React.memo(function RichLegalText({ text }: { text:
             <a
               key={index}
               href={`mailto:${part}`}
-              className="inline-flex items-center font-mono text-[12.5px] font-medium text-[var(--theme-primary)] underline decoration-[var(--theme-primary)]/40 underline-offset-4 hover:decoration-[var(--theme-primary)] transition-colors"
+              className="inline-flex items-center font-mono text-[12.5px] font-medium text-[var(--legal-accent)] underline decoration-[var(--legal-accent)]/40 underline-offset-4 hover:decoration-[var(--legal-accent)] transition-colors"
             >
               {part}
             </a>
@@ -61,7 +61,7 @@ export const RichLegalText = React.memo(function RichLegalText({ text }: { text:
             <Link
               key={index}
               href={part}
-              className="inline-flex items-center font-mono text-[12.5px] font-semibold text-[var(--theme-primary)] underline decoration-[var(--theme-primary)]/40 underline-offset-4 hover:decoration-[var(--theme-primary)] transition-colors"
+              className="inline-flex items-center font-mono text-[12.5px] font-semibold text-[var(--legal-accent)] underline decoration-[var(--legal-accent)]/40 underline-offset-4 hover:decoration-[var(--legal-accent)] transition-colors"
             >
               {part}
             </Link>
@@ -80,7 +80,7 @@ export const RichLegalText = React.memo(function RichLegalText({ text }: { text:
           return (
             <code
               key={index}
-              className="font-mono text-[12.5px] font-medium text-[var(--theme-primary)]"
+              className="font-mono text-[12.5px] font-medium text-[var(--legal-accent)]"
             >
               {part}
             </code>

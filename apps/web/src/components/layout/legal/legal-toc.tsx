@@ -97,13 +97,13 @@ export const LegalToc = React.memo(function LegalToc({
       <div className="pl-3 space-y-2">
         <div className="flex items-center justify-between text-[10.5px] font-mono font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
           <span>On this page</span>
-          <span className="tabular-nums text-[var(--theme-primary)]">
+          <span className="tabular-nums text-[var(--legal-accent)]">
             {scrollProgress}%
           </span>
         </div>
         <div className="h-0.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
           <div
-            className="h-full bg-[var(--theme-primary)] transition-[width] duration-150 ease-out"
+            className="h-full bg-[var(--legal-accent)] transition-[width] duration-150 ease-out"
             style={{ width: `${scrollProgress}%` }}
           />
         </div>
@@ -124,7 +124,7 @@ export const LegalToc = React.memo(function LegalToc({
               className={cn(
                 "relative flex items-center gap-2 pl-3 pr-2 py-1.5 text-xs transition-colors",
                 isActive
-                  ? "text-[var(--theme-primary)] font-semibold"
+                  ? "text-[var(--legal-accent)] font-semibold"
                   : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               )}
             >
@@ -132,7 +132,7 @@ export const LegalToc = React.memo(function LegalToc({
                 <motion.span
                   layoutId="legal-toc-active"
                   transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  className="absolute -left-px top-1 bottom-1 w-0.5 rounded-full bg-[var(--theme-primary)]"
+                  className="absolute -left-px top-1 bottom-1 w-0.5 rounded-full bg-[var(--legal-accent)]"
                 />
               )}
               <span className="font-mono text-[10px] opacity-55 tabular-nums">
@@ -146,7 +146,7 @@ export const LegalToc = React.memo(function LegalToc({
       <div className="pt-3 pl-3 flex items-center justify-between gap-2">
         <Link
           href={crossLink.href}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--theme-primary)] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--legal-accent)] hover:underline"
         >
           <span>{crossLink.label}</span>
           <ArrowRight className="w-3 h-3" />

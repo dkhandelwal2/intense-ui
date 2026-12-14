@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/config/site";
 import { EXTERNAL_LINKS } from "@/config/links";
+import { API_ROUTES } from "@/config/routes";
 
 export interface GitHubStarsState {
   stars: number | null;
@@ -59,7 +60,7 @@ export function useGitHubStars(repo: string = siteConfig.githubRepo): GitHubStar
         // 2. Query internal API route with Next.js ISR cache
         let count: number | null = null;
         try {
-          const internalRes = await fetch("/api/github-stars");
+          const internalRes = await fetch(API_ROUTES.GITHUB_STARS);
           if (internalRes.ok) {
             const data = await internalRes.json();
             if (typeof data.stars === "number") {

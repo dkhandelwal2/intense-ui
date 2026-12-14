@@ -81,10 +81,10 @@ export const FOOTER_CONFIG: FooterConfig = {
     },
   ],
   resources: [
-    { label: "LLMs / AI Context", href: APP_ROUTES.LLMS, isExternal: true },
-    { label: "RSS Feed", href: APP_ROUTES.RSS, isExternal: true },
+    { label: "Robots", href: APP_ROUTES.ROBOTS, isExternal: true },
     { label: "Sitemap", href: APP_ROUTES.SITEMAP, isExternal: true },
-    { label: "Robots Directives", href: APP_ROUTES.ROBOTS, isExternal: true },
+    { label: "RSS Feed", href: APP_ROUTES.RSS, isExternal: true },
+    { label: "LLMs.txt", href: APP_ROUTES.LLMS, isExternal: true },
   ],
   copyright: `© ${new Date().getFullYear()} Intense UI. All rights reserved.`,
   socials: [

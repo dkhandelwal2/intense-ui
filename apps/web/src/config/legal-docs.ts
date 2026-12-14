@@ -53,7 +53,7 @@ export const PRIVACY_POLICY_DOC: LegalDocumentConfig = {
     {
       title: "Minimal Optional Data",
       description:
-        "Only explicit actions—like subscribing via /api/newsletter, sponsoring on /sponsor, or triggering live API demos—send network requests.",
+        "Only explicit actions—like subscribing, sponsoring on /sponsor, or triggering live API demos—send network requests.",
     },
   ],
   sections: [
@@ -72,7 +72,7 @@ export const PRIVACY_POLICY_DOC: LegalDocumentConfig = {
         "We do not require user accounts, logins, or tracking cookies to browse documentation, preview components, or install packages.",
       ],
       bullets: [
-        "Newsletter Subscriptions: If you voluntarily submit your email address through our footer newsletter form (/api/newsletter), we use that email solely to send Intense UI release updates and announcements.",
+        "Newsletter Subscriptions: If you voluntarily submit your email address through our footer newsletter form, we use that email solely to send Intense UI release updates and announcements.",
         "Browser Preferences (Local Storage): Your selected theme (light/dark) and accent color preferences are saved locally in your browser's localStorage and are never transmitted to our servers.",
         "Standard Hosting Logs: Like most web applications hosted on Vercel, standard server access logs (such as IP address, user-agent, and request timestamps) may be processed temporarily by our hosting infrastructure for security, rate-limiting, and reliability.",
       ],
@@ -96,7 +96,7 @@ export const PRIVACY_POLICY_DOC: LegalDocumentConfig = {
         "Certain documentation demos and optional header widgets fetch public data directly from third-party APIs only when rendered or triggered:",
       ],
       bullets: [
-        "GitHub Stars & Activity Demo: Fetches public repository star counts (/api/github-stars) and public GitHub user contribution/profile data from api.github.com and github-contributions-api.jogruber.de when you preview or customize the GitHub Activity component.",
+        "GitHub Stars & Activity Demo: Fetches public repository star counts and public GitHub user contribution/profile data from api.github.com and github-contributions-api.jogruber.de when you preview or customize the GitHub Activity component.",
         "Weather & Location Widget: If you grant browser geolocation permission for the optional docs header weather widget, coordinates are used only in-browser to query api.open-meteo.com and api.bigdatacloud.net for display and are not stored by Intense UI.",
         "Component Code & CLI/MCP: Fetching registry JSON files (/registry/[name]) or running @intense-ui/mcp serves static component definitions without user profiling.",
       ],
@@ -106,7 +106,7 @@ export const PRIVACY_POLICY_DOC: LegalDocumentConfig = {
       title: "5. How We Use Information",
       paragraphs: ["Any limited information processed is used strictly to:"],
       bullets: [
-        "Deliver newsletter updates you explicitly opted into via /api/newsletter.",
+        "Deliver newsletter updates you explicitly opted into.",
         "Display approved sponsor logos and links on /sponsor.",
         "Serve documentation pages, component previews, and CLI/MCP registry schemas reliably.",
         "Protect the site against abuse, automated scraping, or denial-of-service attacks.",
@@ -204,7 +204,7 @@ export const TERMS_AND_CONDITIONS_DOC: LegalDocumentConfig = {
       title: "5. Acceptable Use of Website & Registry",
       paragraphs: ["When interacting with our website, API routes, or public registry endpoints, you agree not to:"],
       bullets: [
-        "Attempt to disrupt, overload, or bypass rate limits on /api/newsletter, /api/github-stars, or /registry/[name] endpoints.",
+        "Attempt to disrupt, overload, or bypass rate limits on our public API or registry endpoints.",
         "Use the website or interactive demos to distribute malicious payloads, spam, or unlawful content.",
       ],
     },

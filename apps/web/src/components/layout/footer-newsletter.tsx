@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
-import { APP_ROUTES } from "@/config/routes";
+import { API_ROUTES, APP_ROUTES } from "@/config/routes";
 
 type SubmitStatus = "idle" | "submitting" | "subscribed";
 
@@ -37,7 +37,7 @@ export function FooterNewsletter() {
     setErrorMessage(null);
     setStatus("submitting");
     try {
-      const res = await fetch("/api/newsletter", {
+      const res = await fetch(API_ROUTES.NEWSLETTER, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: trimmed, source: "footer" }),
@@ -199,7 +199,7 @@ export function FooterNewsletter() {
           <span>
             By subscribing, you agree to our{" "}
             <Link
-              href={APP_ROUTES.PRIVACY}
+              href={`${APP_ROUTES.PRIVACY}#information-we-collect`}
               className="text-zinc-900 dark:text-zinc-200 underline decoration-[var(--theme-primary)] decoration-2 underline-offset-2 hover:no-underline"
             >
               privacy policy

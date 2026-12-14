@@ -33,7 +33,7 @@ export const LegalSectionCard = React.memo(function LegalSectionCard({
     <section
       id={section.id}
       className={cn(
-        "group scroll-mt-24 py-6 px-4 -mx-4 rounded-2xl border-b border-black/[0.06] dark:border-white/[0.06] last:border-b-0 space-y-3.5 transition-colors duration-200",
+        "group scroll-mt-24 mt-4 py-6 px-4 -mx-4 rounded-2xl border-b border-black/[0.06] dark:border-white/[0.06] last:border-b-0 space-y-3.5 transition-colors duration-200 ",
         isActive && "bg-black/[0.02] dark:bg-white/[0.03]"
       )}
     >
@@ -43,7 +43,7 @@ export const LegalSectionCard = React.memo(function LegalSectionCard({
             className={cn(
               "font-mono text-xs font-bold tabular-nums transition-colors",
               isActive
-                ? "text-[var(--theme-primary)]"
+                ? "text-[var(--legal-accent)]"
                 : "text-zinc-400 dark:text-zinc-500"
             )}
           >
@@ -62,7 +62,7 @@ export const LegalSectionCard = React.memo(function LegalSectionCard({
             "inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10.5px] font-mono transition-all cursor-pointer shrink-0",
             copied
               ? "opacity-100 bg-emerald-500/12 text-emerald-500"
-              : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-400 hover:text-[var(--theme-primary)] hover:bg-[var(--theme-primary)]/10"
+              : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-zinc-400 hover:text-[var(--legal-accent)] hover:bg-[var(--legal-accent)]/10"
           )}
         >
           {copied ? (
@@ -95,7 +95,7 @@ export const LegalSectionCard = React.memo(function LegalSectionCard({
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-3 h-1.5 w-1.5 rounded-full bg-[var(--theme-primary)] shrink-0"
+                    className="mt-3 h-1.5 w-1.5 rounded-full bg-[var(--legal-accent)] shrink-0"
                   />
                   <span>
                     {hasPrefix ? (

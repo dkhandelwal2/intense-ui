@@ -17,6 +17,7 @@ interface ExploreBannerProps {
   readonly description?: string;
   readonly buttonText?: string;
   readonly buttonHref?: string;
+  readonly accentColor?: string;
 }
 
 function MarqueeChip({ component }: { readonly component: ComponentConfig }) {
@@ -24,15 +25,15 @@ function MarqueeChip({ component }: { readonly component: ComponentConfig }) {
   return (
     <Link
       href={component.href}
-      className="group/chip inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-zinc-200/90 dark:border-white/[0.1] bg-white/90 dark:bg-zinc-900/90 hover:border-[var(--theme-primary)]/60 hover:bg-white dark:hover:bg-zinc-800 shadow-xs transition-all shrink-0 whitespace-nowrap"
+      className="group/chip inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-zinc-200/90 dark:border-white/[0.1] bg-white/90 dark:bg-zinc-900/90 hover:border-[var(--explore-accent)]/60 hover:bg-white dark:hover:bg-zinc-800 shadow-xs transition-all shrink-0 whitespace-nowrap"
     >
-      <span className="h-6 w-6 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center justify-center text-zinc-600 dark:text-zinc-300 group-hover/chip:text-[var(--theme-primary)] transition-colors">
+      <span className="h-6 w-6 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/80 dark:border-white/10 flex items-center justify-center text-zinc-600 dark:text-zinc-300 group-hover/chip:text-[var(--explore-accent)] transition-colors">
         <Icon className="w-3.5 h-3.5" />
       </span>
       <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
         {component.name}
       </span>
-      <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover/chip:text-[var(--theme-primary)] transition-colors" />
+      <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover/chip:text-[var(--explore-accent)] transition-colors" />
     </Link>
   );
 }
@@ -81,6 +82,7 @@ export function ExploreBanner({
   description = "Every component is interactive, accessible, and customizable. Browse live demos, properties, and variations.",
   buttonText = "Browse Components",
   buttonHref = APP_ROUTES.COMPONENTS,
+  accentColor = "var(--theme-primary)",
 }: ExploreBannerProps) {
   const { ref, spotlightProps } = useSpotlight<HTMLElement>();
   const shouldReduceMotion = useReducedMotion();
@@ -93,6 +95,7 @@ export function ExploreBanner({
     <section
       ref={ref}
       {...spotlightProps}
+      style={{ "--explore-accent": accentColor } as React.CSSProperties}
       className={cn(
         "group/explore relative rounded-2xl sm:rounded-[28px] border border-zinc-200/90 dark:border-white/[0.1] bg-white/95 dark:bg-zinc-950/95 shadow-xl shadow-black/[0.04] dark:shadow-[0_24px_80px_-20px_rgba(0,0,0,0.9)] overflow-hidden w-full min-w-0",
         className
@@ -104,20 +107,20 @@ export function ExploreBanner({
         className="pointer-events-none absolute inset-0 opacity-0 group-hover/explore:opacity-100 motion-safe:transition-opacity motion-safe:duration-300"
         style={{
           background:
-            "radial-gradient(520px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--theme-primary) 13%, transparent), transparent 70%)",
+            "radial-gradient(520px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--explore-accent) 13%, transparent), transparent 70%)",
         }}
       />
 
       {/* Specular Top Hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[var(--theme-primary)]/60 to-transparent"
+        className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[var(--explore-accent)]/60 to-transparent"
       />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center">
         {/* Left: Editorial Copy + Magnetic CTA */}
         <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col items-start space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[var(--theme-primary)]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-white/10 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[var(--explore-accent)]">
             <Sparkles className="w-3 h-3 shrink-0" />
             <span>{badge}</span>
             <span className="text-zinc-400 dark:text-zinc-600">•</span>
@@ -146,12 +149,12 @@ export function ExploreBanner({
                 />
               )}
               <span className="relative z-10">{buttonText}</span>
-              <ArrowRight className="relative z-10 w-4 h-4 text-[var(--theme-primary)] group-hover/cta:translate-x-0.5 transition-transform" />
+              <ArrowRight className="relative z-10 w-4 h-4 text-[var(--explore-accent)] group-hover/cta:translate-x-0.5 transition-transform" />
             </Link>
 
             <Link
               href={APP_ROUTES.INSTALLATION}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-white/80 dark:bg-zinc-900/70 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[var(--theme-primary)]/50 hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-full border border-zinc-200 dark:border-white/[0.12] bg-white/80 dark:bg-zinc-900/70 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[var(--explore-accent)]/50 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               <span>CLI Setup</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
