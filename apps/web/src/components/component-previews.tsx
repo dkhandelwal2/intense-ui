@@ -36,6 +36,7 @@ import { Recorder } from "@/components/ui/recorder";
 import { ScratchCard } from "@/components/ui/scratch-card";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { TagPicker } from "@/components/ui/tag-picker";
+import { InviteField } from "@/components/ui/invite-field";
 import { MorphingChart } from "@/components/ui/morphing-chart";
 
 // ---------------------------------------------------------------------------
@@ -254,6 +255,12 @@ const TagPickerCardPreview = (
   </div>
 );
 
+const InviteFieldCardPreview = (
+  <div className="flex w-full items-center justify-center scale-[0.84]">
+    <InviteField />
+  </div>
+);
+
 const MorphingChartCardPreview = (
   <div className="flex w-full items-center justify-center scale-[0.76]">
     <MorphingChart />
@@ -311,6 +318,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "emoji-reaction": EmojiReactionCardPreview,
   "Tag Picker": TagPickerCardPreview,
   "tag-picker": TagPickerCardPreview,
+  "Invite Field": InviteFieldCardPreview,
+  "invite-field": InviteFieldCardPreview,
   "Morphing Chart": MorphingChartCardPreview,
   "morphing-chart": MorphingChartCardPreview,
 };

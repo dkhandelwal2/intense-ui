@@ -623,6 +623,69 @@
       ]
     },
     {
+      "name": "invite-field",
+      "type": "registry:ui",
+      "title": "Invite Field",
+      "description": "A beautifully designed, accessible Invite Field component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/invite-field/avatar-stack.tsx",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/avatar-stack.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/invite-field.tsx",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/invite-field.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/invite-form.tsx",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/invite-form.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/role-selector.tsx",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/role-selector.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/types.ts"
+        },
+        {
+          "path": "packages/registry/src/components/invite-field/use-invite-field.ts",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/use-invite-field.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/index.ts",
+          "type": "registry:file",
+          "target": "assets/svg/index.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/invite-spinner-icon.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/invite-spinner-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "morphing-chart",
       "type": "registry:ui",
       "title": "Morphing Chart",

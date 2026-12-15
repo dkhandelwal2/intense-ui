@@ -23,6 +23,7 @@ import {
   Ticket,
   SmilePlus,
   Tag,
+  UserPlus,
   BarChart3,
 } from "lucide-react";
 
@@ -60,6 +61,7 @@ export const COMPONENT_ICONS: Record<string, ComponentIconType> = {
   "scratch-card": Ticket,
   "emoji-reaction": SmilePlus,
   "tag-picker": Tag,
+  "invite-field": UserPlus,
   "morphing-chart": BarChart3,
 };
 

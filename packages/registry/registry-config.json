@@ -42,6 +42,12 @@
     "enabled": true
   },
   {
+    "name": "invite-field",
+    "title": "Invite Field",
+    "description": "A beautifully designed, accessible Invite Field component.",
+    "enabled": true
+  },
+  {
     "name": "morphing-chart",
     "title": "Morphing Chart",
     "description": "A beautifully designed, accessible Morphing Chart component.",

@@ -131,3 +131,6 @@ export type { MorphingChartSwitcherIconProps } from "./morphing-chart-switcher-i
 export { MorphingChartWaterFill } from "./morphing-chart-water-fill";
 export type { MorphingChartWaterFillProps } from "./morphing-chart-water-fill";
 
+export { InviteSpinnerIcon } from "./invite-spinner-icon";
+export type { InviteSpinnerIconProps } from "./invite-spinner-icon";
+
