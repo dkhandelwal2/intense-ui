@@ -42,7 +42,10 @@ export function InviteFieldPreview({
         isAdmin={customProps.isAdmin}
         allowRemove={customProps.allowRemove}
         accentColor={customProps.accentColor}
-        labels={{ trigger: customProps.triggerLabel }}
+        labels={{
+          trigger: customProps.triggerLabel,
+          send: customProps.sendLabel,
+        }}
         disabled={customProps.disabled}
       />
     </div>

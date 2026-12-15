@@ -125,7 +125,7 @@ export const inviteFieldDoc: ComponentDocData = {
           type: "InviteFieldLabels",
           defaultValue: "{}",
           description:
-            "Custom UI copy for trigger, placeholder, send, sending, and overflowLabel.",
+            "Custom UI copy for trigger, placeholder, send, sending, overflowLabel, and seatLimitLabel.",
         },
         {
           prop: "disabled",

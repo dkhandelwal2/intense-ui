@@ -112,9 +112,9 @@ export function isValidEmail(raw: string): boolean {
 
 export const CAPSULE_SPRING = {
   type: "spring" as const,
-  stiffness: 320,
-  damping: 32,
-  mass: 0.8,
+  stiffness: 260,
+  damping: 28,
+  mass: 0.9,
 };
 
 export const AVATAR_LAUNCH_SPRING = {

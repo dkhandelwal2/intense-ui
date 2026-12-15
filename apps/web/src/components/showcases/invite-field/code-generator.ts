@@ -21,8 +21,15 @@ export function generateInviteFieldCode(props: InviteFieldCustomProps): string {
   if (props.accentColor !== "var(--theme-primary)") {
     propLines.push(`accentColor="${props.accentColor}"`);
   }
-  if (props.triggerLabel !== "Invite") {
-    propLines.push(`labels={{ trigger: "${props.triggerLabel}" }}`);
+  if (props.triggerLabel !== "Invite" || props.sendLabel !== "Send") {
+    const labelEntries: string[] = [];
+    if (props.triggerLabel !== "Invite") {
+      labelEntries.push(`trigger: "${props.triggerLabel}"`);
+    }
+    if (props.sendLabel !== "Send") {
+      labelEntries.push(`send: "${props.sendLabel}"`);
+    }
+    propLines.push(`labels={{ ${labelEntries.join(", ")} }}`);
   }
   if (props.disabled) {
     propLines.push(`disabled`);

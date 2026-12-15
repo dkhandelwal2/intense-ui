@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AvatarStack } from "./avatar-stack";
@@ -62,18 +62,23 @@ export function InviteField({
   });
 
   const triggerLabel = labels.trigger ?? "Invite";
+  const seatLimitText =
+    maxMembers !== undefined
+      ? labels.seatLimitLabel
+        ? labels.seatLimitLabel(members.length, maxMembers)
+        : `${members.length}/${maxMembers} full`
+      : "";
 
   return (
-    <LayoutGroup>
-      <div
-        ref={containerRef}
-        style={{ "--invite-accent": accentColor } as React.CSSProperties}
-        className={cn(
-          "relative inline-flex max-w-full items-center select-none",
-          disabled && "opacity-60 pointer-events-none",
-          className
-        )}
-      >
+    <div
+      ref={containerRef}
+      style={{ "--invite-accent": accentColor } as React.CSSProperties}
+      className={cn(
+        "relative inline-flex max-w-full items-center select-none",
+        disabled && "opacity-60 pointer-events-none",
+        className
+      )}
+    >
         <div
           className={cn(
             "inline-flex max-w-full min-w-0 h-12 items-center rounded-full px-[3px] bg-white border border-neutral-200 shadow-[inset_0_1px_2px_0_rgba(255,255,255,0.85)] dark:bg-neutral-900 dark:border-neutral-700 dark:shadow-[inset_0_1px_1px_0_rgba(255,255,255,0.12)]",
@@ -89,7 +94,6 @@ export function InviteField({
           />
 
           <motion.div
-            layout
             initial={false}
             animate={{ width: isOpen ? 356 : 88 }}
             transition={
@@ -124,7 +128,7 @@ export function InviteField({
               >
                 {isAtLimit ? (
                   <span className="text-[11px] font-mono">
-                    {members.length}/{maxMembers} full
+                    {seatLimitText}
                   </span>
                 ) : (
                   <>
@@ -166,6 +170,5 @@ export function InviteField({
           {announcement}
         </span>
       </div>
-    </LayoutGroup>
   );
 }

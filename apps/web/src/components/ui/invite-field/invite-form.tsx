@@ -52,9 +52,12 @@ export function InviteForm({
   onSubmit,
 }: InviteFormProps) {
   return (
-    <form
+    <motion.form
       noValidate
       onSubmit={onSubmit}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18, delay: 0.05, ease: "easeOut" }}
       className="w-full h-full flex items-center gap-1 sm:gap-1.5 pl-2.5 sm:pl-3.5 pr-1 min-w-0"
     >
       {/* Email Input + Anchored Validation Tooltip */}
@@ -178,6 +181,6 @@ export function InviteForm({
           <span>{sendLabel}</span>
         )}
       </button>
-    </form>
+    </motion.form>
   );
 }

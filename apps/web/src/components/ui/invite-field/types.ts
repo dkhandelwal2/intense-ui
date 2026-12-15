@@ -15,6 +15,7 @@ export interface InviteFieldLabels {
   readonly send?: string;
   readonly sending?: string;
   readonly overflowLabel?: (count: number) => string;
+  readonly seatLimitLabel?: (count: number, max: number) => string;
 }
 
 export interface InviteFieldProps {

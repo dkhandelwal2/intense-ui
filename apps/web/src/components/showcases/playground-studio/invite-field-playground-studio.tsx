@@ -59,6 +59,12 @@ const ACCENT_OPTIONS = [
   { value: "#f97316", label: "Tangerine", spec: "Warm orange accent" },
 ];
 
+const LABEL_PRESET_OPTIONS = [
+  { trigger: "Invite", send: "Send", label: "Invite / Send", badge: "INV", spec: "Default button copy" },
+  { trigger: "Add", send: "Add", label: "Add / Add", badge: "ADD", spec: "Compact team addition" },
+  { trigger: "Share", send: "Go", label: "Share / Go", badge: "SHR", spec: "Collaborative share copy" },
+];
+
 export function InviteFieldPlaygroundStudio({
   customProps,
   onChange,
@@ -147,8 +153,8 @@ export function InviteFieldPlaygroundStudio({
       categoryTag: "03 / 03",
       colorGradient: "bg-gradient-to-br from-[#EC4899] via-[#DB2777] to-[#BE185D]",
       icon: <Palette className="w-3.5 h-3.5" />,
-      headerTitle: "Accent Color & State",
-      headerSubtitle: "send button, role highlight & disabled",
+      headerTitle: "Accent, Labels & State",
+      headerSubtitle: "accent color, button copy & disabled",
       headerEmoji: "🎨",
       rows: [
         ...ACCENT_OPTIONS.map((opt) => ({
@@ -158,6 +164,21 @@ export function InviteFieldPlaygroundStudio({
           isSelected: customProps.accentColor === opt.value,
           onSelect: () => onChange((p) => ({ ...p, accentColor: opt.value })),
           thumbnail: <ColorSwatchThumb color={opt.value} />,
+        })),
+        ...LABEL_PRESET_OPTIONS.map((opt) => ({
+          id: `labels-${opt.trigger}`,
+          label: `Labels: ${opt.label}`,
+          spec: opt.spec,
+          isSelected:
+            customProps.triggerLabel === opt.trigger &&
+            customProps.sendLabel === opt.send,
+          onSelect: () =>
+            onChange((p) => ({
+              ...p,
+              triggerLabel: opt.trigger,
+              sendLabel: opt.send,
+            })),
+          thumbnail: <BadgeThumb text={opt.badge} />,
         })),
         {
           id: "toggle-disabled",

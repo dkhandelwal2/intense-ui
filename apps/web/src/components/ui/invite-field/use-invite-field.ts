@@ -108,7 +108,7 @@ export function useInviteField({
   const handleOpen = useCallback(() => {
     if (disabled || isAtLimit || isOpen) return;
     setIsOpen(true);
-    scheduleTimer(() => inputRef.current?.focus(), 60);
+    scheduleTimer(() => inputRef.current?.focus({ preventScroll: true }), 180);
   }, [disabled, isAtLimit, isOpen, scheduleTimer]);
 
   const handleRemoveMember = useCallback(

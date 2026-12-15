@@ -8,6 +8,7 @@ export interface InviteFieldCustomProps {
   allowRemove: boolean;
   accentColor: string;
   triggerLabel: string;
+  sendLabel: string;
   disabled: boolean;
 }
 
@@ -19,5 +20,6 @@ export const DEFAULT_INVITE_FIELD_PROPS: InviteFieldCustomProps = {
   allowRemove: true,
   accentColor: "var(--theme-primary)",
   triggerLabel: "Invite",
+  sendLabel: "Send",
   disabled: false,
 };
