@@ -8,6 +8,7 @@ export * from "./components/github-activity";
 export * from "./components/invite-field";
 export * from "./components/morphing-chart";
 export * from "./components/nav-bar";
+export * from "./components/phone-input";
 export * from "./components/progress";
 export * from "./components/recorder";
 export * from "./components/scratch-card";

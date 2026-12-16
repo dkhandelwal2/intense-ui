@@ -17,6 +17,7 @@ import { recorderDoc } from "./recorder";
 import { scratchCardDoc } from "./scratch-card";
 import { tagPickerDoc } from "./tag-picker";
 import { inviteFieldDoc } from "./invite-field";
+import { phoneInputDoc } from "./phone-input";
 import { morphingChartDoc } from "./morphing-chart";
 import { timerDoc } from "./timer";
 import { githubActivityDoc } from "./github-activity";
@@ -42,6 +43,7 @@ export * from "./recorder";
 export * from "./scratch-card";
 export * from "./tag-picker";
 export * from "./invite-field";
+export * from "./phone-input";
 export * from "./morphing-chart";
 export * from "./timer";
 export * from "./github-activity";
@@ -59,6 +61,7 @@ const DOCS_MAP: Record<string, ComponentDocData> = {
   "scratch-card": scratchCardDoc,
   "tag-picker": tagPickerDoc,
   "invite-field": inviteFieldDoc,
+  "phone-input": phoneInputDoc,
   "morphing-chart": morphingChartDoc,
   "tooltip": tooltipDoc,
   "separator": separatorDoc,

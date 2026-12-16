@@ -67,6 +67,7 @@ import {
   TagPickerCustomProps,
 } from "@/components/showcases/tag-picker";
 import { inviteFieldShowcaseDefinition } from "@/components/showcases/invite-field";
+import { phoneInputShowcaseDefinition } from "@/components/showcases/phone-input";
 import {
   morphingChartShowcaseDefinition,
   DEFAULT_MORPHING_CHART_PROPS,
@@ -239,6 +240,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "emoji-reaction": emojiReactionShowcaseDefinition,
   "tag-picker": tagPickerShowcaseDefinition,
   "invite-field": inviteFieldShowcaseDefinition,
+  "phone-input": phoneInputShowcaseDefinition,
   "morphing-chart": morphingChartShowcaseDefinition,
   "timer": timerShowcaseDefinition,
   "stopwatch": timerShowcaseDefinition,

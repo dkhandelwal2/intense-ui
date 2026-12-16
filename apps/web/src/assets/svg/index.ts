@@ -134,3 +134,6 @@ export type { MorphingChartWaterFillProps } from "./morphing-chart-water-fill";
 export { InviteSpinnerIcon } from "./invite-spinner-icon";
 export type { InviteSpinnerIconProps } from "./invite-spinner-icon";
 
+export { PhoneFlagIcon, WavingFlagOutlineIcon } from "./phone-flag-icon";
+export type { FlagCountryCode, PhoneFlagIconProps } from "./phone-flag-icon";
+

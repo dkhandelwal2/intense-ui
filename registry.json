@@ -791,6 +791,64 @@
       ]
     },
     {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "A beautifully designed, accessible Phone Input component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/phone-input/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/country-selector.tsx",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/country-selector.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/phone-input-parts.tsx",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/phone-input-parts.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/phone-input.tsx",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/phone-input.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/types.ts"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/use-phone-input.ts",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/use-phone-input.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/index.ts",
+          "type": "registry:file",
+          "target": "assets/svg/index.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/phone-flag-icon.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/phone-flag-icon.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",

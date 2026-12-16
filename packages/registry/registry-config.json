@@ -60,6 +60,12 @@
     "enabled": true
   },
   {
+    "name": "phone-input",
+    "title": "Phone Input",
+    "description": "A beautifully designed, accessible Phone Input component.",
+    "enabled": true
+  },
+  {
     "name": "progress",
     "title": "Progress",
     "description": "A beautifully designed, accessible Progress component.",
