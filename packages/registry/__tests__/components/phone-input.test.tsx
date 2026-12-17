@@ -81,6 +81,18 @@ describe("PhoneInput", () => {
       screen.getByRole("button", { name: "Country: Japan (+81)" })
     ).toBeInTheDocument();
 
+    // Re-opening the bottom sheet after selecting a country works cleanly
+    fireEvent.click(
+      screen.getByRole("button", { name: "Country: Japan (+81)" })
+    );
+    expect(
+      screen.getByRole("listbox", { name: "Select country" })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("option", { name: /India/i }));
+    expect(
+      screen.getByRole("button", { name: "Country: India (+91)" })
+    ).toBeInTheDocument();
+
     // Typing a new dial code dynamically updates the flag
     const input = screen.getByRole("textbox", { name: "Phone number" });
     fireEvent.change(input, { target: { value: "+905551234567" } });

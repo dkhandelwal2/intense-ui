@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
 import { ArrowBigDown, ArrowBigUp, Check, ChevronDown, CornerDownLeft, Search, X } from "lucide-react";
 import { PhoneFlagIcon, WavingFlagOutlineIcon } from "@/assets/svg";
 import { cn } from "@/lib/utils";
@@ -52,11 +53,13 @@ export function CountrySelector({
   disabled = false,
 }: CountrySelectorProps) {
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const dragControls = useDragControls();
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const wrapRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -65,7 +68,11 @@ export function CountrySelector({
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        !wrapRef.current?.contains(target) &&
+        !sheetRef.current?.contains(target)
+      ) {
         setOpen(false);
       }
     };
@@ -251,26 +258,64 @@ export function CountrySelector({
         )}
       </AnimatePresence>
 
-      {/* Searchable Country Dropdown */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            role="listbox"
-            aria-label="Select country"
-            initial={
-              shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: 8, scale: 0.96, filter: "blur(6px)" }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={
-              shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: 6, scale: 0.96, filter: "blur(6px)" }
-            }
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-0 top-full mt-3 z-[100] w-72 rounded-2xl border border-zinc-200/90 dark:border-white/[0.1] bg-white/[0.98] dark:bg-zinc-950/[0.98] backdrop-blur-2xl shadow-[0_22px_50px_-12px_rgba(0,0,0,0.45)] p-2"
-          >
+      {/* Searchable Country Bottom Sheet (All Viewports) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                key="country-sheet-root"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, pointerEvents: "none" }}
+                transition={{ duration: 0.18 }}
+                className="fixed inset-0 z-[200] flex items-end justify-center"
+              >
+                <div
+                  aria-hidden="true"
+                  onClick={() => setOpen(false)}
+                  className="absolute inset-0 bg-black/55 backdrop-blur-xs"
+                />
+                <motion.div
+                  ref={sheetRef}
+                  role="listbox"
+                  aria-label="Select country"
+                  drag={shouldReduceMotion ? false : "y"}
+                  dragListener={false}
+                  dragControls={dragControls}
+                  dragConstraints={{ top: 0, bottom: 0 }}
+                  dragElastic={{ top: 0, bottom: 0.45 }}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.y > 90 || info.velocity.y > 400) {
+                      setOpen(false);
+                    }
+                  }}
+                  initial={shouldReduceMotion ? { opacity: 0 } : { y: "100%" }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { y: "100%" }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative z-10 w-full max-w-md rounded-t-3xl border-t border-x border-zinc-200/80 dark:border-white/[0.12] bg-white/[0.99] dark:bg-zinc-950/[0.99] px-3 pt-2.5 pb-4 shadow-2xl"
+                >
+                  <div
+                    onPointerDown={(e) => dragControls.start(e)}
+                    className="touch-none cursor-grab active:cursor-grabbing"
+                  >
+                    <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                    <div className="mb-2 flex items-center justify-between px-1">
+                      <span className="text-xs font-semibold tracking-tight text-zinc-800 dark:text-zinc-200">
+                        Select Country
+                      </span>
+                      <button
+                        type="button"
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={() => setOpen(false)}
+                        aria-label="Close country picker"
+                        className="rounded-full p-1 text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/10 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
             {/* Search Input Bar */}
             <div className="flex items-center gap-2 px-2.5 py-1.5 mb-2 rounded-xl bg-zinc-100/90 dark:bg-white/[0.05] border border-zinc-200/70 dark:border-white/[0.06] focus-within:border-zinc-400/70 dark:focus-within:border-white/20 focus-within:ring-2 focus-within:ring-zinc-400/15 dark:focus-within:ring-white/[0.08] transition-all">
               <Search className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
@@ -328,7 +373,7 @@ export function CountrySelector({
             <div
               ref={listRef}
               onMouseLeave={() => setHoveredCode(null)}
-              className="max-h-52 overflow-y-auto space-y-1.5 pr-0.5"
+              className="max-h-[52vh] overflow-y-auto space-y-1.5 pr-0.5"
             >
               {grouped.length === 0 ? (
                 <div className="py-6 text-center text-xs text-zinc-400">
@@ -447,9 +492,12 @@ export function CountrySelector({
                 </span>
               </div>
             </div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }

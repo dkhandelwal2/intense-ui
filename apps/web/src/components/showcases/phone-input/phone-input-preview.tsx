@@ -12,9 +12,16 @@ interface PhoneInputPreviewProps {
 
 export function PhoneInputPreview({
   customProps,
+  isCustomizing = false,
 }: PhoneInputPreviewProps) {
   return (
-    <div className="flex w-full items-center justify-center px-4 pt-10 pb-64">
+    <div
+      className={
+        isCustomizing
+          ? "flex w-full items-center justify-center px-3 py-6"
+          : "flex w-full items-center justify-center px-4 pt-6 pb-8 sm:pt-10 sm:pb-48"
+      }
+    >
       <PhoneInput
         key={customProps.defaultCountry}
         defaultCountry={customProps.defaultCountry}

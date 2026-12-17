@@ -94,7 +94,7 @@ export const StagePreviewCard = React.memo(function StagePreviewCard({
           >
             <div
               className={cn(
-                "rounded-3xl transition-all duration-300 flex items-center justify-center",
+                "relative z-30 rounded-3xl transition-all duration-300 flex items-center justify-center",
                 isDesktop
                   ? "w-full max-w-[890px] h-full shadow-md backdrop-blur-xl p-2 overflow-visible"
                   : "w-full max-w-[620px] rounded-2xl shadow-xs backdrop-blur-xl"
