@@ -32,23 +32,26 @@ export const CapsuleIslandView = React.memo(function CapsuleIslandView({
   return (
     <div className="relative w-full flex items-center justify-between text-white text-xs select-none">
       {/* Left: Short Date in small mono font */}
-      <span className="font-mono text-[9.5px] sm:text-[10px] text-zinc-300 font-medium tracking-tight shrink-0">
+      {/* <span className="font-mono text-[9.5px] sm:text-[10px] text-zinc-300 font-medium tracking-tight shrink-0">
         {formattedDate}
-      </span>
+      </span> */}
 
       {/* Center: Live Digital Time (dead centered) */}
-      <div className="absolute left-1/2 -translate-x-1/2 flex items-baseline gap-0.5 font-mono font-bold tracking-tight text-[11.5px] text-zinc-100 shrink-0">
+      <div className="flex items-baseline gap-1 font-mono font-bold tracking-tight text-[11.5px] text-zinc-100 shrink-0">
         <span>
           {hoursStr}:{minutesStr}
         </span>
         <span className="text-[9px] text-zinc-400 font-sans uppercase">
           {hours >= 12 ? "PM" : "AM"}
         </span>
+        {/* <div className="font-mono text-[9.5px] sm:text-[10px] text-zinc-300 font-medium tracking-tight shrink-0">
+        {formattedDate}
+      </div> */}
       </div>
 
       {/* Right: Weather Temp & Icon */}
       <div
-        className="flex items-center gap-1 shrink-0"
+        className="flex items-center gap-0.5 shrink-0"
         title={weather.status !== "success" ? "Click to open screensaver & weather" : weather.condition || "Weather"}
       >
         <span className="font-mono font-semibold text-[11px] text-zinc-200">

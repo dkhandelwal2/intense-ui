@@ -44,13 +44,13 @@ export const StagePreviewCard = React.memo(function StagePreviewCard({
         "flex flex-col justify-between relative select-none w-full p-4",
         isDesktop
           ? "h-full rounded-3xl overflow-visible"
-          : "px-2 pt-11 sm:pt-12 min-h-[calc(100vh-180px)] h-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm gap-2 sm:gap-4 shrink-0 sm-container overflow-visible",
+          : "px-2 pt-12 sm:pt-12 min-h-[calc(100vh-180px)] h-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm gap-2 sm:gap-4 shrink-0 sm-container overflow-visible",
         className
       )}
     >
       {/* Dynamic Island Notch on top of the larger card (Responsive Mode) */}
       {!isDesktop && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
+        <div className="absolute top-[8px] left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
           <WidgetCapsule variant="island" />
         </div>
       )}

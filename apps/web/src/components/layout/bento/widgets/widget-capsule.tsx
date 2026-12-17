@@ -68,7 +68,7 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
       return (
         <div
           className={cn(
-            "w-[236px] h-9 rounded-b-xl bg-black/90 dark:bg-zinc-950/90 animate-pulse",
+            "w-[130px] h-[32px] rounded-full bg-black/90 dark:bg-zinc-950/90 animate-pulse",
             className
           )}
         />
