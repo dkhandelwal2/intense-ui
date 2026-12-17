@@ -106,7 +106,7 @@ export function PhoneInput({
             }
             style={{ caretColor }}
             className={cn(
-              "relative z-10 w-full bg-transparent border-0 outline-none ring-0 focus:ring-0 p-0 text-[15px] font-medium tabular-nums tracking-normal",
+              "relative z-10 w-full bg-transparent border-0 outline-none ring-0 focus:ring-0 p-0 text-base font-medium tabular-nums tracking-normal",
               "text-transparent selection:bg-zinc-500/20"
             )}
           />

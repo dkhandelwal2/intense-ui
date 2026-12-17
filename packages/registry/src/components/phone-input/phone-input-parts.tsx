@@ -34,7 +34,7 @@ export function PhoneValueOverlay({
                 : { opacity: 0, filter: "blur(4px)" }
             }
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-[15px] font-normal text-[#B0B0B6] dark:text-zinc-500 select-none"
+            className="pointer-events-none absolute inset-y-0 left-0 flex items-center text-base font-normal text-[#B0B0B6] dark:text-zinc-500 select-none"
           >
             {placeholder}
           </motion.span>
@@ -44,7 +44,7 @@ export function PhoneValueOverlay({
       {displayValue && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-[15px] font-medium tabular-nums tracking-normal select-none"
+          className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre text-base font-medium tabular-nums tracking-normal select-none"
         >
           {displayValue.split("").map((ch, i) => {
             const isDial = dialLength > 0 && i < dialLength;

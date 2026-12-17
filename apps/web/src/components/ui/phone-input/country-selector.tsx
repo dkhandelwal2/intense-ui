@@ -306,7 +306,7 @@ export function CountrySelector({
                 }}
                 placeholder="Search country or code..."
                 aria-label="Search country"
-                className="w-full bg-transparent border-0 outline-none text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
+                className="w-full bg-transparent border-0 outline-none text-base sm:text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
               />
               {query && (
                 <button
