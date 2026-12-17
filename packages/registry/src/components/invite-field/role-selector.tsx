@@ -108,10 +108,8 @@ export function RoleSelector({
                   style={
                     isActive
                       ? {
-                          backgroundColor:
-                            "color-mix(in srgb, var(--invite-accent) 14%, transparent)",
-                          color: "var(--invite-accent)",
-                        }
+                        color: "var(--invite-accent)",
+                      }
                       : undefined
                   }
                   className={cn(
