@@ -332,7 +332,7 @@ function CountrySheetContent({
             }}
             placeholder="Search country or code..."
             aria-label="Search country"
-            className="w-full bg-transparent border-0 outline-none text-xs font-mono text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
+            className="w-full bg-transparent border-0 outline-none text-base sm:text-xs font-mono text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400"
           />
           {query && (
             <button
