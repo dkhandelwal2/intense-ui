@@ -3,138 +3,161 @@
     "name": "accordion",
     "title": "Accordion",
     "description": "A beautifully designed, accessible Accordion component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "barcode",
     "title": "Barcode / QR Code",
     "description": "Barcode / QR Code: Zero-dependency, 100% dynamic vector barcode component. Supports 1D (Code 128, Code 39, EAN-13, UPC-A) & 2D square matrix (QR Code, Data Matrix). Renders via single-path SVG with real-world variants (Brand Connect Card, Boarding Pass, Shipping Label, Cyber Scan, Retail Tag).",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "breadcrumb",
     "title": "Breadcrumb",
     "description": "A beautifully designed, accessible Breadcrumb component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "button",
     "title": "Button",
     "description": "A beautifully designed, accessible Button component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "color-grid",
     "title": "Color Grid",
     "description": "A beautifully designed, accessible Color Grid component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "emoji-reaction",
     "title": "Emoji Reaction",
     "description": "A beautifully designed, accessible Emoji Reaction component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "github-activity",
     "title": "Github Activity",
     "description": "A beautifully designed, accessible Github Activity component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "invite-field",
     "title": "Invite Field",
     "description": "A beautifully designed, accessible Invite Field component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "morphing-chart",
     "title": "Morphing Chart",
     "description": "A beautifully designed, accessible Morphing Chart component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "nav-bar",
     "title": "Nav Bar",
     "description": "A beautifully designed, accessible Nav Bar component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "phone-input",
     "title": "Phone Input",
     "description": "A beautifully designed, accessible Phone Input component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "progress",
     "title": "Progress",
     "description": "A beautifully designed, accessible Progress component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "recorder",
     "title": "Recorder",
     "description": "A beautifully designed, accessible Recorder component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "scratch-card",
     "title": "Scratch Card",
     "description": "A beautifully designed, accessible Scratch Card component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "separator",
     "title": "Separator",
     "description": "Visual divider separating sections of content.",
-    "enabled": false
+    "enabled": false,
+    "isDir": true
   },
   {
     "name": "signature-pad",
     "title": "Signature Pad",
     "description": "A beautifully designed, accessible Signature Pad component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "skeleton",
     "title": "Skeleton",
     "description": "Visual placeholder while content is loading.",
-    "enabled": false
+    "enabled": false,
+    "isDir": true
   },
   {
     "name": "slider",
     "title": "Slider",
     "description": "A beautifully designed, accessible Slider component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "step-carousel",
     "title": "Step Carousel",
     "description": "A beautifully designed, accessible Step Carousel component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "switch",
     "title": "Switch",
     "description": "A beautifully designed, accessible Switch component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "tag-picker",
     "title": "Tag Picker",
     "description": "A beautifully designed, accessible Tag Picker component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "timer",
     "title": "Timer",
     "description": "A beautifully designed, accessible Timer component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   },
   {
     "name": "tooltip",
     "title": "Tooltip",
     "description": "A beautifully designed, accessible Tooltip component.",
-    "enabled": true
+    "enabled": true,
+    "isDir": true
   }
 ]
