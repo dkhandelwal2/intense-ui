@@ -35,6 +35,11 @@ export function CapsuleScreensaver({
   useEffect(() => {
     if (!isOpen) return;
 
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    window.dispatchEvent(new CustomEvent("intense-ui:screensaver-open"));
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -78,7 +83,7 @@ export function CapsuleScreensaver({
           role="dialog"
           aria-modal="true"
           aria-label="Screensaver clock and weather"
-          className="fixed inset-0 z-[100] flex flex-col justify-between p-6 sm:p-12 bg-white/95 dark:bg-black/95 text-zinc-900 dark:text-white backdrop-blur-3xl select-none cursor-pointer overflow-hidden"
+          className="fixed inset-0 z-[9999] flex flex-col justify-between p-6 sm:p-12 bg-white/95 dark:bg-black/95 text-zinc-900 dark:text-white backdrop-blur-3xl select-none cursor-pointer overflow-hidden"
         >
           <ScreensaverOrbs />
           <ScreensaverHeader onClose={onClose} />

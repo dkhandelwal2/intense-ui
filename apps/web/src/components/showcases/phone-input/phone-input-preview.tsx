@@ -19,12 +19,13 @@ export function PhoneInputPreview({
       className={
         isCustomizing
           ? "flex w-full items-center justify-center px-3 py-6"
-          : "flex w-full items-center justify-center px-4 pt-6 pb-8 sm:pt-10 sm:pb-48"
+          : "flex w-full items-center justify-center px-4 py-8"
       }
     >
       <PhoneInput
         key={customProps.defaultCountry}
         defaultCountry={customProps.defaultCountry}
+        size={customProps.size}
         caretColor={customProps.caretColor}
         allowCountrySelect={customProps.allowCountrySelect}
         showValidation={customProps.showValidation}

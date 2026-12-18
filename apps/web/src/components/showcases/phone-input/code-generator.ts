@@ -6,6 +6,9 @@ export function generatePhoneInputCode(props: PhoneInputCustomProps): string {
   if (props.defaultCountry !== "US") {
     propLines.push(`defaultCountry="${props.defaultCountry}"`);
   }
+  if (props.size !== "md") {
+    propLines.push(`size="${props.size}"`);
+  }
   if (props.caretColor !== "var(--theme-primary, #FF0084)") {
     propLines.push(`caretColor="${props.caretColor}"`);
   }

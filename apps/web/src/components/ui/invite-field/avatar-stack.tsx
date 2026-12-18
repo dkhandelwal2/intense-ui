@@ -124,7 +124,13 @@ export function AvatarCircle({
             initial={{ opacity: 0, y: 10, scale: 0.86, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 6, scale: 0.9, filter: "blur(4px)" }}
-            transition={{ type: "spring", stiffness: 420, damping: 24, mass: 0.7 }}
+            transition={{
+              type: "spring",
+              stiffness: 420,
+              damping: 24,
+              mass: 0.7,
+              filter: { duration: 0.18, ease: "easeOut" },
+            }}
             role="tooltip"
             className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 z-50 whitespace-nowrap"
           >

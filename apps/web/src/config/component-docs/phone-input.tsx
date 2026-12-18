@@ -127,6 +127,13 @@ export const phoneInputDoc: ComponentDocData = {
             "Automatically focuses the input on mount and places the caret after the dial code.",
         },
         {
+          prop: "size",
+          type: '"sm" | "md" | "lg"',
+          defaultValue: '"md"',
+          description:
+            "Controls the capsule height, horizontal padding, flag dimensions, and font size.",
+        },
+        {
           prop: "disabled",
           type: "boolean",
           defaultValue: "false",

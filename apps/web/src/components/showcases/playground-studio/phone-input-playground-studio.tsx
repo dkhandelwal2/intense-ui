@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Globe, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { Globe, Maximize2, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { PlaygroundStudio, type PlaygroundStudioStepData } from "./core";
 import {
   DEFAULT_PHONE_INPUT_PROPS,
@@ -24,6 +24,12 @@ function BadgeThumb({ text }: { text: string }) {
     </span>
   );
 }
+
+const SIZE_OPTIONS = [
+  { id: "sm" as const, label: "Small (sm)", badge: "SM", spec: "Compact 44px height & 14px text" },
+  { id: "md" as const, label: "Medium (md)", badge: "MD", spec: "Default 56px height & 16px text" },
+  { id: "lg" as const, label: "Large (lg)", badge: "LG", spec: "Spacious 64px height & 18px text" },
+];
 
 const COUNTRY_PRESETS = [
   { code: "US" as const, label: "United States (+1)", badge: "US", spec: "Parenthesized (415) 555-0132" },
@@ -49,10 +55,29 @@ export function PhoneInputPlaygroundStudio({
 }: PhoneInputPlaygroundStudioProps) {
   const steps: PlaygroundStudioStepData[] = [
     {
+      id: "size",
+      titleLine1: "Scale &",
+      titleLine2: "sizing",
+      categoryTag: "01 / 04",
+      colorGradient: "bg-gradient-to-br from-[#6366F1] via-[#4F46E5] to-[#4338CA]",
+      icon: <Maximize2 className="w-3.5 h-3.5" />,
+      headerTitle: "Input Size",
+      headerSubtitle: "height, padding, flag & font scale",
+      headerEmoji: "📐",
+      rows: SIZE_OPTIONS.map((opt) => ({
+        id: `size-${opt.id}`,
+        label: opt.label,
+        spec: opt.spec,
+        isSelected: customProps.size === opt.id,
+        onSelect: () => onChange((p) => ({ ...p, size: opt.id })),
+        thumbnail: <BadgeThumb text={opt.badge} />,
+      })),
+    },
+    {
       id: "country",
       titleLine1: "Default",
       titleLine2: "country",
-      categoryTag: "01 / 03",
+      categoryTag: "02 / 04",
       colorGradient: "bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#1E40AF]",
       icon: <Globe className="w-3.5 h-3.5" />,
       headerTitle: "Starting Country",
@@ -71,7 +96,7 @@ export function PhoneInputPlaygroundStudio({
       id: "validation",
       titleLine1: "Validation &",
       titleLine2: "dropdown",
-      categoryTag: "02 / 03",
+      categoryTag: "03 / 04",
       colorGradient: "bg-gradient-to-br from-[#10B981] via-[#059669] to-[#047857]",
       icon: <ShieldCheck className="w-3.5 h-3.5" />,
       headerTitle: "Selector & Checkmark",
@@ -115,7 +140,7 @@ export function PhoneInputPlaygroundStudio({
       id: "state",
       titleLine1: "Cursor &",
       titleLine2: "state",
-      categoryTag: "03 / 03",
+      categoryTag: "04 / 04",
       colorGradient: "bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#6D28D9]",
       icon: <SlidersHorizontal className="w-3.5 h-3.5" />,
       headerTitle: "Cursor Color & State",

@@ -807,9 +807,19 @@
           "target": "components/ui/phone-input/constants.ts"
         },
         {
+          "path": "packages/registry/src/components/phone-input/country-list.tsx",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/country-list.tsx"
+        },
+        {
           "path": "packages/registry/src/components/phone-input/country-selector.tsx",
           "type": "registry:file",
           "target": "components/ui/phone-input/country-selector.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/phone-input/country-sheet.tsx",
+          "type": "registry:file",
+          "target": "components/ui/phone-input/country-sheet.tsx"
         },
         {
           "path": "packages/registry/src/components/phone-input/index.tsx",
@@ -845,6 +855,16 @@
           "path": "packages/registry/src/assets/svg/phone-flag-icon.tsx",
           "type": "registry:file",
           "target": "assets/svg/phone-flag-icon.tsx"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/phone-flag-artwork.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/phone-flag-artwork.tsx"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/phone-flag-data.ts",
+          "type": "registry:file",
+          "target": "assets/svg/phone-flag-data.ts"
         }
       ]
     },

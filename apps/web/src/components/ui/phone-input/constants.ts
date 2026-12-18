@@ -1,5 +1,72 @@
 import type { FlagCountryCode } from "@/assets/svg";
-import type { CountryOption } from "./types";
+import type { CountryOption, PhoneInputSize } from "./types";
+
+export interface PhoneInputSizeTokens {
+  readonly wrapper: string;
+  readonly capsule: string;
+  readonly text: string;
+  readonly selectorButton: string;
+  readonly flagBox: string;
+  readonly flagSvg: string;
+  readonly outlineIcon: string;
+  readonly chevron: string;
+  readonly statusBox: string;
+  readonly alertIcon: string;
+  readonly checkIcon: string;
+  readonly feedbackWrap: string;
+  readonly feedbackText: string;
+}
+
+export const PHONE_INPUT_SIZE_STYLES: Record<
+  PhoneInputSize,
+  PhoneInputSizeTokens
+> = {
+  sm: {
+    wrapper: "max-w-[310px]",
+    capsule: "h-11 gap-2.5 px-3.5",
+    text: "text-sm",
+    selectorButton: "gap-1",
+    flagBox: "w-5 h-3.5",
+    flagSvg: "w-5 h-3.5",
+    outlineIcon: "w-4 h-4",
+    chevron: "h-3 w-3",
+    statusBox: "w-4 h-4",
+    alertIcon: "h-3.5 w-3.5",
+    checkIcon: "h-4 w-4",
+    feedbackWrap: "mt-1.5 min-h-[18px]",
+    feedbackText: "inset-x-2.5 text-[10px]",
+  },
+  md: {
+    wrapper: "max-w-[360px]",
+    capsule: "h-14 gap-3.5 px-5",
+    text: "text-base",
+    selectorButton: "gap-1.5",
+    flagBox: "w-6 h-4",
+    flagSvg: "w-6 h-4",
+    outlineIcon: "w-[18px] h-[18px]",
+    chevron: "h-3.5 w-3.5",
+    statusBox: "w-5 h-5",
+    alertIcon: "h-4 w-4",
+    checkIcon: "h-4.5 w-4.5",
+    feedbackWrap: "mt-2 min-h-[20px]",
+    feedbackText: "inset-x-3 text-[11px]",
+  },
+  lg: {
+    wrapper: "max-w-[420px]",
+    capsule: "h-16 gap-4 px-6",
+    text: "text-lg",
+    selectorButton: "gap-2",
+    flagBox: "w-7 h-[18px]",
+    flagSvg: "w-7 h-[18px]",
+    outlineIcon: "w-5 h-5",
+    chevron: "h-4 w-4",
+    statusBox: "w-6 h-6",
+    alertIcon: "h-5 w-5",
+    checkIcon: "h-5 w-5",
+    feedbackWrap: "mt-2.5 min-h-[22px]",
+    feedbackText: "inset-x-4 text-xs",
+  },
+};
 
 type CountryTuple = readonly [
   code: FlagCountryCode,

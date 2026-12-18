@@ -3,6 +3,7 @@ export type {
   CountryOption,
   PhoneInputChangeResult,
   PhoneInputProps,
+  PhoneInputSize,
 } from "./types";
 export {
   DEFAULT_COUNTRIES,

@@ -1,5 +1,7 @@
 import type { FlagCountryCode } from "@/assets/svg";
 
+export type PhoneInputSize = "sm" | "md" | "lg";
+
 export interface CountryOption {
   readonly code: FlagCountryCode;
   readonly name: string;
@@ -41,6 +43,8 @@ export interface PhoneInputProps {
   readonly caretColor?: string;
   /** Disables the input and country selector. */
   readonly disabled?: boolean;
+  /** Visual size variant of the phone input (default "md"). */
+  readonly size?: PhoneInputSize;
   /** Additional Tailwind CSS classes applied to the outer capsule. */
   readonly className?: string;
 }
