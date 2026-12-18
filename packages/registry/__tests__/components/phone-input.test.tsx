@@ -227,4 +227,22 @@ describe("PhoneInput", () => {
     expect(indiaOption).toHaveAttribute("aria-selected", "true");
     expect(scrollIntoViewMock).toHaveBeenCalled();
   });
+
+  it("blurs input when phone number becomes valid by default", () => {
+    render(<PhoneInput defaultCountry="US" />);
+    const input = screen.getByRole("textbox", { name: "Phone number" });
+    expect(input).toHaveFocus();
+
+    fireEvent.change(input, { target: { value: "14155550132" } });
+    expect(input).not.toHaveFocus();
+  });
+
+  it("keeps input focused when blurOnValid is false", () => {
+    render(<PhoneInput defaultCountry="US" blurOnValid={false} />);
+    const input = screen.getByRole("textbox", { name: "Phone number" });
+    expect(input).toHaveFocus();
+
+    fireEvent.change(input, { target: { value: "14155550132" } });
+    expect(input).toHaveFocus();
+  });
 });

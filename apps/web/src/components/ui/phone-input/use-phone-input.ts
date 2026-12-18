@@ -13,6 +13,7 @@ interface UsePhoneInputOptions {
   readonly defaultValue: string;
   readonly countries: readonly CountryOption[];
   readonly autoFocus: boolean;
+  readonly blurOnValid: boolean;
   readonly disabled: boolean;
   readonly onChange?: (result: PhoneInputChangeResult) => void;
 }
@@ -22,6 +23,7 @@ export function usePhoneInput({
   defaultValue,
   countries,
   autoFocus,
+  blurOnValid,
   disabled,
   onChange,
 }: UsePhoneInputOptions) {
@@ -51,6 +53,7 @@ export function usePhoneInput({
         country,
         isValid: valid,
       });
+      return valid;
     },
     [onChange]
   );
@@ -128,7 +131,14 @@ export function usePhoneInput({
         : detected.matchedDial;
       setDisplayValue(nextDisplay);
       setDialLength(detected.matchedDial.length);
-      emitChange(nextDisplay, detected.country, detected.nationalDigits);
+      const valid = emitChange(
+        nextDisplay,
+        detected.country,
+        detected.nationalDigits
+      );
+      if (blurOnValid && valid) {
+        inputRef.current?.blur();
+      }
       return;
     }
 
@@ -168,9 +178,13 @@ export function usePhoneInput({
       : country.dialCode;
     setDisplayValue(nextDisplay);
     setDialLength(country.dialCode.length);
-    emitChange(nextDisplay, country, existingNational);
+    const valid = emitChange(nextDisplay, country, existingNational);
 
-    inputRef.current?.focus({ preventScroll: true });
+    if (blurOnValid && valid) {
+      inputRef.current?.blur();
+    } else {
+      inputRef.current?.focus({ preventScroll: true });
+    }
   };
 
   return {

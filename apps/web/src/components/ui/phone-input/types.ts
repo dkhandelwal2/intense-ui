@@ -39,6 +39,8 @@ export interface PhoneInputProps {
   readonly invalidCodeMessage?: string;
   /** Automatically focuses the phone input on mount (default true). */
   readonly autoFocus?: boolean;
+  /** Automatically blurs the input (closing the mobile keyboard) once the number reaches valid length (default true). */
+  readonly blurOnValid?: boolean;
   /** Caret/cursor color CSS value (default "var(--theme-primary, #FF0084)"). */
   readonly caretColor?: string;
   /** Disables the input and country selector. */

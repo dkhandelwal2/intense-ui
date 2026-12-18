@@ -24,6 +24,7 @@ export function PhoneInput({
   helperText = "Type your country code (e.g. +91) — the flag updates automatically.",
   invalidCodeMessage = "Invalid country code — pick a country.",
   autoFocus = true,
+  blurOnValid = true,
   caretColor = "var(--theme-primary, #FF0084)",
   disabled = false,
   size = "md",
@@ -48,6 +49,7 @@ export function PhoneInput({
     defaultValue,
     countries,
     autoFocus,
+    blurOnValid,
     disabled,
     onChange,
   });
