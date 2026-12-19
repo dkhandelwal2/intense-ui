@@ -70,7 +70,7 @@ export const DynamicIslandNotch = React.memo(function DynamicIslandNotch({
       aria-label="Click to open fullscreen screensaver"
       title="Click to open fullscreen screensaver"
       className={cn(
-        "relative flex flex-col items-center justify-start select-none cursor-pointer transition-transform active:scale-[0.98]",
+        "relative flex flex-col items-center justify-start select-none cursor-pointer touch-manipulation transition-transform active:scale-[0.98]",
         className
       )}
       style={{ width, height }}

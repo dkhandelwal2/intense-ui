@@ -71,6 +71,7 @@ export function CapsuleScreensaver({
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== "mouse") return;
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -117,38 +118,37 @@ export function CapsuleScreensaver({
 
   if (typeof document === "undefined") return null;
 
-  const hours = currentTime.getHours();
-  const { hoursStr, minutesStr, secondsStr, periodLabel } = formatClockTime(
-    currentTime,
-    timeFormat
-  );
+  const hours = isOpen ? currentTime.getHours() : 0;
+  const { hoursStr, minutesStr, secondsStr, periodLabel } = isOpen
+    ? formatClockTime(currentTime, timeFormat)
+    : { hoursStr: "00", minutesStr: "00", secondsStr: "00", periodLabel: "" };
 
-  const weekdayStr = WEEKDAY_FORMATTER.format(currentTime);
-  const fullDateStr = FULL_DATE_FORMATTER.format(currentTime);
-  const dayOfYear = getDayOfYear(currentTime);
-  const weekNum = getWeekNumber(currentTime);
-  const dayProgress = getDayProgressPercent(currentTime);
+  const weekdayStr = isOpen ? WEEKDAY_FORMATTER.format(currentTime) : "";
+  const fullDateStr = isOpen ? FULL_DATE_FORMATTER.format(currentTime) : "";
+  const dayOfYear = isOpen ? getDayOfYear(currentTime) : 1;
+  const weekNum = isOpen ? getWeekNumber(currentTime) : 1;
+  const dayProgress = isOpen ? getDayProgressPercent(currentTime) : 0;
   const activeTheme = SCREENSAVER_THEMES[themeId];
 
   const isDay = hours >= 6 && hours < 19;
-  const WeatherIcon = getWeatherIcon(weather.code, isDay);
+  const WeatherIcon = isOpen ? getWeatherIcon(weather.code, isDay) : undefined;
 
   return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
           ref={containerRef}
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, pointerEvents: "none" }}
+          transition={{ duration: prefersReducedMotion ? 0.08 : 0.16, ease: "easeOut" }}
           onClick={onClose}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           role="dialog"
           aria-modal="true"
           aria-label="Screensaver clock and weather"
-          className="fixed inset-0 z-[9999] flex flex-col justify-between p-4 sm:p-10 md:p-12 bg-white/95 dark:bg-black/95 text-zinc-900 dark:text-white backdrop-blur-3xl select-none cursor-pointer overflow-y-auto overflow-x-hidden"
+          className="fixed inset-0 z-[9999] flex flex-col justify-between p-4 sm:p-10 md:p-12 bg-white/[0.97] dark:bg-[#050508]/[0.97] text-zinc-900 dark:text-white select-none cursor-pointer overflow-y-auto overflow-x-hidden will-change-[opacity]"
         >
           <ScreensaverOrbs theme={activeTheme} isMotionPaused={isMotionPaused} />
           <ScreensaverHeader

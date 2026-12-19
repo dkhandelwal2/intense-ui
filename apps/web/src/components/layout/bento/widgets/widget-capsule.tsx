@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import { CapsuleScreensaver } from "./capsule-screensaver";
 import { CapsuleDefaultView } from "./capsule-default-view";
@@ -48,10 +48,18 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
 
   const { weather, fetchLiveWeather } = useLiveWeather();
 
+  const openScreensaver = useCallback(() => {
+    setIsScreensaverOpen(true);
+  }, []);
+
+  const closeScreensaver = useCallback(() => {
+    setIsScreensaverOpen(false);
+  }, []);
+
   useIdleScreensaver({
     enabled: enableIdleScreensaver && canOpenScreensaver,
     timeoutMs: idleTimeoutMs,
-    onIdle: () => setIsScreensaverOpen(true),
+    onIdle: openScreensaver,
     isScreensaverOpen,
   });
 
@@ -133,7 +141,7 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
     <>
       {variant === "island" ? (
         <DynamicIslandNotch
-          onClick={canOpenScreensaver ? () => setIsScreensaverOpen(true) : undefined}
+          onClick={canOpenScreensaver ? openScreensaver : undefined}
           className={className}
         >
           <CapsuleIslandView
@@ -148,13 +156,13 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
           data-widget-capsule="default"
           role={canOpenScreensaver ? "button" : undefined}
           tabIndex={canOpenScreensaver ? 0 : undefined}
-          onClick={canOpenScreensaver ? () => setIsScreensaverOpen(true) : undefined}
+          onClick={canOpenScreensaver ? openScreensaver : undefined}
           onKeyDown={
             canOpenScreensaver
               ? (e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setIsScreensaverOpen(true);
+                    openScreensaver();
                   }
                 }
               : undefined
@@ -186,7 +194,7 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
       {canOpenScreensaver && (
         <CapsuleScreensaver
           isOpen={isScreensaverOpen}
-          onClose={() => setIsScreensaverOpen(false)}
+          onClose={closeScreensaver}
           currentTime={currentTime}
           timeFormat={timeFormat}
           weather={weather}

@@ -42,7 +42,7 @@ export const ScreensaverOrbs = React.memo(function ScreensaverOrbs({
         }}
       />
 
-      {/* Ambient drifting aurora orbs */}
+      {/* Ambient drifting aurora orbs (radial-masked to avoid heavy GPU blur passes on mobile) */}
       <motion.div
         animate={
           shouldAnimate
@@ -54,8 +54,13 @@ export const ScreensaverOrbs = React.memo(function ScreensaverOrbs({
             : { x: 0, y: 0, scale: 1 }
         }
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          maskImage: "radial-gradient(closest-side, black 0%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(closest-side, black 0%, transparent 100%)",
+        }}
         className={cn(
-          "absolute -top-32 -left-32 w-96 sm:w-[500px] h-96 sm:h-[500px] rounded-full blur-[130px] transition-colors duration-700",
+          "absolute -top-36 -left-36 w-[440px] sm:w-[620px] h-[440px] sm:h-[620px] rounded-full transition-colors duration-700 will-change-transform",
           theme.orbPrimary
         )}
       />
@@ -70,8 +75,13 @@ export const ScreensaverOrbs = React.memo(function ScreensaverOrbs({
             : { x: 0, y: 0, scale: 1 }
         }
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          maskImage: "radial-gradient(closest-side, black 0%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(closest-side, black 0%, transparent 100%)",
+        }}
         className={cn(
-          "absolute -bottom-32 -right-32 w-96 sm:w-[500px] h-96 sm:h-[500px] rounded-full blur-[140px] transition-colors duration-700",
+          "absolute -bottom-36 -right-36 w-[440px] sm:w-[620px] h-[440px] sm:h-[620px] rounded-full transition-colors duration-700 will-change-transform",
           theme.orbSecondary
         )}
       />
@@ -85,8 +95,13 @@ export const ScreensaverOrbs = React.memo(function ScreensaverOrbs({
             : { x: 0, y: 0 }
         }
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          maskImage: "radial-gradient(closest-side, black 0%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(closest-side, black 0%, transparent 100%)",
+        }}
         className={cn(
-          "absolute top-1/2 right-1/4 w-80 sm:w-[400px] h-80 sm:h-[400px] rounded-full blur-[120px] transition-colors duration-700",
+          "absolute top-1/2 right-1/4 w-[360px] sm:w-[500px] h-[360px] sm:h-[500px] rounded-full transition-colors duration-700 will-change-transform",
           theme.orbTertiary
         )}
       />
