@@ -7,11 +7,13 @@ import { getGreeting } from "./weather-helpers";
 import { CapsuleClock } from "./capsule-clock";
 import { CapsuleWeather } from "./capsule-weather";
 import { WeatherState } from "@/hooks/use-live-weather";
+import { TimeFormat } from "./clock-helpers";
 
 export interface CapsuleDefaultViewProps {
   showGreeting: boolean;
   currentTime: Date;
   fullDateStr: string;
+  timeFormat: TimeFormat;
   weather: WeatherState;
   onFetchWeather: () => void;
 }
@@ -20,6 +22,7 @@ export const CapsuleDefaultView = React.memo(function CapsuleDefaultView({
   showGreeting,
   currentTime,
   fullDateStr,
+  timeFormat,
   weather,
   onFetchWeather,
 }: CapsuleDefaultViewProps) {
@@ -67,7 +70,11 @@ export const CapsuleDefaultView = React.memo(function CapsuleDefaultView({
           transition={{ duration: 0.25, ease: "easeOut" }}
           className="w-full h-full flex items-center justify-between gap-2"
         >
-          <CapsuleClock currentTime={currentTime} dateStr={fullDateStr} />
+          <CapsuleClock
+            currentTime={currentTime}
+            dateStr={fullDateStr}
+            timeFormat={timeFormat}
+          />
           <div className="flex items-center gap-1.5 shrink-0 h-full">
             <CapsuleWeather
               weather={weather}

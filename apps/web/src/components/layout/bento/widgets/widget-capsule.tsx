@@ -7,8 +7,13 @@ import { CapsuleDefaultView } from "./capsule-default-view";
 import { CapsuleIslandView } from "./capsule-island-view";
 import { DynamicIslandNotch } from "./dynamic-island-notch";
 import { useIdleScreensaver } from "./use-idle-screensaver";
+import { TimeFormat } from "./clock-helpers";
 import { DEFAULT_IDLE_TIMEOUT_MS } from "@/config/screensaver";
 import { useLiveWeather } from "@/hooks/use-live-weather";
+import {
+  OPEN_SCREENSAVER_EVENT,
+  useWidgetSettings,
+} from "@/hooks/use-widget-settings";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
@@ -23,6 +28,7 @@ export interface WidgetCapsuleProps {
   variant?: "default" | "island";
   idleTimeoutMs?: number | null;
   enableIdleScreensaver?: boolean;
+  defaultTimeFormat?: TimeFormat;
 }
 
 export const WidgetCapsule = React.memo(function WidgetCapsule({
@@ -30,24 +36,48 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
   variant = "default",
   idleTimeoutMs = DEFAULT_IDLE_TIMEOUT_MS,
   enableIdleScreensaver = true,
+  defaultTimeFormat = "12h",
 }: WidgetCapsuleProps) {
   const [mounted, setMounted] = useState(false);
   const [currentTime, setCurrentTime] = useState<Date>(() => new Date(0));
   const [showGreeting, setShowGreeting] = useState(true);
   const [isScreensaverOpen, setIsScreensaverOpen] = useState(false);
+  const { settings, updateSettings } = useWidgetSettings();
+  const timeFormat = settings.timeFormat;
+  const canOpenScreensaver = settings.showScreensaver;
 
   const { weather, fetchLiveWeather } = useLiveWeather();
 
   useIdleScreensaver({
-    enabled: enableIdleScreensaver,
+    enabled: enableIdleScreensaver && canOpenScreensaver,
     timeoutMs: idleTimeoutMs,
     onIdle: () => setIsScreensaverOpen(true),
     isScreensaverOpen,
   });
 
   useEffect(() => {
+    if (!canOpenScreensaver && isScreensaverOpen) {
+      setIsScreensaverOpen(false);
+    }
+  }, [canOpenScreensaver, isScreensaverOpen]);
+
+  useEffect(() => {
     setMounted(true);
     setCurrentTime(new Date());
+    if (defaultTimeFormat !== "12h" && settings.timeFormat === "12h") {
+      updateSettings({ timeFormat: defaultTimeFormat });
+    }
+
+    const handleOpenScreensaver = () => {
+      if (!canOpenScreensaver) return;
+      if (
+        variant === "default" ||
+        !document.querySelector('[data-widget-capsule="default"]')
+      ) {
+        setIsScreensaverOpen(true);
+      }
+    };
+    window.addEventListener(OPEN_SCREENSAVER_EVENT, handleOpenScreensaver);
 
     const timer = setInterval(() => {
       setCurrentTime(new Date());
@@ -58,10 +88,11 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
     }, 4000);
 
     return () => {
+      window.removeEventListener(OPEN_SCREENSAVER_EVENT, handleOpenScreensaver);
       clearInterval(timer);
       clearTimeout(greetingTimer);
     };
-  }, []);
+  }, [canOpenScreensaver, defaultTimeFormat, variant, settings.timeFormat, updateSettings]);
 
   if (!mounted) {
     if (variant === "island") {
@@ -102,31 +133,42 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
     <>
       {variant === "island" ? (
         <DynamicIslandNotch
-          onClick={() => setIsScreensaverOpen(true)}
+          onClick={canOpenScreensaver ? () => setIsScreensaverOpen(true) : undefined}
           className={className}
         >
           <CapsuleIslandView
             currentTime={currentTime}
+            timeFormat={timeFormat}
             weather={weather}
             onFetchWeather={fetchLiveWeather}
           />
         </DynamicIslandNotch>
       ) : (
         <div
-          role="button"
-          tabIndex={0}
-          onClick={() => setIsScreensaverOpen(true)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              setIsScreensaverOpen(true);
-            }
-          }}
-          aria-label="Click to open fullscreen screensaver"
-          title="Click to open fullscreen screensaver"
+          data-widget-capsule="default"
+          role={canOpenScreensaver ? "button" : undefined}
+          tabIndex={canOpenScreensaver ? 0 : undefined}
+          onClick={canOpenScreensaver ? () => setIsScreensaverOpen(true) : undefined}
+          onKeyDown={
+            canOpenScreensaver
+              ? (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setIsScreensaverOpen(true);
+                  }
+                }
+              : undefined
+          }
+          aria-label={
+            canOpenScreensaver ? "Click to open fullscreen screensaver" : undefined
+          }
+          title={
+            canOpenScreensaver ? "Click to open fullscreen screensaver" : undefined
+          }
           className={cn(
-            "h-[54px] shrink-0 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-3.5 shadow-sm flex items-center justify-between overflow-hidden relative select-none",
-            "cursor-pointer hover:border-[var(--theme-primary)]/40 hover:shadow-md active:scale-[0.99] transition-all duration-200",
+            "h-[54px] shrink-0 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 pl-3.5 shadow-sm flex items-center justify-between overflow-hidden relative select-none transition-all duration-200",
+            canOpenScreensaver &&
+              "cursor-pointer hover:border-[var(--theme-primary)]/40 hover:shadow-md active:scale-[0.99]",
             className
           )}
         >
@@ -134,19 +176,23 @@ export const WidgetCapsule = React.memo(function WidgetCapsule({
             showGreeting={showGreeting}
             currentTime={currentTime}
             fullDateStr={fullDateStr}
+            timeFormat={timeFormat}
             weather={weather}
             onFetchWeather={fetchLiveWeather}
           />
         </div>
       )}
 
-      <CapsuleScreensaver
-        isOpen={isScreensaverOpen}
-        onClose={() => setIsScreensaverOpen(false)}
-        currentTime={currentTime}
-        weather={weather}
-        onFetchWeather={fetchLiveWeather}
-      />
+      {canOpenScreensaver && (
+        <CapsuleScreensaver
+          isOpen={isScreensaverOpen}
+          onClose={() => setIsScreensaverOpen(false)}
+          currentTime={currentTime}
+          timeFormat={timeFormat}
+          weather={weather}
+          onFetchWeather={fetchLiveWeather}
+        />
+      )}
     </>
   );
 });

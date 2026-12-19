@@ -10,6 +10,7 @@ import { StagePreviewCardProps } from "../types";
 import { AnimatedCodeIcon, AnimatedTerminalIcon } from "@/assets/icons";
 import { STEP_CAROUSEL_ANIMATIONS } from "@/components/ui/step-carousel";
 import { WidgetCapsule } from "../widgets";
+import { useWidgetSettings } from "@/hooks/use-widget-settings";
 
 export const StagePreviewCard = React.memo(function StagePreviewCard({
   slug,
@@ -31,6 +32,8 @@ export const StagePreviewCard = React.memo(function StagePreviewCard({
 }: StagePreviewCardProps) {
   const displayLabel = currentTocLabel || title;
   const { activeDeckCard, isBottomSheetOpen, bottomSheetTab } = useComponentPlayground();
+  const { settings } = useWidgetSettings();
+  const showIslandNotch = !isDesktop && settings.showDynamicIsland;
   const isCodeOpen = isCodeOpened !== undefined ? isCodeOpened : isDesktop ? activeDeckCard === 6 : isBottomSheetOpen && bottomSheetTab === "code";
   const isFirstMountRef = React.useRef(true);
 
@@ -44,12 +47,15 @@ export const StagePreviewCard = React.memo(function StagePreviewCard({
         "flex flex-col justify-between relative select-none w-full p-4",
         isDesktop
           ? "h-full rounded-3xl overflow-visible"
-          : "px-2 pt-12 sm:pt-12 min-h-[calc(100vh-180px)] h-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm gap-2 sm:gap-4 shrink-0 sm-container overflow-visible",
+          : cn(
+              "px-2 min-h-[calc(100vh-180px)] h-auto rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 shadow-sm gap-2 sm:gap-4 shrink-0 sm-container overflow-visible",
+              showIslandNotch ? "pt-12 sm:pt-12" : "pt-4"
+            ),
         className
       )}
     >
       {/* Dynamic Island Notch on top of the larger card (Responsive Mode) */}
-      {!isDesktop && (
+      {showIslandNotch && (
         <div className="absolute top-[8px] left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
           <WidgetCapsule variant="island" />
         </div>

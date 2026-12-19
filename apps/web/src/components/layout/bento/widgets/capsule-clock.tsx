@@ -2,22 +2,23 @@
 
 import React from "react";
 import { AnalogClockMini } from "./analog-clock";
+import { TimeFormat, formatClockTime } from "./clock-helpers";
 
 interface CapsuleClockProps {
   currentTime: Date;
   dateStr: string;
+  timeFormat: TimeFormat;
 }
 
 export const CapsuleClock = React.memo(function CapsuleClock({
   currentTime,
   dateStr,
+  timeFormat,
 }: CapsuleClockProps) {
-  const hours = currentTime.getHours();
-  const rawHours12 = hours % 12 || 12;
-  const hoursStr = String(rawHours12).padStart(2, "0");
-  const minutesStr = String(currentTime.getMinutes()).padStart(2, "0");
-  const secondsStr = String(currentTime.getSeconds()).padStart(2, "0");
-  const ampm = hours >= 12 ? "PM" : "AM";
+  const { hoursStr, minutesStr, secondsStr, periodLabel } = formatClockTime(
+    currentTime,
+    timeFormat
+  );
 
   return (
     <div className="flex items-center gap-2 min-w-0">
@@ -36,9 +37,11 @@ export const CapsuleClock = React.memo(function CapsuleClock({
           <span className="text-[10px] text-muted-foreground font-normal">
             :{secondsStr}
           </span>
-          <span className="text-[10px] font-semibold text-foreground/70 ml-0.5">
-            {ampm}
-          </span>
+          {periodLabel && (
+            <span className="text-[10px] font-semibold text-foreground/70 ml-0.5">
+              {periodLabel}
+            </span>
+          )}
         </div>
         <span
           suppressHydrationWarning

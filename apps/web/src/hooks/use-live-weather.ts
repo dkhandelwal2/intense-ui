@@ -7,6 +7,8 @@ export type WeatherStatus = "idle" | "requesting" | "success" | "denied" | "erro
 
 export interface WeatherState {
   temp: number | null;
+  high: number | null;
+  low: number | null;
   condition: string | null;
   city: string | null;
   code: number | null;
@@ -15,6 +17,8 @@ export interface WeatherState {
 
 const DEFAULT_WEATHER_STATE: WeatherState = {
   temp: null,
+  high: null,
+  low: null,
   condition: null,
   city: null,
   code: null,
@@ -44,7 +48,7 @@ export function useLiveWeather() {
       async (pos) => {
         const { latitude, longitude } = pos.coords;
         try {
-          const forecastUrl = `${EXTERNAL_LINKS.WEATHER.FORECAST_API}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,is_day,weather_code`;
+          const forecastUrl = `${EXTERNAL_LINKS.WEATHER.FORECAST_API}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,is_day,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
           const res = await fetch(forecastUrl);
           const data = await res.json();
 
@@ -67,9 +71,13 @@ export function useLiveWeather() {
           const current = data.current;
           const temp = Math.round(current.temperature_2m);
           const code = current.weather_code;
+          const rawHigh = data.daily?.temperature_2m_max?.[0];
+          const rawLow = data.daily?.temperature_2m_min?.[0];
 
           setWeather({
             temp,
+            high: typeof rawHigh === "number" ? Math.round(rawHigh) : null,
+            low: typeof rawLow === "number" ? Math.round(rawLow) : null,
             code,
             condition: getWeatherDescription(code),
             city: resolvedCity,

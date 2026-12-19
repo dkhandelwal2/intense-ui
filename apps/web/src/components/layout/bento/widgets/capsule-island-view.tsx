@@ -3,6 +3,7 @@
 import React from "react";
 import { WeatherState } from "@/hooks/use-live-weather";
 import { getWeatherIcon } from "./weather-helpers";
+import { TimeFormat, formatClockTime } from "./clock-helpers";
 
 const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -12,19 +13,22 @@ const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
 
 export interface CapsuleIslandViewProps {
   currentTime: Date;
+  timeFormat: TimeFormat;
   weather: WeatherState;
   onFetchWeather: () => void;
 }
 
 export const CapsuleIslandView = React.memo(function CapsuleIslandView({
   currentTime,
+  timeFormat,
   weather,
   onFetchWeather,
 }: CapsuleIslandViewProps) {
   const hours = currentTime.getHours();
-  const rawHours12 = hours % 12 || 12;
-  const hoursStr = String(rawHours12).padStart(2, "0");
-  const minutesStr = String(currentTime.getMinutes()).padStart(2, "0");
+  const { hoursStr, minutesStr, periodLabel } = formatClockTime(
+    currentTime,
+    timeFormat
+  );
   const isDay = hours >= 6 && hours < 19;
   const WeatherIcon = getWeatherIcon(weather.code, isDay);
   const formattedDate = SHORT_DATE_FORMATTER.format(currentTime);
@@ -41,9 +45,11 @@ export const CapsuleIslandView = React.memo(function CapsuleIslandView({
         <span>
           {hoursStr}:{minutesStr}
         </span>
-        <span className="text-[9px] text-zinc-400 font-sans uppercase">
-          {hours >= 12 ? "PM" : "AM"}
-        </span>
+        {periodLabel && (
+          <span className="text-[9px] text-zinc-400 font-sans uppercase">
+            {periodLabel}
+          </span>
+        )}
         {/* <div className="font-mono text-[9.5px] sm:text-[10px] text-zinc-300 font-medium tracking-tight shrink-0">
         {formattedDate}
       </div> */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search } from "lucide-react";
+import { Search, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { GithubIcon, SparkleStarIcon } from "@/assets/icons";
@@ -39,6 +39,8 @@ function HamburgerLines({ isMenuOpen, isDesktop }: { isMenuOpen: boolean; isDesk
 export function HeaderActions({
   isMenuOpen,
   onOpenSearch,
+  onOpenSettings,
+  showSettings = false,
   onToggleMenu,
   desktopHamburgerWidth,
   desktopHamburgerOpacity,
@@ -90,6 +92,19 @@ export function HeaderActions({
         {/* 3. Theme toggle */}
         <ThemeToggle className="inline-flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[var(--theme-primary)]/40 hover:text-foreground text-muted-foreground transition-all shrink-0 cursor-pointer p-0" />
       </div>
+
+      {/* 3b. Widget & Display Settings button (component pages only) */}
+      {showSettings && (
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          aria-label="Open display and widget settings"
+          title="Display & Widget Settings"
+          className="inline-flex items-center justify-center h-10 w-10 sm:h-9 sm:w-9 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[var(--theme-primary)]/40 hover:text-foreground text-muted-foreground transition-all shrink-0 cursor-pointer active:scale-95"
+        >
+          <Settings className="h-4 w-4 transition-transform duration-300 hover:rotate-45" />
+        </button>
+      )}
 
       {/* 4. Tablet & Mobile Hamburger (< lg): Static, immediate CSS rendering without layout shift */}
       <div className="flex lg:hidden items-center justify-center shrink-0">

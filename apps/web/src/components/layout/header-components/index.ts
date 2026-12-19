@@ -3,6 +3,7 @@ export { Logo } from "./logo";
 export { HeaderNav } from "./header-nav";
 export { HeaderActions } from "./header-actions";
 export { HeaderSearchDialog } from "./header-search-dialog";
+export { HeaderSettingsDialog } from "./header-settings-dialog";
 export { HeaderMobileMenu } from "./header-mobile-menu";
 export { AnimatedThemeToggler } from "./animated-theme-toggler";
 export { useHeaderScroll, type HeaderScrollTransforms } from "@/hooks/use-header-scroll";

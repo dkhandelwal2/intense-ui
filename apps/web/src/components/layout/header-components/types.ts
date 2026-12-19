@@ -23,6 +23,8 @@ export interface HeaderMobileMenuProps {
 export interface HeaderActionsProps {
   isMenuOpen: boolean;
   onOpenSearch: () => void;
+  onOpenSettings: () => void;
+  showSettings?: boolean;
   onToggleMenu: () => void;
   desktopHamburgerWidth: MotionValue<number>;
   desktopHamburgerOpacity: MotionValue<number>;

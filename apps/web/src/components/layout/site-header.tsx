@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
@@ -9,6 +9,7 @@ import {
   HeaderNav,
   HeaderActions,
   HeaderSearchDialog,
+  HeaderSettingsDialog,
   HeaderMobileMenu,
   useHeaderScroll,
 } from "./header-components";
@@ -20,8 +21,18 @@ export { Logo, type LogoProps } from "./header-components";
  */
 export function SiteHeader() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isComponentPage = pathname?.startsWith("/docs/components") ?? false;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  // Close settings sheet if user navigates away from component pages
+  useEffect(() => {
+    if (!isComponentPage && isSettingsOpen) {
+      setIsSettingsOpen(false);
+    }
+  }, [isComponentPage, isSettingsOpen]);
 
   const {
     isScrolled,
@@ -110,6 +121,11 @@ export function SiteHeader() {
                 if (isMenuOpen) handleCloseMenu();
                 setIsSearchOpen(true);
               }}
+              onOpenSettings={() => {
+                if (isMenuOpen) handleCloseMenu();
+                setIsSettingsOpen(true);
+              }}
+              showSettings={isComponentPage}
               onToggleMenu={handleToggleMenu}
               desktopHamburgerWidth={desktopHamburgerWidth}
               desktopHamburgerOpacity={desktopHamburgerOpacity}
@@ -130,6 +146,14 @@ export function SiteHeader() {
         onClose={() => setIsSearchOpen(false)}
         onNavigate={handleNavigate}
       />
+
+      {/* ─── 4. DISPLAY & WIDGET SETTINGS BOTTOM SHEET (COMPONENT PAGES ONLY) ─── */}
+      {isComponentPage && (
+        <HeaderSettingsDialog
+          isOpen={isSettingsOpen}
+          onClose={() => setIsSettingsOpen(false)}
+        />
+      )}
     </>
   );
 }
