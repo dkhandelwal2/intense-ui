@@ -148,7 +148,7 @@ export function CapsuleScreensaver({
           role="dialog"
           aria-modal="true"
           aria-label="Screensaver clock and weather"
-          className="fixed inset-0 z-[9999] flex flex-col justify-between p-4 sm:p-10 md:p-12 bg-white/[0.97] dark:bg-[#050508]/[0.97] text-zinc-900 dark:text-white select-none cursor-pointer overflow-y-auto overflow-x-hidden will-change-[opacity]"
+          className="fixed inset-0 z-[9999] flex flex-col justify-between p-4 sm:p-10 md:p-12 bg-white dark:bg-[#050508]/[0.97] text-zinc-900 dark:text-white select-none cursor-pointer overflow-y-auto overflow-x-hidden will-change-[opacity]"
         >
           <ScreensaverOrbs theme={activeTheme} isMotionPaused={isMotionPaused} />
           <ScreensaverHeader
