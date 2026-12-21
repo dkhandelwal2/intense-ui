@@ -37,7 +37,7 @@ import { ScratchCard } from "@/components/ui/scratch-card";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { TagPicker } from "@/components/ui/tag-picker";
 import { InviteField } from "@/components/ui/invite-field";
-import { DEFAULT_MORPH_ITEMS, MorphGallery } from "@/components/ui/morph-gallery";
+import { MorphGallery } from "@/components/ui/morph-gallery";
 import { RevealCopy } from "@/components/ui/reveal-copy";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { MorphingChart } from "@/components/ui/morphing-chart";
@@ -271,12 +271,14 @@ const RevealCopyCardPreview = (
 );
 
 const MorphGalleryCardPreview = (
-  <div className="pointer-events-none flex w-full items-center justify-center overflow-hidden scale-[0.52]">
-    <MorphGallery
-      items={DEFAULT_MORPH_ITEMS.slice(0, 8)}
-      defaultLayout="fan"
-      showCaption={false}
-    />
+  <div className="pointer-events-none flex h-full w-full items-center justify-center overflow-hidden">
+    <div className="w-[460px] shrink-0 origin-center scale-[0.68]">
+      <MorphGallery
+        maxItems={5}
+        layouts={["fan"]}
+        showCaption={false}
+      />
+    </div>
   </div>
 );
 
