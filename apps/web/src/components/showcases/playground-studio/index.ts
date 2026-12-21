@@ -24,5 +24,6 @@ export * from "./scratch-card-playground-studio";
 export * from "./emoji-reaction-playground-studio";
 export * from "./tag-picker-playground-studio";
 export * from "./invite-field-playground-studio";
+export * from "./morph-gallery-playground-studio";
 export * from "./phone-input-playground-studio";
 export * from "./morphing-chart-playground-studio";

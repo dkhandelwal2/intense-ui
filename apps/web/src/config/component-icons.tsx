@@ -65,6 +65,7 @@ export const COMPONENT_ICONS: Record<string, ComponentIconType> = {
   "tag-picker": Tag,
   "invite-field": UserPlus,
   "reveal-copy": Eye,
+  "morph-gallery": LayoutGrid,
   "phone-input": Phone,
   "morphing-chart": BarChart3,
 };

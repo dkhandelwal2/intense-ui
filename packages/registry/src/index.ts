@@ -6,6 +6,7 @@ export * from "./components/color-grid";
 export * from "./components/emoji-reaction";
 export * from "./components/github-activity";
 export * from "./components/invite-field";
+export * from "./components/morph-gallery";
 export * from "./components/morphing-chart";
 export * from "./components/nav-bar";
 export * from "./components/phone-input";

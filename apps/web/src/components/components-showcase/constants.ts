@@ -32,6 +32,7 @@ const SLUG_CATEGORY_MAP: Record<string, Exclude<ComponentCategoryId, "all">> = {
   accordion: "navigation",
   breadcrumb: "navigation",
   "nav-bar": "navigation",
+  "morph-gallery": "navigation",
   "step-carousel": "navigation",
   separator: "navigation",
   barcode: "data",
@@ -62,6 +63,7 @@ export function getCategoryLabel(slug: string): string {
 export const BENTO_ORDER: readonly string[] = [
   "github-activity",
   "morphing-chart",
+  "morph-gallery",
   "signature-pad",
   "scratch-card",
   "emoji-reaction",

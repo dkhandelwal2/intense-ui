@@ -686,6 +686,104 @@
       ]
     },
     {
+      "name": "morph-gallery",
+      "type": "registry:ui",
+      "title": "Morph Gallery",
+      "description": "A beautifully designed, accessible Morph Gallery component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/morph-gallery/caption-bar.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/caption-bar.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/layout-grid-modes.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/layout-grid-modes.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/layout-radial-modes.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/layout-radial-modes.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/layout-switch.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/layout-switch.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/layouts.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/layouts.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/morph-card.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/morph-card.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/morph-gallery.tsx",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/morph-gallery.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/types.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/use-card-navigation.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/use-card-navigation.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/use-fan-peek.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/use-fan-peek.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/use-gallery-drag.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/use-gallery-drag.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/use-morph-gallery.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/use-morph-gallery.ts"
+        },
+        {
+          "path": "packages/registry/src/components/morph-gallery/use-stage-metrics.ts",
+          "type": "registry:file",
+          "target": "components/ui/morph-gallery/use-stage-metrics.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/index.ts",
+          "type": "registry:file",
+          "target": "assets/svg/index.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/layout-icons.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/layout-icons.tsx"
+        }
+      ]
+    },
+    {
       "name": "morphing-chart",
       "type": "registry:ui",
       "title": "Morphing Chart",

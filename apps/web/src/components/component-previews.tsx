@@ -37,6 +37,7 @@ import { ScratchCard } from "@/components/ui/scratch-card";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { TagPicker } from "@/components/ui/tag-picker";
 import { InviteField } from "@/components/ui/invite-field";
+import { DEFAULT_MORPH_ITEMS, MorphGallery } from "@/components/ui/morph-gallery";
 import { RevealCopy } from "@/components/ui/reveal-copy";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { MorphingChart } from "@/components/ui/morphing-chart";
@@ -269,6 +270,16 @@ const RevealCopyCardPreview = (
   </div>
 );
 
+const MorphGalleryCardPreview = (
+  <div className="pointer-events-none flex w-full items-center justify-center overflow-hidden scale-[0.52]">
+    <MorphGallery
+      items={DEFAULT_MORPH_ITEMS.slice(0, 8)}
+      defaultLayout="fan"
+      showCaption={false}
+    />
+  </div>
+);
+
 const PhoneInputCardPreview = (
   <div className="flex w-full items-center justify-center scale-[0.82]">
     <PhoneInput defaultCountry="US" defaultValue="+14155550132" />
@@ -336,6 +347,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "invite-field": InviteFieldCardPreview,
   "Reveal Copy": RevealCopyCardPreview,
   "reveal-copy": RevealCopyCardPreview,
+  "Morph Gallery": MorphGalleryCardPreview,
+  "morph-gallery": MorphGalleryCardPreview,
   "Phone Input": PhoneInputCardPreview,
   "phone-input": PhoneInputCardPreview,
   "Morphing Chart": MorphingChartCardPreview,

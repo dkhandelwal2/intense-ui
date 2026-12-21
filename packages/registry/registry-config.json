@@ -48,6 +48,12 @@
     "enabled": true
   },
   {
+    "name": "morph-gallery",
+    "title": "Morph Gallery",
+    "description": "A beautifully designed, accessible Morph Gallery component.",
+    "enabled": true
+  },
+  {
     "name": "morphing-chart",
     "title": "Morphing Chart",
     "description": "A beautifully designed, accessible Morphing Chart component.",

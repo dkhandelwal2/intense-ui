@@ -140,3 +140,9 @@ export type { FlagCountryCode, PhoneFlagIconProps } from "./phone-flag-icon";
 export { CountdownRing } from "./countdown-ring";
 export type { CountdownRingProps } from "./countdown-ring";
 
+export { LayoutModeIcon } from "./layout-icons";
+export type {
+  LayoutModeIconKey,
+  LayoutModeIconProps,
+} from "./layout-icons";
+
