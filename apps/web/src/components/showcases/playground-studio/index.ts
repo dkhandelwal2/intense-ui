@@ -19,6 +19,7 @@ export * from "./github-activity-playground-studio";
 export * from "./signature-pad-playground-studio";
 export * from "./signature-pad-color-step";
 export * from "./recorder-playground-studio";
+export * from "./reveal-copy-playground-studio";
 export * from "./scratch-card-playground-studio";
 export * from "./emoji-reaction-playground-studio";
 export * from "./tag-picker-playground-studio";

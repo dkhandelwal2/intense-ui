@@ -979,6 +979,64 @@
       ]
     },
     {
+      "name": "reveal-copy",
+      "type": "registry:ui",
+      "title": "Reveal Copy",
+      "description": "A beautifully designed, accessible Reveal Copy component.",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "packages/registry/src/components/reveal-copy/constants.ts",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/constants.ts"
+        },
+        {
+          "path": "packages/registry/src/components/reveal-copy/index.tsx",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/reveal-copy/reveal-copy.tsx",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/reveal-copy.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/reveal-copy/reveal-value.tsx",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/reveal-value.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/reveal-copy/types.ts",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/types.ts"
+        },
+        {
+          "path": "packages/registry/src/components/reveal-copy/use-reveal-copy.ts",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/use-reveal-copy.ts"
+        },
+        {
+          "path": "packages/registry/src/components/reveal-copy/utils.ts",
+          "type": "registry:file",
+          "target": "components/ui/reveal-copy/utils.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/index.ts",
+          "type": "registry:file",
+          "target": "assets/svg/index.ts"
+        },
+        {
+          "path": "packages/registry/src/assets/svg/countdown-ring.tsx",
+          "type": "registry:file",
+          "target": "assets/svg/countdown-ring.tsx"
+        }
+      ]
+    },
+    {
       "name": "scratch-card",
       "type": "registry:ui",
       "title": "Scratch Card",

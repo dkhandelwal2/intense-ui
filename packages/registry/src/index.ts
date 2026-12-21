@@ -11,6 +11,7 @@ export * from "./components/nav-bar";
 export * from "./components/phone-input";
 export * from "./components/progress";
 export * from "./components/recorder";
+export * from "./components/reveal-copy";
 export * from "./components/scratch-card";
 export * from "./components/signature-pad";
 export * from "./components/slider";

@@ -78,6 +78,12 @@
     "enabled": true
   },
   {
+    "name": "reveal-copy",
+    "title": "Reveal Copy",
+    "description": "A beautifully designed, accessible Reveal Copy component.",
+    "enabled": true
+  },
+  {
     "name": "scratch-card",
     "title": "Scratch Card",
     "description": "A beautifully designed, accessible Scratch Card component.",

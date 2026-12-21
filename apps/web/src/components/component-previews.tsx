@@ -37,6 +37,7 @@ import { ScratchCard } from "@/components/ui/scratch-card";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { TagPicker } from "@/components/ui/tag-picker";
 import { InviteField } from "@/components/ui/invite-field";
+import { RevealCopy } from "@/components/ui/reveal-copy";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { MorphingChart } from "@/components/ui/morphing-chart";
 
@@ -262,6 +263,12 @@ const InviteFieldCardPreview = (
   </div>
 );
 
+const RevealCopyCardPreview = (
+  <div className="flex w-full items-center justify-center scale-[0.9]">
+    <RevealCopy value="4485 1996 2057 7516" />
+  </div>
+);
+
 const PhoneInputCardPreview = (
   <div className="flex w-full items-center justify-center scale-[0.82]">
     <PhoneInput defaultCountry="US" defaultValue="+14155550132" />
@@ -327,6 +334,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "tag-picker": TagPickerCardPreview,
   "Invite Field": InviteFieldCardPreview,
   "invite-field": InviteFieldCardPreview,
+  "Reveal Copy": RevealCopyCardPreview,
+  "reveal-copy": RevealCopyCardPreview,
   "Phone Input": PhoneInputCardPreview,
   "phone-input": PhoneInputCardPreview,
   "Morphing Chart": MorphingChartCardPreview,
