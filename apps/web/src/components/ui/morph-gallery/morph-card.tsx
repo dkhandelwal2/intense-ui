@@ -60,9 +60,9 @@ export const MorphCard = memo(function MorphCard({
       : layout === "fan" && (isFanPeeking || isFanReturning)
         ? FAN_PEEK_SPRING
         : {
-            ...CARD_SPRING,
-            delay: isOpen || layout === "fan" ? 0 : Math.min(index * 0.012, 0.14),
-          };
+          ...CARD_SPRING,
+          delay: isOpen || layout === "fan" ? 0 : Math.min(index * 0.012, 0.14),
+        };
 
   return (
     <motion.button
@@ -96,7 +96,7 @@ export const MorphCard = memo(function MorphCard({
         willChange: "transform",
       }}
       className={cn(
-        "group absolute left-0 top-0 select-none overflow-hidden text-left outline-none",
+        "group absolute left-0 top-0 select-none overflow-hidden text-left outline-none cursor-pointer",
         "focus-visible:ring-2 focus-visible:ring-zinc-900/40 dark:focus-visible:ring-white/40",
         isOpen
           ? "flex flex-col rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-white/15 dark:bg-zinc-900"
