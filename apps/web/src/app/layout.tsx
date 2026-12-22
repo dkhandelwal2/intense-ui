@@ -59,7 +59,6 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: siteConfig.url,
     types: {
       "application/rss+xml": `${siteConfig.url}/rss.xml`,
     },

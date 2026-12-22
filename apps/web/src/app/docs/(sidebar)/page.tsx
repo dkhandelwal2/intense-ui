@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Documentation - Intense UI",
   description:
     "Explore the architecture, spatial physics, and implementation guides for Intense UI components.",
+  alternates: {
+    canonical: "/docs",
+  },
 };
 
 export default function DocumentationPage() {

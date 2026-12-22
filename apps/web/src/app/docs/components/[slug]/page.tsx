@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { componentsConfig } from "@/config/components";
 import { ComponentPreview } from "@/components/component-previews";
@@ -5,6 +6,31 @@ import { ComponentPageLayout } from "@/components/layout/component-page-layout";
 import { getComponentDocData } from "@/config/component-docs";
 import { PropsTable } from "@/components/docs";
 import { checkIsMobileDevice } from "@/lib/device";
+
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await props.params;
+  const component = componentsConfig.find(
+    (c) => c.href === `/docs/components/${slug}` || c.slug === slug
+  );
+
+  if (!component || !component.enabled) {
+    return {};
+  }
+
+  const docData = getComponentDocData(slug);
+  return {
+    title: component.name,
+    description:
+      typeof docData.description === "string"
+        ? docData.description
+        : component.description,
+    alternates: {
+      canonical: `/docs/components/${slug}`,
+    },
+  };
+}
 
 export function generateStaticParams() {
   return componentsConfig

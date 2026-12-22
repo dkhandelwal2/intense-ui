@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "MCP Server - Intense UI",
   description:
     "Model Context Protocol (MCP) server for Intense UI. Connect Cursor, Claude, Antigravity, and AI coding agents directly to our component registry.",
+  alternates: {
+    canonical: "/mcp",
+  },
 };
 
 export default function McpPage() {
