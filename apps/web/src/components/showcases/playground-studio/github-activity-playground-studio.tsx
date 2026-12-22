@@ -26,8 +26,8 @@ export const GithubActivityLivePreview = React.memo(function GithubActivityLiveP
   onChange?: React.Dispatch<React.SetStateAction<GithubActivityCustomProps>>;
 }) {
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center p-1 sm:p-2 overflow-auto scrollbar-none">
-      <div className="scale-[0.63] xs:scale-[0.67] sm:scale-80 md:scale-90 origin-center shrink-0 my-auto w-full">
+    <div className="relative w-full h-full overflow-hidden">
+      <div className="absolute left-1/2 top-1/2 w-[660px] -translate-x-1/2 -translate-y-1/2 origin-center scale-[0.52] xs:scale-[0.56] sm:scale-[0.72] md:scale-[0.82]">
         <GithubActivityPreview
           customProps={customProps}
           isCustomizing={true}

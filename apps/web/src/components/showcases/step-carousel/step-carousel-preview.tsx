@@ -143,7 +143,13 @@ export function StepCarouselPreview({ customProps, activeTocId = "basic", isCust
             initial="initial"
             animate="animate"
             exit="exit"
-            transition={{ type: "spring", stiffness: 320, damping: 26 }}
+            transition={{
+              type: "spring",
+              stiffness: 320,
+              damping: 26,
+              filter: { duration: 0.22, ease: "easeOut" },
+              opacity: { duration: 0.18, ease: "easeOut" },
+            }}
             className="relative z-10 flex flex-col gap-1"
           >
             <h4 className="text-lg font-bold tracking-tight text-foreground">{card.title}</h4>

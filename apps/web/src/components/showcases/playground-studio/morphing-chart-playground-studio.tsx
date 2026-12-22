@@ -117,8 +117,10 @@ export function MorphingChartPlaygroundStudio({
       hidePreview={hidePreview}
       className={className}
       preview={
-        <div className="w-full h-full flex items-center justify-center p-3">
-          <MorphingChartPreview customProps={customProps} isCustomizing={true} />
+        <div className="relative w-full h-full overflow-hidden">
+          <div className="absolute left-1/2 top-1/2 w-[360px] -translate-x-1/2 -translate-y-1/2 origin-center scale-[0.72] xs:scale-[0.78] sm:scale-90 md:scale-100">
+            <MorphingChartPreview customProps={customProps} isCustomizing={true} />
+          </div>
         </div>
       }
     />

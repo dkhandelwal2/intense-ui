@@ -163,7 +163,15 @@ export function StepCarouselPlaygroundStudio({
     <PlaygroundStudio
       steps={steps}
       modifiedCount={modifiedCount}
-      preview={hidePreview ? undefined : <StepCarouselPreview customProps={customProps} />}
+      preview={
+        hidePreview ? undefined : (
+          <div className="relative w-full h-full overflow-hidden">
+            <div className="absolute left-1/2 top-1/2 w-[380px] -translate-x-1/2 -translate-y-1/2 origin-center scale-[0.62] xs:scale-[0.70] sm:scale-85 md:scale-95">
+              <StepCarouselPreview customProps={customProps} />
+            </div>
+          </div>
+        )
+      }
       className={className}
       description="Customize step carousel fluid gooey physics, duration, controls, and dimensions."
       onReset={() => onChange(DEFAULT_STEP_CAROUSEL_PROPS)}
