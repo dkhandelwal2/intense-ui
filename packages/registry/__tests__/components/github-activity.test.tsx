@@ -102,7 +102,7 @@ describe("GithubActivity Component Suite", () => {
       />
     );
 
-    const activeCell = screen.getByTitle("20 contributions on January 5th, 2024");
+    const activeCell = screen.getByLabelText("20 contributions on January 5th, 2024");
     expect(activeCell).toBeInTheDocument();
 
     fireEvent.click(activeCell);
@@ -280,7 +280,7 @@ describe("GithubActivity Component Suite", () => {
       />
     );
 
-    expect(screen.getByTitle("20 contributions on January 5th, 2024")).toBeInTheDocument();
+    expect(screen.getByLabelText("20 contributions on January 5th, 2024")).toBeInTheDocument();
     expect(container.querySelectorAll(".bg-zinc-200.animate-pulse").length).toBe(0);
 
     // Switch to 12 weeks
@@ -297,7 +297,7 @@ describe("GithubActivity Component Suite", () => {
       />
     );
 
-    expect(screen.getByTitle("20 contributions on January 5th, 2024")).toBeInTheDocument();
+    expect(screen.getByLabelText("20 contributions on January 5th, 2024")).toBeInTheDocument();
     expect(container.querySelectorAll(".bg-zinc-200.animate-pulse").length).toBe(0);
   });
 
@@ -352,7 +352,7 @@ describe("GithubActivity Component Suite", () => {
     expect(screen.getAllByText(/contributions in 2026/i)[0]).toBeInTheDocument();
     expect(screen.getByText("Jan")).toBeInTheDocument();
     expect(screen.getByText("Dec")).toBeInTheDocument();
-    expect(screen.getByTitle(/on December 31st, 2026/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/on December 31st, 2026/i)).toBeInTheDocument();
   });
 
   it("shows past year by default in rolling mode and switches to full year on year change", () => {

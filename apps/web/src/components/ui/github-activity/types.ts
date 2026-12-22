@@ -111,3 +111,4 @@ export interface GithubActivityCurtainProps { activeKey: string; children: React
 export interface RawGithubCommit { sha?: string; message?: string; html_url?: string; commit?: { message?: string; author?: { date?: string }; committer?: { date?: string } }; }
 export interface RawGithubEventPayload { ref?: string; head?: string; size?: number; commits?: RawGithubCommit[]; pull_request?: { title?: string; number?: number; merged?: boolean; state?: string; additions?: number; deletions?: number; html_url?: string; head?: { ref?: string } }; issue?: { title?: string; number?: number; state?: string }; release?: { name?: string; tag_name?: string }; }
 export interface RawGithubEvent { id?: string | number; type?: string; created_at?: string; repo?: { name?: string }; payload?: RawGithubEventPayload; }
+export interface MatrixTooltipState { text: string; count: number; dateLabel: string; x: number; y: number; placement: "top" | "bottom"; }

@@ -18,6 +18,13 @@ export function formatContributionDate(dateStr: string): string {
   return `${FULL_MONTH_NAMES[m - 1]} ${getOrdinalDay(d)}, ${y}`;
 }
 
+export function formatContributionDateShort(dateStr: string): string {
+  if (!dateStr) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || isNaN(m) || isNaN(d) || m < 1 || m > 12) return dateStr;
+  return `${MONTH_LABELS[m - 1]} ${getOrdinalDay(d)}, ${y}`;
+}
+
 export const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""];
 
 export const DOT_SIZES = {

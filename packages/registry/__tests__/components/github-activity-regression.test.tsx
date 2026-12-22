@@ -49,13 +49,13 @@ describe("GithubActivity Bug Regression Tests", () => {
     expect(screen.getAllByText(/contributions in 2025/i)[0]).toBeInTheDocument();
     expect(screen.getByText("Jan")).toBeInTheDocument();
     expect(screen.getByText("Dec")).toBeInTheDocument();
-    expect(screen.getByTitle(/on January 1st, 2025/i)).toBeInTheDocument();
-    expect(screen.getByTitle(/on December 31st, 2025/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/on January 1st, 2025/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/on December 31st, 2025/i)).toBeInTheDocument();
   });
 
   it("Bug Fix 2: aligns Thursday (2026-11-19) to row index 4, not Saturday or Sunday", () => {
     render(<GithubActivityHeatmap year={2026} showFullYear={true} contributions={mockDays} />);
-    const thuDot = screen.getByTitle(/on November 19th, 2026/i);
+    const thuDot = screen.getByLabelText(/on November 19th, 2026/i);
     expect(thuDot).toBeInTheDocument();
     const column = thuDot.parentElement;
     expect(column).not.toBeNull();
@@ -131,20 +131,20 @@ describe("GithubActivity Bug Regression Tests", () => {
   it("Bug Fix 8: when 26W or custom weeks is selected, renders the last N weeks with 'in the last N weeks' label", () => {
     render(<GithubActivityHeatmap weeksCount={26} contributions={mockDays} />);
     expect(screen.getAllByText(/in the last 26 weeks/i)[0]).toBeInTheDocument();
-    expect(screen.getByTitle(/on November 19th, 2026/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/on November 19th, 2026/i)).toBeInTheDocument();
   });
 
   it("Bug Fix 9: in past year (2025), selecting 26 weeks slices the last 26 weeks of 2025 ending at Dec 31", () => {
     render(<GithubActivityHeatmap year={2025} weeksCount={26} contributions={mockDays} />);
     expect(screen.getAllByText(/in the last 26 weeks/i)[0]).toBeInTheDocument();
-    expect(screen.getByTitle(/on December 31st, 2025/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/on December 31st, 2025/i)).toBeInTheDocument();
   });
 
   it("Bug Fix 10: 13W renders 13 weeks ending at today (Nov 19, 2026) with month labels aligned directly over columns", () => {
     const { container } = render(<GithubActivityHeatmap weeksCount={13} />);
     expect(screen.getAllByText(/in the last 13 weeks/i)[0]).toBeInTheDocument();
     // Today (Nov 19th) must be present in the last column
-    expect(screen.getByTitle(/on November 19th, 2026/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/on November 19th, 2026/i)).toBeInTheDocument();
     // Month labels must be present in the month header aligned over their week columns
     expect(screen.getByText("Nov")).toBeInTheDocument();
     expect(screen.getByText("Oct")).toBeInTheDocument();
