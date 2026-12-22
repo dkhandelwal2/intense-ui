@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion, MotionValue, useReducedMotion } from "framer-motion";
+import { motion, MotionValue, useReducedMotion } from "framer-motion";
 import { ScreensaverThemeConfig } from "./screensaver-helpers";
 
 interface ScreensaverClockProps {
@@ -32,19 +32,16 @@ function RollingDigit({
   }
 
   return (
-    <span className="relative inline-flex h-[1em] w-[1ch] items-center justify-center overflow-hidden tabular-nums leading-none">
-      <AnimatePresence mode="sync" initial={false}>
-        <motion.span
-          key={digit}
-          initial={{ y: "0.55em", opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: "-0.55em", opacity: 0 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 flex items-center justify-center leading-none will-change-transform"
-        >
-          {digit}
-        </motion.span>
-      </AnimatePresence>
+    <span className="inline-block h-[1em] w-[1ch] overflow-hidden text-center tabular-nums leading-none align-top">
+      <motion.span
+        key={digit}
+        initial={{ y: "0.35em" }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="block leading-none"
+      >
+        {digit}
+      </motion.span>
     </span>
   );
 }
