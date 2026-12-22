@@ -1,5 +1,5 @@
 import { GITHUB_ENDPOINTS } from "@/config/links";
-import type { GithubActivityEvent, GithubUserProfile, GithubEventStatus } from "./types";
+import type { GithubActivityEvent, GithubUserProfile, GithubEventStatus, RawGithubCommit, RawGithubEvent } from "./types";
 import { DEFAULT_MOCK_USER, KNOWN_USER_PROFILES } from "./constants";
 
 export { buildContributionMatrix } from "./github-activity-matrix";
@@ -64,10 +64,13 @@ export function parseRawEvents(rawList: unknown[]): {
   reviews: number;
 } {
   let commits = 0; let prs = 0; let issues = 0; let reviews = 0;
-  for (const item of (Array.isArray(rawList) ? rawList : [])) {
-    if (!item || typeof item !== "object") continue;
-    const t = String((item as Record<string, any>).type || "");
-    const payload = (item as Record<string, any>).payload || {};
+  const typedList: RawGithubEvent[] = Array.isArray(rawList)
+    ? rawList.filter((item): item is RawGithubEvent => Boolean(item) && typeof item === "object")
+    : [];
+
+  for (const item of typedList) {
+    const t = String(item.type || "");
+    const payload = item.payload || {};
     if (t === "PushEvent") {
       commits += Array.isArray(payload.commits) && payload.commits.length > 0 ? payload.commits.length : Number(payload.size || 1);
     } else if (t === "PullRequestEvent") prs++;
@@ -75,14 +78,14 @@ export function parseRawEvents(rawList: unknown[]): {
     else if (t === "PullRequestReviewEvent" || t === "PullRequestReviewCommentEvent") reviews++;
   }
 
-  const sortedRawList = Array.isArray(rawList)
-    ? [...rawList].sort((a: any, b: any) => (b?.created_at ? new Date(b.created_at).getTime() : 0) - (a?.created_at ? new Date(a.created_at).getTime() : 0))
-    : [];
+  const sortedRawList = [...typedList].sort(
+    (a, b) => (b.created_at ? new Date(b.created_at).getTime() : 0) - (a.created_at ? new Date(a.created_at).getTime() : 0)
+  );
 
   const events: GithubActivityEvent[] = [];
 
   for (let idx = 0; idx < sortedRawList.length; idx++) {
-    const ev = (sortedRawList[idx] && typeof sortedRawList[idx] === "object") ? (sortedRawList[idx] as Record<string, any>) : {};
+    const ev = sortedRawList[idx];
     const t = String(ev.type || ""); const payload = ev.payload || {};
     const repoName = String(ev.repo?.name || "github/repo"); const seed = Math.abs(Number(ev.id) || idx + 1);
 
@@ -90,18 +93,19 @@ export function parseRawEvents(rawList: unknown[]): {
       const branch = payload.ref ? String(payload.ref).replace(/^refs\/(heads|tags)\//, "") : "main";
       const rawCommits = Array.isArray(payload.commits) ? payload.commits : [];
       if (rawCommits.length > 0) {
-        for (let cIdx = rawCommits.length - 1; cIdx >= 0; cIdx--) {
-          const c = rawCommits[cIdx];
+        const mappedCommits: GithubActivityEvent[] = [...rawCommits].reverse().map((c, revIdx) => {
+          const cIdx = rawCommits.length - 1 - revIdx;
           const cSha = c?.sha ? String(c.sha).substring(0, 7) : undefined;
           const additions = ((seed + cIdx) % 42) + 14;
-          events.push({
+          return {
             id: `ev-${ev.id || idx}-${cSha || cIdx}`, type: "commit", repo: repoName,
             message: c?.message ? String(c.message).split("\n")[0] : `Pushed changes to ${branch}`,
             timestamp: formatRelativeTime(ev.created_at), createdAt: ev.created_at, sha: cSha, branch,
             additions, deletions: Math.round(additions * 0.22) + ((seed + cIdx) % 5),
             url: cSha ? `https://github.com/${repoName}/commit/${cSha}` : undefined,
-          });
-        }
+          };
+        });
+        events.push(...mappedCommits);
       } else {
         const rawSha = payload.head;
         const sha = rawSha ? String(rawSha).substring(0, 7) : (seed * 17).toString(16).slice(0, 7).padStart(7, "0");
@@ -156,7 +160,9 @@ export function parseRawEvents(rawList: unknown[]): {
 
 export function parseDirectCommits(rawCommits: unknown[], repoName: string): GithubActivityEvent[] {
   if (!Array.isArray(rawCommits)) return [];
-  return rawCommits.filter(Boolean).map((c: any, idx: number) => {
+  return rawCommits
+    .filter((c): c is RawGithubCommit => Boolean(c) && typeof c === "object")
+    .map((c, idx) => {
     const rawSha = String(c.sha || "");
     const sha = rawSha ? rawSha.substring(0, 7) : `commit-${idx}`;
     const dateStr = c.commit?.author?.date || c.commit?.committer?.date;

@@ -1,16 +1,7 @@
 "use client";
 
 import React, { memo } from "react";
-import type { LayoutOption, MorphItem } from "./types";
-
-interface CaptionBarProps {
-  id: string;
-  item: MorphItem | null;
-  itemCount: number;
-  isOpen: boolean;
-  useFanClickPeek: boolean;
-  layoutMeta?: LayoutOption;
-}
+import type { CaptionBarProps } from "./types";
 
 export const CaptionBar = memo(function CaptionBar({
   id,

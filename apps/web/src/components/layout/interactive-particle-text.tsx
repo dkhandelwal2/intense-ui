@@ -176,34 +176,37 @@ export function InteractiveParticleText({
     const alphaThreshold = isMobile ? 45 : 95;
 
     const newParticles: Particle[] = [];
+    const cols = Math.ceil(width / step);
+    const rows = Math.ceil(effectiveHeight / step);
+    const totalSamples = rows * cols;
 
-    for (let y = 0; y < effectiveHeight; y += step) {
-      for (let x = 0; x < width; x += step) {
-        const index = Math.floor(y) * width * 4 + Math.floor(x) * 4;
-        const alpha = data[index + 3];
+    for (let sampleIdx = 0; sampleIdx < totalSamples; sampleIdx++) {
+      const y = Math.floor(sampleIdx / cols) * step;
+      const x = (sampleIdx % cols) * step;
+      const index = Math.floor(y) * width * 4 + Math.floor(x) * 4;
+      const alpha = data[index + 3];
 
-        if (alpha > alphaThreshold) {
-          const normX = width > 0 ? x / width : 0;
-          const jitter =
-            ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
-          const revealOffset = Math.min(0.6, normX * 0.42 + jitter * 0.18);
+      if (alpha > alphaThreshold) {
+        const normX = width > 0 ? x / width : 0;
+        const jitter =
+          ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1 + 1) % 1;
+        const revealOffset = Math.min(0.6, normX * 0.42 + jitter * 0.18);
 
-          newParticles.push({
-            x,
-            y: y + bleedY + 28,
-            originX: x,
-            originY: y + bleedY,
-            vx: 0,
-            vy: 0,
-            size: particleSize,
-            mass: 0.82 + Math.random() * 0.42,
-            friction: 0.915 + Math.random() * 0.03,
-            springStrength: 0.045 + Math.random() * 0.02,
-            splashAbility: Math.random() < 0.16 ? 1.6 : 1,
-            randomOffset: Math.random() * Math.PI * 2,
-            revealOffset,
-          });
-        }
+        newParticles.push({
+          x,
+          y: y + bleedY + 28,
+          originX: x,
+          originY: y + bleedY,
+          vx: 0,
+          vy: 0,
+          size: particleSize,
+          mass: 0.82 + Math.random() * 0.42,
+          friction: 0.915 + Math.random() * 0.03,
+          springStrength: 0.045 + Math.random() * 0.02,
+          splashAbility: Math.random() < 0.16 ? 1.6 : 1,
+          randomOffset: Math.random() * Math.PI * 2,
+          revealOffset,
+        });
       }
     }
 
@@ -302,6 +305,28 @@ export function InteractiveParticleText({
       let needsNextFrame =
         scrollMoved || ripples.length > 0 || mouseSpeed > 0.25;
 
+      const applyRippleForces = (p: Particle) => {
+        for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
+          const r = ripples[rIdx];
+          const progress = (now - r.startTime) / r.duration;
+          const ringR = progress * r.maxRadius;
+          const band = 32 + (1 - progress) * 20;
+          const rdx = p.x - r.x;
+          const rdy = p.y - r.y;
+          const rDist = Math.hypot(rdx, rdy);
+          const diff = Math.abs(rDist - ringR);
+
+          if (diff < band && rDist > 0.01) {
+            const wave =
+              Math.exp(-Math.pow(diff / (0.5 * band), 2)) *
+              Math.sin(progress * Math.PI) *
+              (11 / p.mass);
+            p.vx += (rdx / rDist) * wave;
+            p.vy += (rdy / rDist) * wave;
+          }
+        }
+      };
+
       if (scrollProgress > 0.005) {
         const revealSpan = 0.4;
 
@@ -353,25 +378,7 @@ export function InteractiveParticleText({
           }
 
           // 2. Expanding Gaussian Click Ripple Waves
-          for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
-            const r = ripples[rIdx];
-            const progress = (now - r.startTime) / r.duration;
-            const ringR = progress * r.maxRadius;
-            const band = 32 + (1 - progress) * 20;
-            const rdx = p.x - r.x;
-            const rdy = p.y - r.y;
-            const rDist = Math.hypot(rdx, rdy);
-            const diff = Math.abs(rDist - ringR);
-
-            if (diff < band && rDist > 0.01) {
-              const wave =
-                Math.exp(-Math.pow(diff / (0.5 * band), 2)) *
-                Math.sin(progress * Math.PI) *
-                (11 / p.mass);
-              p.vx += (rdx / rDist) * wave;
-              p.vy += (rdy / rDist) * wave;
-            }
-          }
+          if (ripples.length > 0) applyRippleForces(p);
 
           // 3. Per-Particle Bouncy Spring Return
           const targetY = p.originY + (1 - eased) * 28;

@@ -1,11 +1,4 @@
-import type { RevealCopyGroup } from "./types";
-
-interface BuildRevealGroupsOptions {
-  visibleStart: number;
-  visibleEnd: number;
-  groupSize: number;
-  maskChar: string;
-}
+import type { BuildRevealGroupsOptions, RevealCopyGroup } from "./types";
 
 /**
  * Splits a sensitive value into visual groups with mask metadata

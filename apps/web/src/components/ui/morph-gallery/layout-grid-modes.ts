@@ -1,13 +1,5 @@
 import { BENTO_COMPACT_SLOTS, BENTO_DESKTOP_SLOTS } from "./constants";
-import type { CardGeometry, MorphItem, StageSize } from "./types";
-
-interface GridLayoutContext {
-  items: readonly MorphItem[];
-  stage: StageSize;
-  isCompact: boolean;
-  padX: number;
-  padY: number;
-}
+import type { CardGeometry, GridLayoutContext } from "./types";
 
 export function computeGridLayout({
   items,

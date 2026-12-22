@@ -2,13 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FAN_RETURN_DELAY_MS } from "./constants";
-import type { MorphLayout } from "./types";
-
-interface UseFanPeekOptions {
-  activeLayout: MorphLayout;
-  openId: string | null;
-  useFanClickPeek: boolean;
-}
+import type { UseFanPeekOptions } from "./types";
 
 export function useFanPeek({
   activeLayout,

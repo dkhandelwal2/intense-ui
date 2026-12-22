@@ -3,15 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import type { RecorderStatus } from "./types";
-
-interface RecorderWaveformProps {
-  stream?: MediaStream | null;
-  status: RecorderStatus;
-  isMuted: boolean;
-  barCount?: number;
-  className?: string;
-}
+import type { RecorderWaveformProps } from "./types";
 
 const IDLE_BARS = [
   0.18, 0.28, 0.42, 0.3, 0.56, 0.38, 0.72, 0.52, 0.88, 0.64, 0.96, 0.7, 0.82, 0.58,

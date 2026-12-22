@@ -4,15 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { MemberRole } from "./types";
-
-interface RoleSelectorProps {
-  readonly roles: readonly MemberRole[];
-  readonly selectedRole: MemberRole;
-  readonly onSelectRole: (role: MemberRole) => void;
-  readonly isAdmin?: boolean;
-  readonly disabled?: boolean;
-}
+import type { RoleSelectorProps } from "./types";
 
 export function RoleSelector({
   roles,

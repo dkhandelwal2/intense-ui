@@ -6,30 +6,9 @@ import { ListFilter } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MorphingChartBrandIcon, MorphingChartSwitcherIcon } from "@/assets/svg";
 import { MORPH_BEZIER, resolveItemAccentColor, withColorAlpha } from "./constants";
-import type { SortOrder } from "./morph-geometry";
-import type { MorphingChartItem, MorphingChartView } from "./types";
+import type { MorphingChartHeaderProps, SortOrder } from "./types";
 
-export interface MorphingChartHeaderProps {
-  activeView: MorphingChartView;
-  iconPlayTrigger: number;
-  onReplayIcon: () => void;
-  onToggleView: () => void;
-  switchToListLabel: string;
-  switchToChartLabel: string;
-  activeItem: MorphingChartItem | null;
-  activeItemIndex: number;
-  showFilters: boolean;
-  showFilterLabel: boolean;
-  filterLabel: string;
-  sortOrder: SortOrder;
-  onSortChange: (order: SortOrder) => void;
-  filterOpen: boolean;
-  onFilterOpenChange: React.Dispatch<React.SetStateAction<boolean>>;
-  sortDescLabel: string;
-  sortAscLabel: string;
-  resetFilterLabel: string;
-  shouldReduceMotion: boolean | null;
-}
+export type { MorphingChartHeaderProps } from "./types";
 
 export const MorphingChartHeader = React.memo(function MorphingChartHeader({
   activeView,

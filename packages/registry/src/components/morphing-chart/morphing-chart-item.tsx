@@ -5,22 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { MorphingChartBrandIcon, MorphingChartWaterFill } from "@/assets/svg";
 import { MORPH_BEZIER, resolveItemAccentColor, withColorAlpha } from "./constants";
-import type { ItemMorphFrame, MorphPhase } from "./morph-geometry";
-import type { MorphingChartItem } from "./types";
+import type { MorphingChartItemNodeProps } from "./types";
 
-export interface MorphingChartItemNodeProps {
-  item: MorphingChartItem;
-  itemIndex: number;
-  frame: ItemMorphFrame;
-  phase: MorphPhase;
-  listIndex: number;
-  maxPercentage: number;
-  isHighlighted: boolean;
-  isDimmed: boolean;
-  onHover: (id: string | null) => void;
-  onSelect: (id: string) => void;
-  shouldReduceMotion: boolean | null;
-}
+export type { MorphingChartItemNodeProps } from "./types";
 
 export const MorphingChartItemNode = React.memo(function MorphingChartItemNode({
   item,

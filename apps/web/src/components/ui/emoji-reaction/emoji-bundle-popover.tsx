@@ -5,13 +5,7 @@ import { motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EMOJI_CATEGORIES } from "./emoji-bundle";
-import type { EmojiCategoryId, EmojiItem } from "./types";
-
-interface EmojiBundlePopoverProps {
-  bundle: readonly EmojiItem[];
-  onSelect: (emoji: string, event: React.MouseEvent<HTMLButtonElement>) => void;
-  onClose: () => void;
-}
+import type { EmojiBundlePopoverProps, EmojiCategoryId } from "./types";
 
 const PAGE_SIZE = 240;
 

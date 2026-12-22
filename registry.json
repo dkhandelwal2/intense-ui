@@ -396,6 +396,11 @@
           "path": "packages/registry/src/components/emoji-reaction/types.ts",
           "type": "registry:file",
           "target": "components/ui/emoji-reaction/types.ts"
+        },
+        {
+          "path": "packages/registry/src/components/emoji-reaction/use-emoji-particles.ts",
+          "type": "registry:file",
+          "target": "components/ui/emoji-reaction/use-emoji-particles.ts"
         }
       ]
     },
@@ -633,6 +638,11 @@
       ],
       "registryDependencies": [],
       "files": [
+        {
+          "path": "packages/registry/src/components/invite-field/avatar-circle.tsx",
+          "type": "registry:file",
+          "target": "components/ui/invite-field/avatar-circle.tsx"
+        },
         {
           "path": "packages/registry/src/components/invite-field/avatar-stack.tsx",
           "type": "registry:file",
@@ -1055,6 +1065,11 @@
           "target": "components/ui/recorder/recorder-controls.tsx"
         },
         {
+          "path": "packages/registry/src/components/recorder/recorder-media-utils.ts",
+          "type": "registry:file",
+          "target": "components/ui/recorder/recorder-media-utils.ts"
+        },
+        {
           "path": "packages/registry/src/components/recorder/recorder-playback.tsx",
           "type": "registry:file",
           "target": "components/ui/recorder/recorder-playback.tsx"
@@ -1073,6 +1088,16 @@
           "path": "packages/registry/src/components/recorder/types.ts",
           "type": "registry:file",
           "target": "components/ui/recorder/types.ts"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/use-media-stream.ts",
+          "type": "registry:file",
+          "target": "components/ui/recorder/use-media-stream.ts"
+        },
+        {
+          "path": "packages/registry/src/components/recorder/use-recorder.ts",
+          "type": "registry:file",
+          "target": "components/ui/recorder/use-recorder.ts"
         }
       ]
     },
@@ -1361,6 +1386,11 @@
           "path": "packages/registry/src/components/tag-picker/tag-picker.tsx",
           "type": "registry:file",
           "target": "components/ui/tag-picker/tag-picker.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/tag-picker/tag-tray.tsx",
+          "type": "registry:file",
+          "target": "components/ui/tag-picker/tag-tray.tsx"
         },
         {
           "path": "packages/registry/src/components/tag-picker/types.ts",

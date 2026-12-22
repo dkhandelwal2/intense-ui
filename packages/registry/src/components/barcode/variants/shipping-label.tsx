@@ -35,9 +35,9 @@ export function ShippingLabelBarcode({
   const accent = accentColor || metadata?.accentColor || "#f59e0b";
   const { carrier = "GLOBAL AIR CARGO", subtitle = "FREIGHT WAYBILL // EXPEDITE", weight = "2.45 KG", badge = "PRIORITY 1 // AIR" } = metadata || {};
   const { from = "JFK", fromCity = "NEW YORK, NY", to = "ORD-04", toCity = "CHICAGO O'HARE" } = metadata || {};
-  const { service = "NEXT-DAY AIR", pieces = "1 OF 1", status = "SORT CLEARED", method = "DIRECT AIR" } = (metadata as any) || {};
-  const { securityLabel = "IATA SECURE CARGO", compliance = "CLASS 9 // AUTO-SORT PASS", trackingLabel = "CARGO TRACKING:" } = (metadata as any) || {};
-  const showSortMatrix = (metadata as any)?.showSortMatrix === true;
+  const { service = "NEXT-DAY AIR", pieces = "1 OF 1", status = "SORT CLEARED", method = "DIRECT AIR" } = metadata || {};
+  const { securityLabel = "IATA SECURE CARGO", compliance = "CLASS 9 // AUTO-SORT PASS", trackingLabel = "CARGO TRACKING:" } = metadata || {};
+  const showSortMatrix = metadata?.showSortMatrix === true;
   const trackingId = metadata?.trackingId || value;
 
   const activePlane = airplaneIcon || metadata?.airplaneIcon || metadata?.routeIcon || (

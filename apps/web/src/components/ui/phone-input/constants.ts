@@ -1,21 +1,7 @@
 import type { FlagCountryCode } from "@/assets/svg";
-import type { CountryOption, PhoneInputSize } from "./types";
+import type { CountryOption, CountryTuple, PhoneInputSize, PhoneInputSizeTokens } from "./types";
 
-export interface PhoneInputSizeTokens {
-  readonly wrapper: string;
-  readonly capsule: string;
-  readonly text: string;
-  readonly selectorButton: string;
-  readonly flagBox: string;
-  readonly flagSvg: string;
-  readonly outlineIcon: string;
-  readonly chevron: string;
-  readonly statusBox: string;
-  readonly alertIcon: string;
-  readonly checkIcon: string;
-  readonly feedbackWrap: string;
-  readonly feedbackText: string;
-}
+export type { PhoneInputSizeTokens } from "./types";
 
 export const PHONE_INPUT_SIZE_STYLES: Record<
   PhoneInputSize,
@@ -67,15 +53,6 @@ export const PHONE_INPUT_SIZE_STYLES: Record<
     feedbackText: "inset-x-4 text-xs",
   },
 };
-
-type CountryTuple = readonly [
-  code: FlagCountryCode,
-  name: string,
-  dialCode: string,
-  groups?: readonly number[],
-  maxDigits?: number,
-  useParens?: boolean,
-];
 
 const COUNTRY_TUPLES: readonly CountryTuple[] = [
   ["US", "United States", "+1", [3, 3, 4], 10, true],

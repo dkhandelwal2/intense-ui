@@ -45,3 +45,10 @@ export interface ShareButtonProps {
   platforms?: SharePlatform[];
   onShare?: (platform: string) => void;
 }
+
+export interface NeumorphicShareProps {
+  className?: string;
+  size?: "sm" | "md" | "lg";
+  platforms: SharePlatform[];
+  onSelect: (p: SharePlatform, e: React.MouseEvent) => void;
+}

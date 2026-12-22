@@ -1,3 +1,5 @@
+import type React from "react";
+
 export type MorphLayout =
   | "grid"
   | "masonry"
@@ -71,4 +73,85 @@ export interface LayoutOption {
   readonly id: MorphLayout;
   readonly label: string;
   readonly hint: string;
+}
+
+export interface CaptionBarProps {
+  id: string;
+  item: MorphItem | null;
+  itemCount: number;
+  isOpen: boolean;
+  useFanClickPeek: boolean;
+  layoutMeta?: LayoutOption;
+}
+
+export interface GridLayoutContext {
+  items: readonly MorphItem[];
+  stage: StageSize;
+  isCompact: boolean;
+  padX: number;
+  padY: number;
+}
+
+export interface RadialLayoutContext {
+  items: readonly MorphItem[];
+  stage: StageSize;
+  activeOffset: number;
+  isCompact: boolean;
+}
+
+export interface LayoutSwitchProps {
+  value: MorphLayout;
+  options?: readonly LayoutOption[];
+  onChange: (layout: MorphLayout) => void;
+  reducedMotion?: boolean | null;
+}
+
+export interface MorphCardProps {
+  item: MorphItem;
+  index: number;
+  layout: MorphLayout;
+  geometry: CardGeometry;
+  isOpen: boolean;
+  isFanPeeking?: boolean;
+  isFanReturning?: boolean;
+  isTabStop: boolean;
+  isDragging: boolean;
+  reducedMotion: boolean;
+  onActivate: (id: string, index: number) => void;
+  onHoverStart: (id: string) => void;
+  onHoverEnd: (id: string) => void;
+  onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => void;
+  registerRef: (index: number, node: HTMLButtonElement | null) => void;
+}
+
+export interface UseCardNavigationOptions {
+  itemCount: number;
+  isOpen: boolean;
+  onSelectIndex: (index: number) => void;
+  onCloseOpen: () => void;
+}
+
+export interface UseFanPeekOptions {
+  activeLayout: MorphLayout;
+  openId: string | null;
+  useFanClickPeek: boolean;
+}
+
+export interface UseGalleryDragOptions {
+  activeLayout: MorphLayout;
+  isDragLayout: boolean;
+  isBlocked: boolean;
+  itemCount: number;
+  safeActiveIndex: number;
+  onCommitIndex: (index: number) => void;
+}
+
+export interface UseMorphGalleryOptions {
+  items: MorphItem[];
+  maxItems?: number;
+  layouts?: readonly MorphLayout[];
+  defaultLayout: MorphLayout;
+  controlledLayout?: MorphLayout;
+  onLayoutChange?: (layout: MorphLayout) => void;
+  onOpen?: (item: MorphItem | null) => void;
 }

@@ -1,13 +1,7 @@
 import * as React from "react";
-import { BreadcrumbVariant, BreadcrumbSize } from "./types";
+import type { BreadcrumbContextValue } from "./types";
 
-export interface BreadcrumbContextValue {
-  variant?: BreadcrumbVariant;
-  size?: BreadcrumbSize;
-  separator?: React.ReactNode;
-  separatorColor?: string;
-  activeColor?: string;
-}
+export type { BreadcrumbContextValue } from "./types";
 
 export const BreadcrumbContext = React.createContext<BreadcrumbContextValue>({});
 

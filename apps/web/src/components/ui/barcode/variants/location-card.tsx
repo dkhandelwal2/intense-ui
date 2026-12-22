@@ -6,14 +6,11 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { EXTERNAL_LINKS } from "@/config/links";
 import { BarcodeSVG } from "../barcode-svg";
-import { BarcodeProps } from "../types";
+import type { LocationCardBarcodeProps } from "../types";
 import { GpsBeaconPin, LocationStreetGrid, LocationTrafficVehicles } from "@/assets/svg";
 
 export { GpsBeaconPin, LocationStreetGrid, LocationTrafficVehicles } from "@/assets/svg";
-
-export interface LocationCardBarcodeProps extends BarcodeProps {
-  accentColor?: string;
-}
+export type { LocationCardBarcodeProps } from "../types";
 
 export function LocationCardBarcode({
   value,

@@ -3,21 +3,9 @@
 import React from "react";
 import { Check, Pencil, Minimize2, Watch } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { TimerCardCenterProps } from "./types";
 
-export interface TimerCardCenterProps {
-  formattedTime: string;
-  targetAlarm?: string;
-  showAlarmTime?: boolean;
-  label?: string;
-  isCompleted?: boolean;
-  isDanger?: boolean;
-  isRunning?: boolean;
-  allowCustomTime?: boolean;
-  isEditing?: boolean;
-  onStartEdit?: () => void;
-  onMinimize?: () => void;
-  className?: string;
-}
+export type { TimerCardCenterProps } from "./types";
 
 export function TimerCardCenter({
   formattedTime,

@@ -22,7 +22,7 @@ export function GithubActivityStatsCards({
   const { totalContributions, currentStreak, longestStreak, commitsCount, prsCount, issuesCount, reviewsCount } = stats;
 
   const catMap: Record<string, {
-    label: string; value: string | number; sub: string; icon: any;
+    label: string; value: string | number; sub: string; icon: React.ComponentType<{ className?: string; animate?: boolean }>;
     infoTitle: string; infoDesc: string; titleClassName: string; bg: string; activeBg: string;
     iconBox: string; activeRing: string; valColor: string; badgeBg: string;
     dotColor: string; iconAnim: string;

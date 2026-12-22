@@ -4,15 +4,8 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Share2 } from "lucide-react";
-import { SharePlatform } from "./types";
+import type { NeumorphicShareProps } from "./types";
 import { PLATFORM_ICONS, SHARE_SIZES } from "./constants";
-
-interface NeumorphicShareProps {
-  className?: string;
-  size?: "sm" | "md" | "lg";
-  platforms: SharePlatform[];
-  onSelect: (p: SharePlatform, e: React.MouseEvent) => void;
-}
 
 export function NeumorphicShare({ className, size = "md", platforms, onSelect }: NeumorphicShareProps) {
   const [expanded, setExpanded] = useState(false);

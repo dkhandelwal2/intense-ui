@@ -1,5 +1,6 @@
 import { buildCustomThemeScale } from "./github-activity-theme-helpers";
-import type { GithubActivityPresetTheme, GithubActivityTheme, GithubContributionLevel, GithubContributionDay } from "./types";
+import type { GithubActivityPresetTheme, GithubActivityTheme, GithubContributionLevel, GithubContributionDay, Point2D, RenderBar } from "./types";
+export type { Point2D, RenderBar } from "./types";
 
 export const THEME_3D_COLORS: Record<GithubActivityPresetTheme, { dark: string[]; light: string[] }> = {
   github: {
@@ -51,8 +52,6 @@ export function adjustBrightness(hex: string, factor: number): string {
   return `rgb(${r},${g},${b})`;
 }
 
-export interface Point2D { x: number; y: number; depth: number; }
-
 export function project3D(
   x: number, y: number, z: number,
   cx: number, cz: number,
@@ -86,12 +85,6 @@ export function isPointInPolygon(px: number, py: number, poly: { x: number; y: n
   return inside;
 }
 
-export interface RenderBar {
-  day: GithubContributionDay;
-  x: number; z: number; h: number; depthBase: number;
-  topPoly: Point2D[]; side1Poly: Point2D[]; side2Poly: Point2D[];
-}
-
 export function buildRenderBars(
   weeks: GithubContributionDay[][],
   cx: number, cz: number,
@@ -101,29 +94,27 @@ export function buildRenderBars(
 ): RenderBar[] {
   const bars: RenderBar[] = [];
   const cosY = Math.cos(yaw); const sinY = Math.sin(yaw);
-  for (let c = 0; c < weeks.length; c++) {
-    for (let r = 0; r < weeks[c].length; r++) {
-      const day = weeks[c][r];
-      if (day.isFuture) continue;
-      const x0 = c * spacing - barSize / 2; const x1 = c * spacing + barSize / 2;
-      const z0 = r * spacing - barSize / 2; const z1 = r * spacing + barSize / 2;
-      const barH = getBarHeight(day.level, day.count) * heightScale;
-      const pTop0 = project3D(x0, barH, z0, cx, cz, yaw, pitch, scale, ox, oy);
-      const pTop1 = project3D(x1, barH, z0, cx, cz, yaw, pitch, scale, ox, oy);
-      const pTop2 = project3D(x1, barH, z1, cx, cz, yaw, pitch, scale, ox, oy);
-      const pTop3 = project3D(x0, barH, z1, cx, cz, yaw, pitch, scale, ox, oy);
-      const pBot0 = project3D(x0, 0, z0, cx, cz, yaw, pitch, scale, ox, oy);
-      const pBot1 = project3D(x1, 0, z0, cx, cz, yaw, pitch, scale, ox, oy);
-      const pBot2 = project3D(x1, 0, z1, cx, cz, yaw, pitch, scale, ox, oy);
-      const pBot3 = project3D(x0, 0, z1, cx, cz, yaw, pitch, scale, ox, oy);
-      const depthBase = (c * spacing - cx) * sinY + (r * spacing - cz) * cosY;
-      bars.push({
-        day, x: c * spacing, z: r * spacing, h: barH, depthBase,
-        topPoly: [pTop0, pTop1, pTop2, pTop3],
-        side1Poly: cosY > 0 ? [pBot3, pBot2, pTop2, pTop3] : [pBot1, pBot0, pTop0, pTop1],
-        side2Poly: sinY > 0 ? [pBot0, pBot3, pTop3, pTop0] : [pBot2, pBot1, pTop1, pTop2],
-      });
-    }
+  const cells = weeks.flatMap((week, c) => week.map((day, r) => ({ day, c, r })));
+  for (const { day, c, r } of cells) {
+    if (day.isFuture) continue;
+    const x0 = c * spacing - barSize / 2; const x1 = c * spacing + barSize / 2;
+    const z0 = r * spacing - barSize / 2; const z1 = r * spacing + barSize / 2;
+    const barH = getBarHeight(day.level, day.count) * heightScale;
+    const pTop0 = project3D(x0, barH, z0, cx, cz, yaw, pitch, scale, ox, oy);
+    const pTop1 = project3D(x1, barH, z0, cx, cz, yaw, pitch, scale, ox, oy);
+    const pTop2 = project3D(x1, barH, z1, cx, cz, yaw, pitch, scale, ox, oy);
+    const pTop3 = project3D(x0, barH, z1, cx, cz, yaw, pitch, scale, ox, oy);
+    const pBot0 = project3D(x0, 0, z0, cx, cz, yaw, pitch, scale, ox, oy);
+    const pBot1 = project3D(x1, 0, z0, cx, cz, yaw, pitch, scale, ox, oy);
+    const pBot2 = project3D(x1, 0, z1, cx, cz, yaw, pitch, scale, ox, oy);
+    const pBot3 = project3D(x0, 0, z1, cx, cz, yaw, pitch, scale, ox, oy);
+    const depthBase = (c * spacing - cx) * sinY + (r * spacing - cz) * cosY;
+    bars.push({
+      day, x: c * spacing, z: r * spacing, h: barH, depthBase,
+      topPoly: [pTop0, pTop1, pTop2, pTop3],
+      side1Poly: cosY > 0 ? [pBot3, pBot2, pTop2, pTop3] : [pBot1, pBot0, pTop0, pTop1],
+      side2Poly: sinY > 0 ? [pBot0, pBot3, pTop3, pTop0] : [pBot2, pBot1, pTop1, pTop2],
+    });
   }
   return bars.sort((a, b) => a.depthBase - b.depthBase);
 }

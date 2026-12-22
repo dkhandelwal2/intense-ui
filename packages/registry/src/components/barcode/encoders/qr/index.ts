@@ -3,6 +3,20 @@ import { selectQrVersion } from "./constants";
 import { rsEncode } from "./gf256";
 import { createQrMatrix } from "./matrix";
 
+function appendInterleavedColumn(
+  target: number[],
+  blocks: number[][],
+  colIndex: number,
+  blockCount: number,
+  skipMissing: boolean
+): void {
+  for (let b = 0; b < blockCount; b++) {
+    if (!skipMissing || colIndex < blocks[b].length) {
+      target.push(blocks[b][colIndex]);
+    }
+  }
+}
+
 export function encodeQrCode(text: string): EncodedBarcode {
   if (!text || text.length === 0) {
     return { text: "", binary: "", valid: false, error: "Empty value for QR code", is2D: true };
@@ -46,14 +60,10 @@ export function encodeQrCode(text: string): EncodedBarcode {
 
     const finalStream: number[] = [];
     for (let i = 0; i < cfg.dataWords; i++) {
-      for (let b = 0; b < cfg.blocks; b++) {
-        if (i < blocksData[b].length) finalStream.push(blocksData[b][i]);
-      }
+      appendInterleavedColumn(finalStream, blocksData, i, cfg.blocks, true);
     }
     for (let i = 0; i < cfg.ecWords; i++) {
-      for (let b = 0; b < cfg.blocks; b++) {
-        finalStream.push(blocksEc[b][i]);
-      }
+      appendInterleavedColumn(finalStream, blocksEc, i, cfg.blocks, false);
     }
 
     const matrix = createQrMatrix(cfg, finalStream);
@@ -65,13 +75,13 @@ export function encodeQrCode(text: string): EncodedBarcode {
       is2D: true,
       valid: true,
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
     return {
       text,
       binary: "",
       valid: false,
       is2D: true,
-      error: err?.message || "Failed to encode QR code",
+      error: err instanceof Error ? err.message : "Failed to encode QR code",
     };
   }
 }

@@ -1,3 +1,5 @@
+import type { Transition } from "framer-motion";
+
 export type TagPickerSize = "sm" | "md" | "lg";
 
 export interface TagPickerProps {
@@ -33,4 +35,27 @@ export interface TagPickerProps {
   disabled?: boolean;
   /** Additional root className */
   className?: string;
+}
+
+export interface TagTrayProps {
+  instanceId: string;
+  availableTags: string[];
+  selectedCount: number;
+  flyingTags: Record<string, true>;
+  maxTags?: number;
+  isMaxReached: boolean;
+  shouldReduceMotion: boolean | null;
+  springTransition: Transition;
+  trayClassName: string;
+  trayChipClassName: string;
+  showSelectAllAction: boolean;
+  canSelectAll: boolean;
+  showRemoveAll: boolean;
+  canRemoveAll: boolean;
+  selectAllLabel: string;
+  removeAllLabel: string;
+  showTrayFooter: boolean;
+  onSelectTag: (tag: string) => void;
+  onSelectAll: () => void;
+  onRemoveAll: () => void;
 }

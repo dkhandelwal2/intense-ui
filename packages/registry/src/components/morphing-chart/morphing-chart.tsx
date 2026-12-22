@@ -9,12 +9,10 @@ import {
   computeItemMorphFrame,
   computeStageMetrics,
   normalizeMorphingChartItems,
-  type MorphPhase,
-  type SortOrder,
 } from "./morph-geometry";
 import { MorphingChartHeader } from "./morphing-chart-header";
 import { MorphingChartItemNode } from "./morphing-chart-item";
-import type { MorphingChartProps, MorphingChartView } from "./types";
+import type { MorphPhase, MorphingChartProps, MorphingChartView, SortOrder } from "./types";
 
 export function MorphingChart({
   view: controlledView,

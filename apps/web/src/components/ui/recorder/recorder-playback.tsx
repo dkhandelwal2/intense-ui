@@ -5,13 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Download, Pause, Play, Trash2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatRecorderDuration } from "./constants";
-import type { RecorderResult } from "./types";
-
-interface RecorderPlaybackProps {
-  result: RecorderResult;
-  title: string;
-  onClear: () => void;
-}
+import type { RecorderPlaybackProps } from "./types";
 
 const WAVEFORM_BARS = [0.35, 0.7, 0.5, 0.95, 0.65, 0.4, 0.85, 0.6, 1, 0.55, 0.75, 0.45, 0.8, 0.4];
 

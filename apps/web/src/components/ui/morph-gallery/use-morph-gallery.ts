@@ -7,7 +7,7 @@ import { useCardNavigation } from "./use-card-navigation";
 import { useFanPeek } from "./use-fan-peek";
 import { useGalleryDrag } from "./use-gallery-drag";
 import { useStageMetrics } from "./use-stage-metrics";
-import type { LayoutOption, MorphItem, MorphLayout } from "./types";
+import type { LayoutOption, MorphLayout, UseMorphGalleryOptions } from "./types";
 
 const LAYOUT_OPTION_MAP: ReadonlyMap<MorphLayout, LayoutOption> = new Map(
   LAYOUT_OPTIONS.map((opt) => [opt.id, opt])
@@ -24,16 +24,6 @@ function resolveAvailableOptions(layouts?: readonly MorphLayout[]) {
     if (match) filtered.push(match);
   }
   return filtered.length > 0 ? filtered : LAYOUT_OPTIONS;
-}
-
-interface UseMorphGalleryOptions {
-  items: MorphItem[];
-  maxItems?: number;
-  layouts?: readonly MorphLayout[];
-  defaultLayout: MorphLayout;
-  controlledLayout?: MorphLayout;
-  onLayoutChange?: (layout: MorphLayout) => void;
-  onOpen?: (item: MorphItem | null) => void;
 }
 
 export function useMorphGallery({

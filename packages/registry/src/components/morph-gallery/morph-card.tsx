@@ -10,25 +10,7 @@ import {
   DRAG_LAYOUTS,
   FAN_PEEK_SPRING,
 } from "./constants";
-import type { CardGeometry, MorphItem, MorphLayout } from "./types";
-
-interface MorphCardProps {
-  item: MorphItem;
-  index: number;
-  layout: MorphLayout;
-  geometry: CardGeometry;
-  isOpen: boolean;
-  isFanPeeking?: boolean;
-  isFanReturning?: boolean;
-  isTabStop: boolean;
-  isDragging: boolean;
-  reducedMotion: boolean;
-  onActivate: (id: string, index: number) => void;
-  onHoverStart: (id: string) => void;
-  onHoverEnd: (id: string) => void;
-  onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => void;
-  registerRef: (index: number, node: HTMLButtonElement | null) => void;
-}
+import type { MorphCardProps } from "./types";
 
 export const MorphCard = memo(function MorphCard({
   item,

@@ -1,15 +1,5 @@
 import { SCRATCH_FOIL_GRADIENTS, resolveCssColor } from "./constants";
-import type { ScratchCardFoilPreset, ScratchCardVariant } from "./types";
-
-interface PaintSurfaceOptions {
-  ctx: CanvasRenderingContext2D;
-  width: number;
-  height: number;
-  variant: ScratchCardVariant;
-  foilPreset: ScratchCardFoilPreset;
-  coverColor?: string;
-  coverText?: string;
-}
+import type { PaintSurfaceOptions, ScratchCardFoilPreset } from "./types";
 
 function paintBaseFoil(
   ctx: CanvasRenderingContext2D,
@@ -88,12 +78,12 @@ function paintGiftRibbon(
   ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
   const startX = width - 82;
   const startY = height - 48;
-  for (let row = 0; row < 3; row += 1) {
-    for (let col = 0; col < 4; col += 1) {
-      ctx.beginPath();
-      ctx.arc(startX + col * 18, startY + row * 14, 3.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  for (let i = 0; i < 12; i += 1) {
+    const row = Math.floor(i / 4);
+    const col = i % 4;
+    ctx.beginPath();
+    ctx.arc(startX + col * 18, startY + row * 14, 3.2, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   const ribbonX = Math.round(width * 0.27);

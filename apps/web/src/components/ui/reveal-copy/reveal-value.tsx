@@ -3,22 +3,11 @@
 import React, { memo } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import type { RevealCopyGroup } from "./types";
+import type { RevealValueProps } from "./types";
+
+export type { RevealGroupItem } from "./types";
 
 const CHAR_EASE = [0.22, 1, 0.36, 1] as const;
-
-export interface RevealGroupItem {
-  group: RevealCopyGroup;
-  staggerDelay: number;
-}
-
-interface RevealValueProps {
-  items: RevealGroupItem[];
-  isMasked: boolean;
-  reducedMotion: boolean;
-  textClassName: string;
-  groupGapClassName: string;
-}
 
 export const RevealValue = memo(function RevealValue({
   items,

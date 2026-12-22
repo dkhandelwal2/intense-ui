@@ -5,13 +5,9 @@ import { Check, CheckCircle2, Copy, QrCode, Radio, Sparkles } from "lucide-react
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { BarcodeSVG } from "../barcode-svg";
-import { BarcodeProps } from "../types";
+import type { BrandCardBarcodeProps } from "../types";
 
-export interface BrandCardBarcodeProps extends BarcodeProps {
-  accentColor?: string;
-  showShape?: boolean;
-  shape?: "diamond" | "none";
-}
+export type { BrandCardBarcodeProps } from "../types";
 
 export function BrandCardBarcode({
   value,
@@ -34,8 +30,8 @@ export function BrandCardBarcode({
 
   const title = metadata?.title || "Intense UI";
   const subtitle = metadata?.subtitle || "Scan to explore components";
-  const accent = accentColor || color || (metadata as any)?.accentColor || (metadata as any)?.color || "#6366f1";
-  const hasDiamond = showShape && (shape === "diamond" || (metadata as any)?.shape !== "none");
+  const accent = accentColor || color || metadata?.accentColor || metadata?.color || "#6366f1";
+  const hasDiamond = showShape && (shape === "diamond" || metadata?.shape !== "none");
 
   const defaultCenterIcon = <Sparkles stroke={accent} fill={accent} fillOpacity={0.2} />;
   const activeCenterIcon = centerIcon !== undefined ? centerIcon : metadata?.logo !== undefined ? metadata.logo : defaultCenterIcon;
@@ -61,9 +57,9 @@ export function BrandCardBarcode({
   return (
     <div
       style={{
-        ["--brand-accent" as any]: accent,
+        "--brand-accent": accent,
         boxShadow: "0 20px 50px -15px rgba(0,0,0,0.14), 0 0 35px -10px color-mix(in srgb, var(--brand-accent) 26%, transparent)",
-      }}
+      } as React.CSSProperties}
       className={cn(
         "group/card relative w-full max-w-[320px] rounded-[28px] bg-gradient-to-b from-white via-zinc-50/80 to-zinc-100/50 dark:from-zinc-900/95 dark:via-zinc-950/98 dark:to-[#09090b] border border-zinc-200/90 dark:border-white/[0.08] p-5 flex flex-col items-center font-sans overflow-hidden transition-all duration-300 hover:shadow-[0_25px_60px_-12px_color-mix(in_srgb,var(--brand-accent)_38%,transparent)] hover:border-[color-mix(in_srgb,var(--brand-accent)_35%,transparent)] select-none",
         className

@@ -71,7 +71,7 @@ export function Barcode({
     );
   }
 
-  if (variant === "location-card" || variant === ("location" as any)) {
+  if (variant === "location-card" || (variant as string) === "location") {
     return (
       <LocationCardBarcode
         value={value}

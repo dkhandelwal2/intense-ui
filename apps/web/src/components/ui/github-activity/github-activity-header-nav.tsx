@@ -51,7 +51,7 @@ export function GithubActivityHeaderNav({
   }, [open, handleClickOutside]);
 
   return (
-    <div ref={containerRef} className={cn("relative inline-flex items-center shrink-0 h-8 w-[110px]", className)}>
+    <div ref={containerRef} className={cn("relative inline-flex items-center shrink-0 h-10 w-[116px]", className)}>
       {/* Morphing Card / Pill Container with RareUI Spring Transition */}
       <motion.div
         layout
@@ -62,7 +62,7 @@ export function GithubActivityHeaderNav({
           "absolute right-0 top-0 shadow-sm flex items-center justify-between flex-col border border-zinc-200/80 dark:border-zinc-800",
           open
             ? "w-[272px] max-w-[calc(100vw-2.5rem)] bg-white/95 dark:bg-zinc-900/95 shadow-xl backdrop-blur-xl p-2.5 z-50"
-            : "w-[110px] h-8 bg-zinc-100/80 dark:bg-zinc-800/70 p-0.5 pr-1 z-10"
+            : "w-[116px] h-10 bg-zinc-100/80 dark:bg-zinc-800/70 px-1.5 py-1 z-10"
         )}
         style={{ borderRadius: open ? 18 : 9999 }}
         transition={SPRING}

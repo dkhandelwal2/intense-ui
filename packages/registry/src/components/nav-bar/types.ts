@@ -46,3 +46,10 @@ export interface NavbarLinkProps
   active?: boolean;
   icon?: React.ReactNode;
 }
+
+export interface FloatingSizeConfig {
+  container: string;
+  button: string;
+  icon: string;
+  badge: string;
+}

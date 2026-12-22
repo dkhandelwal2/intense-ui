@@ -1,3 +1,5 @@
+import type React from "react";
+
 export type RecorderVariant = "audio" | "video";
 
 export type RecorderStatus = "idle" | "recording" | "paused";
@@ -58,4 +60,71 @@ export interface RecorderProps {
   size?: RecorderSize;
   /** Additional CSS classes for the root container. */
   className?: string;
+}
+
+export interface RecorderAvatarProps {
+  avatarAlt: string;
+  stream?: MediaStream | null;
+  isCameraOn: boolean;
+  status?: RecorderStatus;
+  hasPermissionError?: boolean;
+  onRequestCamera?: () => void;
+  className?: string;
+  compact?: boolean;
+}
+
+export interface RecorderControlsProps {
+  status: RecorderStatus;
+  isMuted: boolean;
+  isCameraOn: boolean;
+  showCamera?: boolean;
+  buttonSizeClass: string;
+  onStopOrStart: () => void;
+  onPauseOrResume: () => void;
+  onToggleMute: () => void;
+  onToggleCamera: () => void;
+  className?: string;
+}
+
+export interface RecorderPlaybackProps {
+  result: RecorderResult;
+  title: string;
+  onClear: () => void;
+}
+
+export interface RecorderWaveformProps {
+  stream?: MediaStream | null;
+  status: RecorderStatus;
+  isMuted: boolean;
+  barCount?: number;
+  className?: string;
+}
+
+export interface UseRecorderOptions {
+  isAudioVariant: boolean;
+  controlledStatus?: RecorderStatus;
+  defaultStatus: RecorderStatus;
+  onStatusChange?: (status: RecorderStatus) => void;
+  onStart?: () => void;
+  onPause?: () => void;
+  onResume?: () => void;
+  onStop?: (durationSeconds: number, result?: RecorderResult) => void;
+  controlledMuted?: boolean;
+  defaultMuted: boolean;
+  onMuteChange?: (muted: boolean) => void;
+  controlledCameraOn?: boolean;
+  defaultCameraOn: boolean;
+  onCameraChange?: (cameraOn: boolean) => void;
+  externalStream?: MediaStream | null;
+  initialSeconds: number;
+}
+
+export interface UseMediaStreamOptions {
+  externalStream?: MediaStream | null;
+  status: RecorderStatus;
+  isMuted: boolean;
+  isCameraOn: boolean;
+  isAudioVariant: boolean;
+  isUnmountedRef: React.RefObject<boolean>;
+  setPermissionError: (error: string | null) => void;
 }

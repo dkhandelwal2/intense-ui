@@ -3,18 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { Video, VideoOff } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { RecorderStatus } from "./types";
-
-interface RecorderAvatarProps {
-  avatarAlt: string;
-  stream?: MediaStream | null;
-  isCameraOn: boolean;
-  status?: RecorderStatus;
-  hasPermissionError?: boolean;
-  onRequestCamera?: () => void;
-  className?: string;
-  compact?: boolean;
-}
+import type { RecorderAvatarProps } from "./types";
 
 export function RecorderAvatar({
   avatarAlt,

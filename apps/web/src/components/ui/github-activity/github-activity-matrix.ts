@@ -53,36 +53,41 @@ export function buildContributionMatrix(
   let lastMonth = -1; let lastMonthWeek = -99;
   let sum = 0;
 
-  for (let w = 0; w < numWeeks; w++) {
-    const weekDays: GithubContributionDay[] = [];
-    for (let r = 0; r < 7; r++) {
-      const d = new Date(startSun.getFullYear(), startSun.getMonth(), startSun.getDate() + (w * 7 + r));
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const dt = String(d.getDate()).padStart(2, "0");
-      const dateStr = `${y}-${m}-${dt}`;
+  const totalDays = numWeeks * 7;
+  let currentWeek: GithubContributionDay[] = [];
 
-      const existing = dayMap.get(dateStr);
-      const isOutOfYear = shouldRenderFullYear && y !== effectiveYear;
-      const isFuture = shouldRenderFullYear ? isOutOfYear : dateStr > todayStr;
-      const count = existing ? existing.count : 0;
-      const level = existing ? existing.level : 0;
+  for (let dIdx = 0; dIdx < totalDays; dIdx++) {
+    const d = new Date(startSun.getFullYear(), startSun.getMonth(), startSun.getDate() + dIdx);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const dt = String(d.getDate()).padStart(2, "0");
+    const dateStr = `${y}-${m}-${dt}`;
 
-      if (!isFuture && !isOutOfYear) sum += count;
-      weekDays.push({ date: dateStr, count, level, isFuture: isFuture || isOutOfYear || undefined });
-    }
+    const existing = dayMap.get(dateStr);
+    const isOutOfYear = shouldRenderFullYear && y !== effectiveYear;
+    const isFuture = shouldRenderFullYear ? isOutOfYear : dateStr > todayStr;
+    const count = existing ? existing.count : 0;
+    const level = existing ? existing.level : 0;
 
-    resultWeeks.push(weekDays);
+    if (!isFuture && !isOutOfYear) sum += count;
+    currentWeek.push({ date: dateStr, count, level, isFuture: isFuture || isOutOfYear || undefined });
 
-    if (showMonthLabels) {
-      const validDay = weekDays.find((d) => (shouldRenderFullYear ? d.date.startsWith(String(effectiveYear)) : true)) || weekDays[0];
-      if (validDay?.date) {
-        const m = parseInt(validDay.date.slice(5, 7), 10) - 1;
-        if (m >= 0 && m < 12 && m !== lastMonth && (w - lastMonthWeek >= 2)) {
-          months.push({ label: MONTH_LABELS[m], weekIndex: w });
-          lastMonth = m; lastMonthWeek = w;
+    if (currentWeek.length === 7) {
+      const w = resultWeeks.length;
+      resultWeeks.push(currentWeek);
+
+      if (showMonthLabels) {
+        const validDay = currentWeek.find((day) => (shouldRenderFullYear ? day.date.startsWith(String(effectiveYear)) : true)) || currentWeek[0];
+        if (validDay?.date) {
+          const monthIdx = parseInt(validDay.date.slice(5, 7), 10) - 1;
+          if (monthIdx >= 0 && monthIdx < 12 && monthIdx !== lastMonth && (w - lastMonthWeek >= 2)) {
+            months.push({ label: MONTH_LABELS[monthIdx], weekIndex: w });
+            lastMonth = monthIdx; lastMonthWeek = w;
+          }
         }
       }
+
+      currentWeek = [];
     }
   }
 

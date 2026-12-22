@@ -1,20 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { RevealCopyLabels, RevealCopyState } from "./types";
+import type { RevealCopyState, UseRevealCopyOptions } from "./types";
 import { copyToClipboard } from "./utils";
-
-interface UseRevealCopyOptions {
-  value: string;
-  revealDuration: number;
-  copiedDuration: number;
-  hideAfterCopy: boolean;
-  disabled: boolean;
-  labels: RevealCopyLabels;
-  onReveal?: () => void;
-  onHide?: () => void;
-  onCopy?: (value: string) => void;
-}
 
 export function useRevealCopy({
   value,

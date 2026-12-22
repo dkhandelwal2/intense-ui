@@ -1,11 +1,4 @@
-import type { CardGeometry, MorphItem, StageSize } from "./types";
-
-interface RadialLayoutContext {
-  items: readonly MorphItem[];
-  stage: StageSize;
-  activeOffset: number;
-  isCompact: boolean;
-}
+import type { CardGeometry, RadialLayoutContext } from "./types";
 
 export function computeFanLayout({
   items,

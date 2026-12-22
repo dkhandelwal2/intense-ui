@@ -55,3 +55,13 @@ export interface ScratchCardRef {
   /** Returns the current scratched percentage (0-100). */
   getProgress: () => number;
 }
+
+export interface PaintSurfaceOptions {
+  ctx: CanvasRenderingContext2D;
+  width: number;
+  height: number;
+  variant: ScratchCardVariant;
+  foilPreset: ScratchCardFoilPreset;
+  coverColor?: string;
+  coverText?: string;
+}

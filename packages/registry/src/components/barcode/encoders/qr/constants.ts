@@ -1,12 +1,5 @@
-export interface QrVersionConfig {
-  version: number;
-  size: number;
-  totalWords: number;
-  ecWords: number;
-  dataWords: number;
-  blocks: number;
-  align: number[];
-}
+import type { QrVersionConfig } from "../../types";
+export type { QrVersionConfig } from "../../types";
 
 // Medium (M) error correction configs for versions 1 to 10
 export const QR_VERSIONS: QrVersionConfig[] = [

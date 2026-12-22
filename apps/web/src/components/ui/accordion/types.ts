@@ -18,7 +18,7 @@ export interface AccordionProps {
   type?: AccordionType;
   value?: string | string[];
   defaultValue?: string | string[];
-  onValueChange?: (value: any) => void;
+  onValueChange?: (value: string | string[]) => void;
   className?: string;
   collapsible?: boolean;
 }

@@ -7,7 +7,7 @@ import {
   AnimatedFilterIcon, AnimatedCommitIcon, AnimatedPullRequestIcon, AnimatedAlertCircleIcon,
 } from "@/assets/svg";
 import { cn } from "@/lib/utils";
-import type { GithubEventType, GithubActivityEvent, GithubActivitySortOrder, TimelineFilterOption } from "./types";
+import type { GithubActivityTimelineFilterProps, TimelineFilterOption } from "./types";
 
 export const TIMELINE_FILTER_OPTIONS: TimelineFilterOption[] = [
   { label: "All", value: "all", icon: Layers },
@@ -36,23 +36,12 @@ const itemVariants: Variants = {
   visible: { opacity: 1, x: 0, transition: { type: "spring", damping: 20, stiffness: 300 } },
 };
 
-export interface GithubActivityTimelineFilterProps {
-  activeFilter: "all" | GithubEventType;
-  onFilterChange: (filter: "all" | GithubEventType) => void;
-  events: GithubActivityEvent[];
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  sortOrder?: GithubActivitySortOrder;
-  onSortOrderChange?: (sort: GithubActivitySortOrder) => void;
-  showSort?: boolean;
-  staticIcons?: boolean;
-  className?: string;
-}
+export type { GithubActivityTimelineFilterProps } from "./types";
 
 export function GithubActivityTimelineFilter({
   activeFilter,
   onFilterChange,
-  events,
+  events = [],
   defaultOpen = false,
   onOpenChange,
   sortOrder = "desc",

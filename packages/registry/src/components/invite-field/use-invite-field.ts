@@ -7,24 +7,11 @@ import {
   pickGradient,
 } from "./constants";
 import type {
-  InviteFieldProps,
   InviteSubmitStage,
   MemberRole,
   TeamMember,
+  UseInviteFieldOptions,
 } from "./types";
-
-interface UseInviteFieldOptions {
-  readonly initialMembers: readonly TeamMember[];
-  readonly roles: readonly MemberRole[];
-  readonly defaultRole: MemberRole;
-  readonly isAdmin: boolean;
-  readonly allowRemove: boolean;
-  readonly disabled: boolean;
-  readonly maxMembers?: number;
-  readonly shouldReduceMotion: boolean;
-  readonly onInvite?: InviteFieldProps["onInvite"];
-  readonly onRemove?: InviteFieldProps["onRemove"];
-}
 
 export function useInviteField({
   initialMembers,

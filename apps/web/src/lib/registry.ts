@@ -112,46 +112,69 @@ function getFilesRecursively(dir: string, base = ""): string[] {
   return res;
 }
 
+function resolveAssetFile(base: string, assetsDir: string): string | null {
+  if ((base.endsWith(".tsx") || base.endsWith(".ts")) && fs.existsSync(path.join(assetsDir, base))) {
+    return base;
+  }
+  if (fs.existsSync(path.join(assetsDir, `${base}.tsx`))) return `${base}.tsx`;
+  if (fs.existsSync(path.join(assetsDir, `${base}.ts`))) return `${base}.ts`;
+  return null;
+}
+
+const ASSET_EXPORT_REGEX = /export\s+(?:function|const|class|interface|type)\s+([A-Za-z0-9_]+)\b/g;
+const ASSET_SUB_REL_REGEX = /from\s+["']\.\/([^"'/]+)["']/g;
+
+function indexAssetFile(
+  assetFile: string,
+  assetsDir: string,
+  index: Map<string, { file: string; subFiles: string[] }>
+): void {
+  if (assetFile === "index.ts" || (!assetFile.endsWith(".ts") && !assetFile.endsWith(".tsx"))) return;
+  const assetSrc = fs.readFileSync(path.join(assetsDir, assetFile), "utf8");
+  const subFiles = Array.from(assetSrc.matchAll(ASSET_SUB_REL_REGEX))
+    .map((match) => resolveAssetFile(match[1], assetsDir))
+    .filter((f): f is string => f !== null);
+
+  Array.from(assetSrc.matchAll(ASSET_EXPORT_REGEX)).forEach((match) => {
+    if (!index.has(match[1])) {
+      index.set(match[1], { file: assetFile, subFiles });
+    }
+  });
+}
+
+function buildAssetExportIndex(assetsDir: string): Map<string, { file: string; subFiles: string[] }> {
+  const index = new Map<string, { file: string; subFiles: string[] }>();
+  fs.readdirSync(assetsDir).forEach((assetFile) => indexAssetFile(assetFile, assetsDir, index));
+  return index;
+}
+
 function detectAssetDependencies(content: string, assetsDir: string): string[] {
   const assetFiles = new Set<string>();
   if (!assetsDir || !fs.existsSync(assetsDir)) return [];
 
   const directRegex = /from\s+["']@\/assets\/svg\/([^"'/]+)["']/g;
-  let m: RegExpExecArray | null;
-  while ((m = directRegex.exec(content)) !== null) {
-    const base = m[1];
-    for (const ext of [".tsx", ".ts"]) {
-      const fileName = base.endsWith(ext) ? base : base + ext;
-      if (fs.existsSync(path.join(assetsDir, fileName))) {
-        assetFiles.add(fileName);
-      }
-    }
+  for (const m of content.matchAll(directRegex)) {
+    const resolved = resolveAssetFile(m[1], assetsDir);
+    if (resolved) assetFiles.add(resolved);
   }
 
   const barrelRegex = /import\s*\{([^}]+)\}\s*from\s*["']@\/assets\/svg["']/g;
-  while ((m = barrelRegex.exec(content)) !== null) {
+  const barrelMatches = Array.from(content.matchAll(barrelRegex));
+  if (barrelMatches.length > 0) {
     if (fs.existsSync(path.join(assetsDir, "index.ts"))) {
       assetFiles.add("index.ts");
     }
-    const identifiers = m[1].split(",").map((id) => id.trim().split(/\s+as\s+/)[0].trim()).filter(Boolean);
+    const exportIndex = buildAssetExportIndex(assetsDir);
+    const identifiers = barrelMatches
+      .flatMap((m) => m[1].split(","))
+      .map((id) => id.trim().split(/\s+as\s+/)[0].trim())
+      .filter(Boolean);
+
     for (const id of identifiers) {
-      for (const assetFile of fs.readdirSync(assetsDir)) {
-        if (assetFile === "index.ts" || (!assetFile.endsWith(".ts") && !assetFile.endsWith(".tsx"))) continue;
-        const assetSrc = fs.readFileSync(path.join(assetsDir, assetFile), "utf8");
-        if (new RegExp(`export\\s+(function|const|class|interface|type)\\s+${id}\\b`).test(assetSrc)) {
-          assetFiles.add(assetFile);
-          const subRelRegex = /from\s+["']\.\/([^"'/]+)["']/g;
-          let subM: RegExpExecArray | null;
-          while ((subM = subRelRegex.exec(assetSrc)) !== null) {
-            for (const subExt of [".ts", ".tsx"]) {
-              const subFileName = subM[1].endsWith(subExt) ? subM[1] : subM[1] + subExt;
-              if (fs.existsSync(path.join(assetsDir, subFileName))) {
-                assetFiles.add(subFileName);
-              }
-            }
-          }
-        }
-      }
+      const entry = exportIndex.get(id);
+      if (!entry) continue;
+      assetFiles.add(entry.file);
+      entry.subFiles.forEach((sub) => assetFiles.add(sub));
     }
   }
 

@@ -110,3 +110,39 @@ export interface EncodedBarcode {
   is2D?: boolean;
   matrix?: boolean[][];
 }
+
+export interface BarcodeSVGProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: string;
+  format?: BarcodeFormat;
+  barWidth?: number;
+  height?: number;
+  size?: number;
+  color?: string;
+  textColor?: string;
+  background?: string;
+  showText?: boolean;
+  copyable?: boolean;
+  downloadable?: boolean;
+  dotStyle?: BarcodeDotStyle;
+  centerIcon?: React.ReactNode;
+}
+
+export interface BrandCardBarcodeProps extends BarcodeProps {
+  accentColor?: string;
+  showShape?: boolean;
+  shape?: "diamond" | "none";
+}
+
+export interface LocationCardBarcodeProps extends BarcodeProps {
+  accentColor?: string;
+}
+
+export interface QrVersionConfig {
+  version: number;
+  size: number;
+  totalWords: number;
+  ecWords: number;
+  dataWords: number;
+  blocks: number;
+  align: number[];
+}

@@ -5,13 +5,8 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls } from "framer-motion";
 import { ArrowBigDown, ArrowBigUp, CornerDownLeft, Search, X } from "lucide-react";
 import { WavingFlagOutlineIcon } from "@/assets/svg";
-import { CountryList, type CountryGroup } from "./country-list";
-import type { CountryOption } from "./types";
-
-interface VisualViewportRect {
-  readonly height: number;
-  readonly offsetTop: number;
-}
+import { CountryList } from "./country-list";
+import type { CountryGroup, CountryOption, CountrySheetContentProps, CountrySheetProps, VisualViewportRect } from "./types";
 
 function useVisualViewport(): VisualViewportRect | null {
   const [rect, setRect] = useState<VisualViewportRect | null>(null);
@@ -43,17 +38,6 @@ function useVisualViewport(): VisualViewportRect | null {
   }, []);
 
   return rect;
-}
-
-interface CountrySheetProps {
-  readonly open: boolean;
-  readonly countries: readonly CountryOption[];
-  readonly selectedCode: string;
-  readonly hideFlag: boolean;
-  readonly shouldReduceMotion: boolean;
-  readonly wrapRef: React.RefObject<HTMLDivElement | null>;
-  readonly onClose: () => void;
-  readonly onSelect: (country: CountryOption) => void;
 }
 
 export function CountrySheet({
@@ -94,10 +78,6 @@ export function CountrySheet({
     </AnimatePresence>,
     document.body
   );
-}
-
-interface CountrySheetContentProps extends Omit<CountrySheetProps, "open"> {
-  readonly openSession: number;
 }
 
 function CountrySheetContent({

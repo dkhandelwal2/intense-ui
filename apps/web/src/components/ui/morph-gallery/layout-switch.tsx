@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { LAYOUT_OPTIONS, SWITCH_PILL_SPRING } from "./constants";
 import { LayoutModeIcon } from "@/assets/svg";
-import type { LayoutOption, MorphLayout } from "./types";
+import type { LayoutSwitchProps } from "./types";
 
 const MOBILE_GRID_COLS: Record<number, string> = {
   2: "grid-cols-2",
@@ -17,13 +17,6 @@ const MOBILE_GRID_COLS: Record<number, string> = {
   8: "grid-cols-8",
   9: "grid-cols-9",
 };
-
-interface LayoutSwitchProps {
-  value: MorphLayout;
-  options?: readonly LayoutOption[];
-  onChange: (layout: MorphLayout) => void;
-  reducedMotion?: boolean | null;
-}
 
 export const LayoutSwitch = memo(function LayoutSwitch({
   value,

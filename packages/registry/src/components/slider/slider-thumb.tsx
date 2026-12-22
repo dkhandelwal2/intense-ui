@@ -3,23 +3,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import type { SliderThumbProps } from "./types";
 
-export interface SliderThumbProps {
-  value: number;
-  index: number;
-  min: number;
-  max: number;
-  isSelf: boolean;
-  isDragging: boolean;
-  isHovered: boolean;
-  isVertical: boolean;
-  isZoomable: boolean;
-  thumbIcon?: React.ReactNode;
-  thumbAnimation?: "none" | "pulse" | "glow" | "scale";
-  tooltip?: boolean;
-  activeColor?: string;
-  cfg: { track: string; thumb: string; glow: string };
-}
+export type { SliderThumbProps } from "./types";
 
 export function SliderThumb({
   value,

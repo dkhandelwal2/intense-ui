@@ -2,22 +2,13 @@
 
 import { useCallback, useRef, useState } from "react";
 import { clampIndex } from "./layouts";
-import type { MorphLayout } from "./types";
+import type { UseGalleryDragOptions } from "./types";
 
 const HELIX_DRAG_PX_PER_STEP = 90;
 const HORIZONTAL_DRAG_PX_PER_STEP = 140;
 const DRAG_MOVE_THRESHOLD = 0.04;
 const DRAG_OVERSCROLL_START = -0.35;
 const DRAG_OVERSCROLL_END = 0.65;
-
-interface UseGalleryDragOptions {
-  activeLayout: MorphLayout;
-  isDragLayout: boolean;
-  isBlocked: boolean;
-  itemCount: number;
-  safeActiveIndex: number;
-  onCommitIndex: (index: number) => void;
-}
 
 export function useGalleryDrag({
   activeLayout,

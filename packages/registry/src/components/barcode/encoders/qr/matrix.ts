@@ -6,17 +6,17 @@ export function createQrMatrix(cfg: QrVersionConfig, dataStream: number[]): bool
   const reserved: boolean[][] = Array.from({ length: size }, () => new Array(size).fill(false));
 
   const setFinder = (r0: number, c0: number) => {
-    for (let r = -1; r <= 7; r++) {
-      for (let c = -1; c <= 7; c++) {
-        const row = r0 + r;
-        const col = c0 + c;
-        if (row >= 0 && row < size && col >= 0 && col < size) {
-          reserved[row][col] = true;
-          if (r >= 0 && r <= 6 && c >= 0 && c <= 6) {
-            matrix[row][col] = r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-          } else {
-            matrix[row][col] = false;
-          }
+    for (let i = 0; i < 81; i++) {
+      const r = -1 + Math.floor(i / 9);
+      const c = -1 + (i % 9);
+      const row = r0 + r;
+      const col = c0 + c;
+      if (row >= 0 && row < size && col >= 0 && col < size) {
+        reserved[row][col] = true;
+        if (r >= 0 && r <= 6 && c >= 0 && c <= 6) {
+          matrix[row][col] = r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+        } else {
+          matrix[row][col] = false;
         }
       }
     }
@@ -26,17 +26,21 @@ export function createQrMatrix(cfg: QrVersionConfig, dataStream: number[]): bool
   setFinder(0, size - 7);
   setFinder(size - 7, 0);
 
+  const setAlignment = (r: number, c: number) => {
+    if (reserved[r][c]) return;
+    for (let i = 0; i < 25; i++) {
+      const dr = -2 + Math.floor(i / 5);
+      const dc = -2 + (i % 5);
+      reserved[r + dr][c + dc] = true;
+      matrix[r + dr][c + dc] = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+    }
+  };
+
   if (cfg.align.length > 0) {
-    for (const r of cfg.align) {
-      for (const c of cfg.align) {
-        if (reserved[r][c]) continue;
-        for (let dr = -2; dr <= 2; dr++) {
-          for (let dc = -2; dc <= 2; dc++) {
-            reserved[r + dr][c + dc] = true;
-            matrix[r + dr][c + dc] = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-          }
-        }
-      }
+    const alignCount = cfg.align.length;
+    const totalPairs = alignCount * alignCount;
+    for (let i = 0; i < totalPairs; i++) {
+      setAlignment(cfg.align[Math.floor(i / alignCount)], cfg.align[i % alignCount]);
     }
   }
 
@@ -65,31 +69,30 @@ export function createQrMatrix(cfg: QrVersionConfig, dataStream: number[]): bool
     reserved[i][8] = true;
   }
 
-  const dataBits: number[] = [];
-  for (const byte of dataStream) {
-    for (let b = 7; b >= 0; b--) {
-      dataBits.push((byte >> b) & 1);
-    }
-  }
+  const dataBits = dataStream.flatMap((byte) =>
+    Array.from({ length: 8 }, (_, idx) => (byte >> (7 - idx)) & 1)
+  );
 
   let bitIdx = 0;
+  const fillCell = (row: number, col: number) => {
+    if (reserved[row][col]) return;
+    const bit = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
+    const mask = (row + col) % 2 === 0 ? 1 : 0;
+    matrix[row][col] = (bit ^ mask) === 1;
+  };
+
+  const fillColumnPair = (right: number, left: number, upwards: boolean) => {
+    for (let i = 0; i < size; i++) {
+      const row = upwards ? size - 1 - i : i;
+      fillCell(row, right);
+      fillCell(row, left);
+    }
+  };
+
   let upwards = true;
   for (let right = size - 1; right > 0; right -= 2) {
     if (right === 6) right--;
-    const left = right - 1;
-    const rows = upwards
-      ? Array.from({ length: size }, (_, i) => size - 1 - i)
-      : Array.from({ length: size }, (_, i) => i);
-
-    for (const row of rows) {
-      for (const col of [right, left]) {
-        if (!reserved[row][col]) {
-          const bit = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
-          const mask = (row + col) % 2 === 0 ? 1 : 0;
-          matrix[row][col] = (bit ^ mask) === 1;
-        }
-      }
-    }
+    fillColumnPair(right, right - 1, upwards);
     upwards = !upwards;
   }
 

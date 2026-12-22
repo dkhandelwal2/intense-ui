@@ -1,3 +1,5 @@
+import type React from "react";
+
 export type MemberRole = "Member" | "Admin" | "Viewer" | (string & {});
 
 export interface TeamMember {
@@ -53,3 +55,67 @@ export interface InviteFieldProps {
 }
 
 export type InviteSubmitStage = "idle" | "loading" | "success" | "vaporizing";
+
+export interface AvatarCircleProps {
+  readonly member: TeamMember;
+  readonly size?: "sm" | "md";
+  readonly showTooltip?: boolean;
+  readonly isActive?: boolean;
+  readonly onActivate?: () => void;
+  readonly onDeactivate?: () => void;
+  readonly onToggle?: () => void;
+  readonly canRemove?: boolean;
+  readonly onRemove?: (member: TeamMember) => void;
+  readonly zIndex?: number;
+}
+
+export interface AvatarStackProps {
+  readonly members: readonly TeamMember[];
+  readonly maxVisible: number;
+  readonly canRemove?: boolean;
+  readonly onRemove?: (member: TeamMember) => void;
+  readonly overflowLabel?: (count: number) => string;
+}
+
+export interface InviteFormProps {
+  readonly inputRef: React.RefObject<HTMLInputElement | null>;
+  readonly email: string;
+  readonly onEmailChange: (value: string) => void;
+  readonly placeholder: string;
+  readonly sendLabel: string;
+  readonly sendingLabel: string;
+  readonly stage: InviteSubmitStage;
+  readonly vaporizeText: string;
+  readonly errorMsg: string | null;
+  readonly roles: readonly MemberRole[];
+  readonly selectedRole: MemberRole;
+  readonly onSelectRole: (role: MemberRole) => void;
+  readonly isAdmin: boolean;
+  readonly isBusy: boolean;
+  readonly isSuccess: boolean;
+  readonly canSubmit: boolean;
+  readonly disabled: boolean;
+  readonly onCancel: () => void;
+  readonly onSubmit: (e: React.FormEvent) => void;
+}
+
+export interface RoleSelectorProps {
+  readonly roles: readonly MemberRole[];
+  readonly selectedRole: MemberRole;
+  readonly onSelectRole: (role: MemberRole) => void;
+  readonly isAdmin?: boolean;
+  readonly disabled?: boolean;
+}
+
+export interface UseInviteFieldOptions {
+  readonly initialMembers: readonly TeamMember[];
+  readonly roles: readonly MemberRole[];
+  readonly defaultRole: MemberRole;
+  readonly isAdmin: boolean;
+  readonly allowRemove: boolean;
+  readonly disabled: boolean;
+  readonly maxMembers?: number;
+  readonly shouldReduceMotion: boolean;
+  readonly onInvite?: InviteFieldProps["onInvite"];
+  readonly onRemove?: InviteFieldProps["onRemove"];
+}

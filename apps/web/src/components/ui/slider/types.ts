@@ -33,3 +33,20 @@ export interface RangeSliderProps extends Omit<MultiSliderProps, "values" | "onC
   value: [number, number];
   onChange: (val: [number, number]) => void;
 }
+
+export interface SliderThumbProps {
+  value: number;
+  index: number;
+  min: number;
+  max: number;
+  isSelf: boolean;
+  isDragging: boolean;
+  isHovered: boolean;
+  isVertical: boolean;
+  isZoomable: boolean;
+  thumbIcon?: React.ReactNode;
+  thumbAnimation?: "none" | "pulse" | "glow" | "scale";
+  tooltip?: boolean;
+  activeColor?: string;
+  cfg: { track: string; thumb: string; glow: string };
+}

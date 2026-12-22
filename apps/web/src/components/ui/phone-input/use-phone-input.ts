@@ -6,17 +6,7 @@ import {
   findCountryByCode,
   formatNationalDigits,
 } from "./constants";
-import type { CountryOption, PhoneInputChangeResult } from "./types";
-
-interface UsePhoneInputOptions {
-  readonly defaultCountry: string;
-  readonly defaultValue: string;
-  readonly countries: readonly CountryOption[];
-  readonly autoFocus: boolean;
-  readonly blurOnValid: boolean;
-  readonly disabled: boolean;
-  readonly onChange?: (result: PhoneInputChangeResult) => void;
-}
+import type { CountryOption, UsePhoneInputOptions } from "./types";
 
 export function usePhoneInput({
   defaultCountry,

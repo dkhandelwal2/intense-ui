@@ -2,13 +2,7 @@
 
 import { useCallback, useRef } from "react";
 import { clampIndex } from "./layouts";
-
-interface UseCardNavigationOptions {
-  itemCount: number;
-  isOpen: boolean;
-  onSelectIndex: (index: number) => void;
-  onCloseOpen: () => void;
-}
+import type { UseCardNavigationOptions } from "./types";
 
 export function useCardNavigation({
   itemCount,

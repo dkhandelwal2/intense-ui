@@ -119,12 +119,12 @@ export function useGithubActivity(options: UseGithubActivityOptions = {}): UseGi
           if (Array.isArray(cData?.contributions) && cData.contributions.length > 0) {
             const now = new Date();
             const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-            nextDays = cData.contributions.map((d: any) => ({
+            nextDays = (cData.contributions as Array<{ date?: string; count?: number; level?: number }>).map((d) => ({
               date: String(d.date), count: Number(d.count || 0), level: Math.min(4, Math.max(0, Number(d.level || 0))) as 0 | 1 | 2 | 3 | 4,
               isFuture: String(d.date) > todayStr || undefined,
             }));
             setContributions(nextDays);
-            const total = Number(cData?.total?.[String(selectedYear)] ?? cData?.total?.lastYear ?? nextDays.reduce((a: number, b: any) => a + b.count, 0));
+            const total = Number(cData?.total?.[String(selectedYear)] ?? cData?.total?.lastYear ?? nextDays.reduce((a, b) => a + b.count, 0));
             setStats((prev) => { nextStats = { ...prev, totalContributions: total }; return nextStats; });
           }
         }

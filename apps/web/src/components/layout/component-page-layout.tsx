@@ -84,7 +84,7 @@ function ComponentPageLayoutInner({
   const showcaseDef = useMemo(() => getShowcaseDefinition(cleanSlug), [cleanSlug]);
 
   // 2. Single unified customProps state replacing multiple per-component useState calls
-  const [customProps, setCustomProps] = useState<any>(() => showcaseDef.defaultProps);
+  const [customProps, setCustomProps] = useState<Record<string, unknown>>(() => showcaseDef.defaultProps);
   const [isCustomizing, setIsCustomizing] = useState(false);
 
   // Sync customProps whenever the component slug changes
@@ -208,11 +208,11 @@ function ComponentPageLayoutInner({
     }
   }, [customizedCode, setCustomizedCode]);
 
-  // Stable onChange dispatcher: satisfies React.Dispatch<SetStateAction<any>> contract
+  // Stable onChange dispatcher: satisfies React.Dispatch<SetStateAction<Record<string, unknown>>> contract
   // and marks customizing on every change.
   const handleCustomPropsChange = useCallback(
-    (newPropsOrUpdater: any) => {
-      setCustomProps((prev: any) => {
+    (newPropsOrUpdater: React.SetStateAction<Record<string, unknown>>) => {
+      setCustomProps((prev) => {
         const next =
           typeof newPropsOrUpdater === "function"
             ? newPropsOrUpdater(prev)

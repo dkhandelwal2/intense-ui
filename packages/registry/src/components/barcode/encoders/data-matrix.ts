@@ -15,29 +15,38 @@ function dmMul(a: number, b: number): number {
   return DM_EXP[(DM_LOG[a] + DM_LOG[b]) % 255];
 }
 
+function dmMultiplyPolyStep(gen: number[], factor: number): number[] {
+  const next = new Array(gen.length + 1).fill(0);
+  for (let j = 0; j < gen.length; j++) {
+    next[j] ^= gen[j];
+    next[j + 1] ^= dmMul(gen[j], factor);
+  }
+  return next;
+}
+
+function dmXorRemainderStep(rem: number[], gen: number[], factor: number, ecCount: number): void {
+  for (let j = 0; j < ecCount; j++) {
+    rem[j] ^= dmMul(gen[j + 1], factor);
+  }
+}
+
 function dmRs(data: number[], ecCount: number): number[] {
   let gen = [1];
   for (let i = 1; i <= ecCount; i++) {
-    const next = new Array(gen.length + 1).fill(0);
-    const factor = DM_EXP[i];
-    for (let j = 0; j < gen.length; j++) {
-      next[j] ^= gen[j];
-      next[j + 1] ^= dmMul(gen[j], factor);
-    }
-    gen = next;
+    gen = dmMultiplyPolyStep(gen, DM_EXP[i]);
   }
   const rem = new Array(ecCount).fill(0);
   for (let i = 0; i < data.length; i++) {
     const factor = data[i] ^ rem[0];
     rem.shift();
     rem.push(0);
-    if (factor !== 0) {
-      for (let j = 0; j < ecCount; j++) {
-        rem[j] ^= dmMul(gen[j + 1], factor);
-      }
-    }
+    if (factor !== 0) dmXorRemainderStep(rem, gen, factor, ecCount);
   }
   return rem;
+}
+
+function wordToBits(word: number): boolean[] {
+  return Array.from({ length: 8 }, (_, idx) => ((word >> (7 - idx)) & 1) === 1);
 }
 
 const DM_SIZES = [
@@ -95,20 +104,14 @@ export function encodeDataMatrix(text: string): EncodedBarcode {
   }
 
   // Populate data in simple inner grid layout
-  let bitIdx = 0;
-  const allBits: boolean[] = [];
-  for (const w of allWords) {
-    for (let b = 7; b >= 0; b--) {
-      allBits.push(((w >> b) & 1) === 1);
-    }
-  }
+  const allBits = allWords.flatMap(wordToBits);
+  const innerArea = innerSize * innerSize;
+  const limit = Math.min(innerArea, allBits.length);
 
-  for (let r = 1; r < size - 1; r++) {
-    for (let c = 1; c < size - 1; c++) {
-      if (bitIdx < allBits.length) {
-        matrix[r][c] = allBits[bitIdx++];
-      }
-    }
+  for (let i = 0; i < limit; i++) {
+    const r = 1 + Math.floor(i / innerSize);
+    const c = 1 + (i % innerSize);
+    matrix[r][c] = allBits[i];
   }
 
   return {

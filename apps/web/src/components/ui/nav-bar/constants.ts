@@ -1,4 +1,5 @@
-import { NavbarSize } from "./types";
+import type { FloatingSizeConfig, NavbarSize } from "./types";
+export type { FloatingSizeConfig } from "./types";
 
 export const GOOEY_SIZES: Record<
   NavbarSize,
@@ -24,13 +25,6 @@ export const GOOEY_SIZES: Record<
     fontSize: "text-sm sm:text-base",
   },
 };
-
-export interface FloatingSizeConfig {
-  container: string;
-  button: string;
-  icon: string;
-  badge: string;
-}
 
 export const FLOATING_SIZES: Record<NavbarSize, FloatingSizeConfig> = {
   sm: {

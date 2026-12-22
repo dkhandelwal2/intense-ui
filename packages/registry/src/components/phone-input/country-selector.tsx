@@ -7,18 +7,7 @@ import { PhoneFlagIcon, WavingFlagOutlineIcon } from "@/assets/svg";
 import { cn } from "@/lib/utils";
 import { CountrySheet } from "./country-sheet";
 import { PHONE_INPUT_SIZE_STYLES } from "./constants";
-import type { CountryOption, PhoneInputSize } from "./types";
-
-interface CountrySelectorProps {
-  readonly countries: readonly CountryOption[];
-  readonly selected: CountryOption;
-  readonly onSelect: (country: CountryOption) => void;
-  readonly hideFlag?: boolean;
-  readonly isInvalid?: boolean;
-  readonly allowSelect?: boolean;
-  readonly disabled?: boolean;
-  readonly size?: PhoneInputSize;
-}
+import type { CountrySelectorProps } from "./types";
 
 export function CountrySelector({
   countries,

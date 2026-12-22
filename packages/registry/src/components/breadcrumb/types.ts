@@ -105,3 +105,11 @@ export interface DynamicBreadcrumbsProps
 }
 
 export type BreadcrumbsProps = DynamicBreadcrumbsProps;
+
+export interface BreadcrumbContextValue {
+  variant?: BreadcrumbVariant;
+  size?: BreadcrumbSize;
+  separator?: React.ReactNode;
+  separatorColor?: string;
+  activeColor?: string;
+}

@@ -1,14 +1,11 @@
-import type { MorphingChartItem } from "./types";
+import type {
+  ItemMorphFrame,
+  MorphPhase,
+  MorphingChartItem,
+  StageMetrics,
+} from "./types";
 
-export type MorphPhase =
-  | "chart"
-  | "to-list-collapse"
-  | "to-list-move"
-  | "list"
-  | "to-chart-collapse"
-  | "to-chart-move";
-
-export type SortOrder = "default" | "desc" | "asc";
+export type { ItemMorphFrame, MorphPhase, SortOrder, StageMetrics } from "./types";
 
 export const TOKEN_SIZE = 38;
 export const BAR_WIDTH = 46;
@@ -18,22 +15,6 @@ export const ROW_GAP = 8;
 export const MIN_BAR_HEIGHT = 68;
 export const MAX_BAR_HEIGHT = 212;
 export const STAGE_VIEWPORT_HEIGHT = 232;
-
-export interface ItemMorphFrame {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  borderRadius: number;
-  delay: number;
-}
-
-export interface StageMetrics {
-  chartCanvasWidth: number;
-  activeCanvasWidth: number;
-  activeCanvasHeight: number;
-  chartBaselineY: number;
-}
 
 export function computeStageMetrics(
   itemCount: number,

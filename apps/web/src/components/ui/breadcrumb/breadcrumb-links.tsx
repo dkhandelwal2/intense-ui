@@ -7,7 +7,9 @@ import { BreadcrumbLinkProps, BreadcrumbPageProps } from "./types";
 import { useBreadcrumbContext } from "./context";
 import { BREADCRUMB_LINK_SIZE_STYLES } from "./constants";
 
-const NextLink = Link as any;
+const NextLink = Link as unknown as React.ComponentType<
+  React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+>;
 
 export const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
   ({ asChild, className, children, href, icon, ...props }, ref) => {

@@ -7,7 +7,9 @@ import { MoreHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BreadcrumbDropdownProps, BreadcrumbDropdownItemProps } from "./types";
 
-const NextLink = Link as any;
+const NextLink = Link as unknown as React.ComponentType<
+  React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+>;
 
 export function BreadcrumbDropdownItem({
   href,

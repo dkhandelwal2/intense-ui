@@ -47,3 +47,65 @@ export interface MorphingChartProps {
   /** Additional root className */
   className?: string;
 }
+
+export type MorphPhase =
+  | "chart"
+  | "to-list-collapse"
+  | "to-list-move"
+  | "list"
+  | "to-chart-collapse"
+  | "to-chart-move";
+
+export type SortOrder = "default" | "desc" | "asc";
+
+export interface ItemMorphFrame {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  borderRadius: number;
+  delay: number;
+}
+
+export interface StageMetrics {
+  chartCanvasWidth: number;
+  activeCanvasWidth: number;
+  activeCanvasHeight: number;
+  chartBaselineY: number;
+}
+
+export interface MorphingChartHeaderProps {
+  activeView: MorphingChartView;
+  iconPlayTrigger: number;
+  onReplayIcon: () => void;
+  onToggleView: () => void;
+  switchToListLabel: string;
+  switchToChartLabel: string;
+  activeItem: MorphingChartItem | null;
+  activeItemIndex: number;
+  showFilters: boolean;
+  showFilterLabel: boolean;
+  filterLabel: string;
+  sortOrder: SortOrder;
+  onSortChange: (order: SortOrder) => void;
+  filterOpen: boolean;
+  onFilterOpenChange: React.Dispatch<React.SetStateAction<boolean>>;
+  sortDescLabel: string;
+  sortAscLabel: string;
+  resetFilterLabel: string;
+  shouldReduceMotion: boolean | null;
+}
+
+export interface MorphingChartItemNodeProps {
+  item: MorphingChartItem;
+  itemIndex: number;
+  frame: ItemMorphFrame;
+  phase: MorphPhase;
+  listIndex: number;
+  maxPercentage: number;
+  isHighlighted: boolean;
+  isDimmed: boolean;
+  onHover: (id: string | null) => void;
+  onSelect: (id: string) => void;
+  shouldReduceMotion: boolean | null;
+}

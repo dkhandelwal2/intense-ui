@@ -14,6 +14,17 @@ const CODE39_PATTERNS: Record<string, string> = {
   "$": "NWNWNWNNN", "/": "NWNWNNNWN", "+": "NWNNNWNWN", "%": "NNNWNWNWN",
 };
 
+function encodeCode39Char(ch: string): string {
+  const pattern = CODE39_PATTERNS[ch] || CODE39_PATTERNS["-"];
+  let encoded = "";
+  for (let j = 0; j < 9; j++) {
+    const isBar = j % 2 === 0;
+    const isWide = pattern[j] === "W";
+    encoded += (isBar ? "1" : "0").repeat(isWide ? 2 : 1);
+  }
+  return `${encoded}0`; // Inter-character gap space
+}
+
 /**
  * Encodes uppercase alphanumeric text into Code 39 binary bitstream
  */
@@ -27,14 +38,7 @@ export function encodeCode39(text: string): EncodedBarcode {
   let binary = "0000000000"; // 10-module left quiet zone
 
   for (let i = 0; i < fullText.length; i++) {
-    const pattern = CODE39_PATTERNS[fullText[i]] || CODE39_PATTERNS["-"];
-    for (let j = 0; j < 9; j++) {
-      const isBar = j % 2 === 0;
-      const isWide = pattern[j] === "W";
-      const bit = isBar ? "1" : "0";
-      binary += bit.repeat(isWide ? 2 : 1);
-    }
-    binary += "0"; // Inter-character gap space
+    binary += encodeCode39Char(fullText[i]);
   }
 
   binary += "000000000"; // Right quiet zone

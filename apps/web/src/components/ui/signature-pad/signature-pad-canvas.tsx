@@ -31,8 +31,8 @@ export function SignaturePadCanvas({
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    for (const stroke of strokes) {
-      if (stroke.points.length === 0) continue;
+    const drawStroke = (stroke: SignatureStroke) => {
+      if (stroke.points.length === 0) return;
       const resolvedColor = resolveInkColor(stroke.color, canvas);
       ctx.strokeStyle = resolvedColor;
       ctx.fillStyle = resolvedColor;
@@ -44,7 +44,7 @@ export function SignaturePadCanvas({
         ctx.beginPath();
         ctx.arc(stroke.points[0].x, stroke.points[0].y, stroke.width / 2, 0, Math.PI * 2);
         ctx.fill();
-        continue;
+        return;
       }
 
       ctx.beginPath();
@@ -59,7 +59,9 @@ export function SignaturePadCanvas({
       const last = stroke.points[stroke.points.length - 1];
       ctx.lineTo(last.x, last.y);
       ctx.stroke();
-    }
+    };
+
+    strokes.forEach(drawStroke);
 
     ctx.restore();
   }, [canvasRef, strokes]);

@@ -2,13 +2,7 @@
 
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { SpreadParticle } from "./types";
-
-interface EmojiSpreadLayerProps {
-  particles: readonly SpreadParticle[];
-  fontSizePx: number;
-  enable3D: boolean;
-}
+import type { EmojiSpreadLayerProps } from "./types";
 
 const CLIMB_EASE = [0.22, 1, 0.36, 1] as const;
 

@@ -70,3 +70,57 @@ export interface RevealCopyProps {
   /** Fired after the value is successfully copied to the clipboard. */
   onCopy?: (value: string) => void;
 }
+
+export interface SizeToken {
+  container: string;
+  text: string;
+  groupGap: string;
+  buttonSize: number;
+  buttonRadius: number;
+  buttonClass: string;
+  iconClass: string;
+  strokeWidth: number;
+}
+
+export interface AccentToken {
+  revealedBg: string;
+  revealedText: string;
+  revealedHover: string;
+  copiedBg: string;
+  copiedText: string;
+  ringStroke: string;
+  ringTrack: string;
+  swatch: string;
+}
+
+export interface RevealGroupItem {
+  group: RevealCopyGroup;
+  staggerDelay: number;
+}
+
+export interface RevealValueProps {
+  items: RevealGroupItem[];
+  isMasked: boolean;
+  reducedMotion: boolean;
+  textClassName: string;
+  groupGapClassName: string;
+}
+
+export interface UseRevealCopyOptions {
+  value: string;
+  revealDuration: number;
+  copiedDuration: number;
+  hideAfterCopy: boolean;
+  disabled: boolean;
+  labels: RevealCopyLabels;
+  onReveal?: () => void;
+  onHide?: () => void;
+  onCopy?: (value: string) => void;
+}
+
+export interface BuildRevealGroupsOptions {
+  visibleStart: number;
+  visibleEnd: number;
+  groupSize: number;
+  maskChar: string;
+}

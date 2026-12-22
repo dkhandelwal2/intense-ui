@@ -6,29 +6,7 @@ import { Check, X } from "lucide-react";
 import { InviteSpinnerIcon } from "@/assets/svg";
 import { cn } from "@/lib/utils";
 import { RoleSelector } from "./role-selector";
-import type { InviteSubmitStage, MemberRole } from "./types";
-
-interface InviteFormProps {
-  readonly inputRef: React.RefObject<HTMLInputElement | null>;
-  readonly email: string;
-  readonly onEmailChange: (value: string) => void;
-  readonly placeholder: string;
-  readonly sendLabel: string;
-  readonly sendingLabel: string;
-  readonly stage: InviteSubmitStage;
-  readonly vaporizeText: string;
-  readonly errorMsg: string | null;
-  readonly roles: readonly MemberRole[];
-  readonly selectedRole: MemberRole;
-  readonly onSelectRole: (role: MemberRole) => void;
-  readonly isAdmin: boolean;
-  readonly isBusy: boolean;
-  readonly isSuccess: boolean;
-  readonly canSubmit: boolean;
-  readonly disabled: boolean;
-  readonly onCancel: () => void;
-  readonly onSubmit: (e: React.FormEvent) => void;
-}
+import type { InviteFormProps } from "./types";
 
 export function InviteForm({
   inputRef,

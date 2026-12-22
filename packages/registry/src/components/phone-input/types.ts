@@ -1,3 +1,4 @@
+import type React from "react";
 import type { FlagCountryCode } from "@/assets/svg";
 
 export type PhoneInputSize = "sm" | "md" | "lg";
@@ -49,4 +50,97 @@ export interface PhoneInputProps {
   readonly size?: PhoneInputSize;
   /** Additional Tailwind CSS classes applied to the outer capsule. */
   readonly className?: string;
+}
+
+export interface PhoneInputSizeTokens {
+  readonly wrapper: string;
+  readonly capsule: string;
+  readonly text: string;
+  readonly selectorButton: string;
+  readonly flagBox: string;
+  readonly flagSvg: string;
+  readonly outlineIcon: string;
+  readonly chevron: string;
+  readonly statusBox: string;
+  readonly alertIcon: string;
+  readonly checkIcon: string;
+  readonly feedbackWrap: string;
+  readonly feedbackText: string;
+}
+
+export type CountryTuple = readonly [
+  code: FlagCountryCode,
+  name: string,
+  dialCode: string,
+  groups?: readonly number[],
+  maxDigits?: number,
+  useParens?: boolean,
+];
+
+export interface CountryOptionRowProps {
+  readonly country: CountryOption;
+  readonly isActive: boolean;
+  readonly isHighlighted: boolean;
+  readonly highlightRegex: RegExp | null;
+  readonly onHover: (code: string) => void;
+  readonly onSelect: (country: CountryOption) => void;
+  readonly registerRef: (code: string, el: HTMLButtonElement | null) => void;
+}
+
+export interface CountryGroup {
+  readonly letter: string;
+  readonly items: CountryOption[];
+}
+
+export interface CountryListProps {
+  readonly listRef: React.RefObject<HTMLDivElement | null>;
+  readonly grouped: readonly CountryGroup[];
+  readonly selectedCode: string;
+  readonly hoveredCode: string | null;
+  readonly query: string;
+  readonly onHover: (code: string) => void;
+  readonly onMouseLeave: () => void;
+  readonly onSelect: (country: CountryOption) => void;
+  readonly registerRef: (code: string, el: HTMLButtonElement | null) => void;
+}
+
+export interface CountrySelectorProps {
+  readonly countries: readonly CountryOption[];
+  readonly selected: CountryOption;
+  readonly onSelect: (country: CountryOption) => void;
+  readonly hideFlag?: boolean;
+  readonly isInvalid?: boolean;
+  readonly allowSelect?: boolean;
+  readonly disabled?: boolean;
+  readonly size?: PhoneInputSize;
+}
+
+export interface VisualViewportRect {
+  readonly height: number;
+  readonly offsetTop: number;
+}
+
+export interface CountrySheetProps {
+  readonly open: boolean;
+  readonly countries: readonly CountryOption[];
+  readonly selectedCode: string;
+  readonly hideFlag: boolean;
+  readonly shouldReduceMotion: boolean;
+  readonly wrapRef: React.RefObject<HTMLDivElement | null>;
+  readonly onClose: () => void;
+  readonly onSelect: (country: CountryOption) => void;
+}
+
+export interface CountrySheetContentProps extends Omit<CountrySheetProps, "open"> {
+  readonly openSession: number;
+}
+
+export interface UsePhoneInputOptions {
+  readonly defaultCountry: string;
+  readonly defaultValue: string;
+  readonly countries: readonly CountryOption[];
+  readonly autoFocus: boolean;
+  readonly blurOnValid: boolean;
+  readonly disabled: boolean;
+  readonly onChange?: (result: PhoneInputChangeResult) => void;
 }

@@ -3,24 +3,10 @@
 import React, { useMemo, useState, useRef } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BarcodeDotStyle, BarcodeFormat } from "./types";
+import type { BarcodeSVGProps } from "./types";
 import { encodeBarcode, binaryToSvgPath } from "./encoders";
 
-export interface BarcodeSVGProps extends React.HTMLAttributes<HTMLDivElement> {
-  value: string;
-  format?: BarcodeFormat;
-  barWidth?: number;
-  height?: number;
-  size?: number;
-  color?: string;
-  textColor?: string;
-  background?: string;
-  showText?: boolean;
-  copyable?: boolean;
-  downloadable?: boolean;
-  dotStyle?: BarcodeDotStyle;
-  centerIcon?: React.ReactNode;
-}
+export type { BarcodeSVGProps } from "./types";
 
 export function BarcodeSVG({
   value,
@@ -56,26 +42,26 @@ export function BarcodeSVG({
       const centerCoord = (n - 1) / 2;
       let path = "";
 
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          if (matrix[r][c]) {
-            if (clearRadius > 0 && Math.abs(r - centerCoord) <= clearRadius && Math.abs(c - centerCoord) <= clearRadius) {
-              continue;
-            }
-            const x = pad + c * m;
-            const y = pad + r * m;
-            if (dotStyle === "dots") {
-              const cx = x + m / 2;
-              const cy = y + m / 2;
-              const rad = m * 0.42;
-              path += `M${cx},${cy} m-${rad},0 a${rad},${rad} 0 1,0 ${rad * 2},0 a${rad},${rad} 0 1,0 -${rad * 2},0 `;
-            } else if (dotStyle === "rounded") {
-              const rad = m * 0.3;
-              path += `M${x + rad},${y} h${m - rad * 2} q${rad},0 ${rad},${rad} v${m - rad * 2} q0,${rad} -${rad},${rad} h-${m - rad * 2} q-${rad},0 -${rad},-${rad} v-${m - rad * 2} q0,-${rad} ${rad},-${rad}Z `;
-            } else {
-              path += `M${x},${y}h${m}v${m}h-${m}Z `;
-            }
-          }
+      const total = n * n;
+      for (let idx = 0; idx < total; idx++) {
+        const r = Math.floor(idx / n);
+        const c = idx % n;
+        if (!matrix[r][c]) continue;
+        if (clearRadius > 0 && Math.abs(r - centerCoord) <= clearRadius && Math.abs(c - centerCoord) <= clearRadius) {
+          continue;
+        }
+        const x = pad + c * m;
+        const y = pad + r * m;
+        if (dotStyle === "dots") {
+          const cx = x + m / 2;
+          const cy = y + m / 2;
+          const rad = m * 0.42;
+          path += `M${cx},${cy} m-${rad},0 a${rad},${rad} 0 1,0 ${rad * 2},0 a${rad},${rad} 0 1,0 -${rad * 2},0 `;
+        } else if (dotStyle === "rounded") {
+          const rad = m * 0.3;
+          path += `M${x + rad},${y} h${m - rad * 2} q${rad},0 ${rad},${rad} v${m - rad * 2} q0,${rad} -${rad},${rad} h-${m - rad * 2} q-${rad},0 -${rad},-${rad} v-${m - rad * 2} q0,-${rad} ${rad},-${rad}Z `;
+        } else {
+          path += `M${x},${y}h${m}v${m}h-${m}Z `;
         }
       }
       const bSize = Math.round(dim * 0.185);
@@ -168,17 +154,26 @@ export function BarcodeSVG({
                     </div>
                   </foreignObject>
                 ) : (
-                  React.cloneElement(centerIcon as React.ReactElement<any>, {
-                    width: badgeDim.size,
-                    height: badgeDim.size,
-                    size: badgeDim.size,
-                    className: ((centerIcon as React.ReactElement<any>).props?.className || "").replace(/\b([wh]|size)-\S+/g, "").trim(),
-                    style: {
-                      ...((centerIcon as React.ReactElement<any>).props?.style || {}),
+                  (() => {
+                    const iconEl = centerIcon as React.ReactElement<{
+                      width?: number | string;
+                      height?: number | string;
+                      size?: number | string;
+                      className?: string;
+                      style?: React.CSSProperties;
+                    }>;
+                    return React.cloneElement(iconEl, {
                       width: badgeDim.size,
                       height: badgeDim.size,
-                    },
-                  })
+                      size: badgeDim.size,
+                      className: (iconEl.props?.className || "").replace(/\b([wh]|size)-\S+/g, "").trim(),
+                      style: {
+                        ...(iconEl.props?.style || {}),
+                        width: badgeDim.size,
+                        height: badgeDim.size,
+                      },
+                    });
+                  })()
                 )
               ) : (
                 <foreignObject width={badgeDim.size} height={badgeDim.size}>

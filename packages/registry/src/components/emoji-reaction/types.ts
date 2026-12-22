@@ -1,3 +1,5 @@
+import type React from "react";
+
 export type EmojiReactionSize = "sm" | "md" | "lg" | "xl";
 
 export type EmojiReactionVariant = "trigger" | "bar";
@@ -62,4 +64,25 @@ export interface EmojiReactionProps {
   onReact?: (emoji: string, counts: Record<string, number>) => void;
   /** Additional CSS classes for the root container. */
   className?: string;
+}
+
+export interface EmojiBundlePopoverProps {
+  bundle: readonly EmojiItem[];
+  onSelect: (emoji: string, event: React.MouseEvent<HTMLButtonElement>) => void;
+  onClose: () => void;
+}
+
+export interface EmojiSpreadLayerProps {
+  particles: readonly SpreadParticle[];
+  fontSizePx: number;
+  enable3D: boolean;
+}
+
+export interface UseEmojiParticlesOptions {
+  barRef: React.RefObject<HTMLDivElement | null>;
+  plusBtnRef: React.RefObject<HTMLButtonElement | null>;
+  spreadCount: number;
+  spreadDistance: number;
+  spreadHeight: number;
+  enable3D: boolean;
 }

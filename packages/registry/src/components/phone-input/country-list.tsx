@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { PhoneFlagIcon } from "@/assets/svg";
 import { cn } from "@/lib/utils";
-import type { CountryOption } from "./types";
+import type { CountryListProps, CountryOptionRowProps } from "./types";
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -28,16 +28,6 @@ function highlightMatch(text: string, regex: RegExp | null): React.ReactNode {
       <React.Fragment key={`${part}-${index}`}>{part}</React.Fragment>
     )
   );
-}
-
-interface CountryOptionRowProps {
-  readonly country: CountryOption;
-  readonly isActive: boolean;
-  readonly isHighlighted: boolean;
-  readonly highlightRegex: RegExp | null;
-  readonly onHover: (code: string) => void;
-  readonly onSelect: (country: CountryOption) => void;
-  readonly registerRef: (code: string, el: HTMLButtonElement | null) => void;
 }
 
 const CountryOptionRow = memo(function CountryOptionRow({
@@ -105,22 +95,7 @@ const CountryOptionRow = memo(function CountryOptionRow({
   );
 });
 
-export interface CountryGroup {
-  readonly letter: string;
-  readonly items: CountryOption[];
-}
-
-interface CountryListProps {
-  readonly listRef: React.RefObject<HTMLDivElement | null>;
-  readonly grouped: readonly CountryGroup[];
-  readonly selectedCode: string;
-  readonly hoveredCode: string | null;
-  readonly query: string;
-  readonly onHover: (code: string) => void;
-  readonly onMouseLeave: () => void;
-  readonly onSelect: (country: CountryOption) => void;
-  readonly registerRef: (code: string, el: HTMLButtonElement | null) => void;
-}
+export type { CountryGroup } from "./types";
 
 export function CountryList({
   listRef,

@@ -1,4 +1,5 @@
-import type { RevealCopyAccent, RevealCopySize } from "./types";
+import type { AccentToken, RevealCopyAccent, RevealCopySize, SizeToken } from "./types";
+export type { AccentToken, SizeToken } from "./types";
 
 export const DEFAULT_REVEAL_VALUE = "4485 1996 2057 7516";
 export const DEFAULT_VISIBLE_START = 4;
@@ -20,17 +21,6 @@ export const BUTTON_SPRING = {
   stiffness: 420,
   damping: 28,
 } as const;
-
-export interface SizeToken {
-  container: string;
-  text: string;
-  groupGap: string;
-  buttonSize: number;
-  buttonRadius: number;
-  buttonClass: string;
-  iconClass: string;
-  strokeWidth: number;
-}
 
 export const SIZE_TOKENS: Record<RevealCopySize, SizeToken> = {
   sm: {
@@ -64,17 +54,6 @@ export const SIZE_TOKENS: Record<RevealCopySize, SizeToken> = {
     strokeWidth: 2.25,
   },
 };
-
-export interface AccentToken {
-  revealedBg: string;
-  revealedText: string;
-  revealedHover: string;
-  copiedBg: string;
-  copiedText: string;
-  ringStroke: string;
-  ringTrack: string;
-  swatch: string;
-}
 
 export const ACCENT_TOKENS: Record<RevealCopyAccent, AccentToken> = {
   emerald: {

@@ -3,20 +3,7 @@
 import React from "react";
 import { Mic, MicOff, Pause, Play, Video, VideoOff } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { RecorderStatus } from "./types";
-
-interface RecorderControlsProps {
-  status: RecorderStatus;
-  isMuted: boolean;
-  isCameraOn: boolean;
-  showCamera?: boolean;
-  buttonSizeClass: string;
-  onStopOrStart: () => void;
-  onPauseOrResume: () => void;
-  onToggleMute: () => void;
-  onToggleCamera: () => void;
-  className?: string;
-}
+import type { RecorderControlsProps } from "./types";
 
 export function RecorderControls({
   status,

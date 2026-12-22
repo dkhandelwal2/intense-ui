@@ -3,13 +3,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import type { GithubActivityCurtainProps } from "./types";
 
-export interface GithubActivityCurtainProps {
-  activeKey: string;
-  children: React.ReactNode;
-  curtainColor?: string;
-  className?: string;
-}
+export type { GithubActivityCurtainProps } from "./types";
 
 /**
  * GithubActivityCurtain: Smooth animated container for view transitions.
