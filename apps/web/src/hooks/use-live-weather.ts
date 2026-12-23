@@ -25,6 +25,27 @@ const DEFAULT_WEATHER_STATE: WeatherState = {
   status: "idle",
 };
 
+const cityLookupCache = new Map<string, Promise<string>>();
+
+async function resolveCityName(latitude: number, longitude: number): Promise<string> {
+  const key = `${latitude.toFixed(2)},${longitude.toFixed(2)}`;
+  const cached = cityLookupCache.get(key);
+  if (cached) return cached;
+
+  const lookup = fetch(
+    `/api/reverse-geocode?latitude=${encodeURIComponent(String(latitude))}&longitude=${encodeURIComponent(String(longitude))}`
+  )
+    .then(async (res) => {
+      if (!res.ok) return "";
+      const data = (await res.json()) as { city?: string | null };
+      return data.city || "";
+    })
+    .catch(() => "");
+
+  cityLookupCache.set(key, lookup);
+  return lookup;
+}
+
 export function getWeatherDescription(code: number | null): string {
   if (code === null) return "Mild";
   if (code === 0) return "Clear";
@@ -52,16 +73,7 @@ export function useLiveWeather() {
           const res = await fetch(forecastUrl);
           const data = await res.json();
 
-          let resolvedCity = "";
-          try {
-            const geocodeUrl = `${EXTERNAL_LINKS.WEATHER.REVERSE_GEOCODE_API}?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`;
-            const geoRes = await fetch(geocodeUrl);
-            const geoData = await geoRes.json();
-            resolvedCity =
-              geoData.city || geoData.locality || geoData.principalSubdivision || "";
-          } catch {
-            // Geocoding fallback to timezone
-          }
+          let resolvedCity = await resolveCityName(latitude, longitude);
 
           if (!resolvedCity) {
             const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
