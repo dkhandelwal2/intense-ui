@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
+  AccordionChat,
 } from "../../src/components/accordion";
 
 describe("Accordion Component", () => {
@@ -56,5 +57,63 @@ describe("Accordion Component", () => {
     await waitFor(() => {
       expect(screen.queryByText("Content 1")).not.toBeInTheDocument();
     });
+  });
+});
+
+describe("AccordionChat Component", () => {
+  const sampleItems = [
+    { id: "q1", question: "Is it free?", answer: "Yes, completely open source." },
+    { id: "q2", question: "Is it accessible?", answer: "Yes, full keyboard navigation." },
+  ];
+
+  it("renders collapsed by default and toggles answers on click", async () => {
+    render(<AccordionChat items={sampleItems} />);
+
+    const q1 = screen.getByRole("button", { name: "Is it free?" });
+    const q2 = screen.getByRole("button", { name: "Is it accessible?" });
+    expect(q1).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("Yes, completely open source.")).not.toBeInTheDocument();
+
+    fireEvent.click(q1);
+    expect(q1).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Yes, completely open source.")).toBeInTheDocument();
+
+    // Single-open: opening q2 closes q1
+    fireEvent.click(q2);
+    expect(q2).toHaveAttribute("aria-expanded", "true");
+    expect(q1).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => {
+      expect(screen.queryByText("Yes, completely open source.")).not.toBeInTheDocument();
+    });
+  });
+
+  it("supports ArrowDown, ArrowUp, Home, and End keyboard navigation", () => {
+    render(<AccordionChat items={sampleItems} />);
+
+    const q1 = screen.getByRole("button", { name: "Is it free?" });
+    const q2 = screen.getByRole("button", { name: "Is it accessible?" });
+
+    q1.focus();
+    fireEvent.keyDown(q1, { key: "ArrowDown" });
+    expect(q2).toHaveFocus();
+
+    fireEvent.keyDown(q2, { key: "ArrowDown" });
+    expect(q1).toHaveFocus();
+
+    fireEvent.keyDown(q1, { key: "End" });
+    expect(q2).toHaveFocus();
+
+    fireEvent.keyDown(q2, { key: "Home" });
+    expect(q1).toHaveFocus();
+  });
+
+  it("hides avatar when avatar={null} is passed and respects custom accentColor", () => {
+    const { container } = render(
+      <AccordionChat items={sampleItems} defaultValue="q1" avatar={null} accentColor="#10b981" />
+    );
+
+    const root = container.querySelector('[data-slot="accordion-chat"]');
+    expect(root).toHaveStyle({ "--chat-accent": "#10b981" });
+    expect(container.querySelector('[data-slot="accordion-chat-answer"] span[aria-hidden="true"]')).toBeNull();
   });
 });

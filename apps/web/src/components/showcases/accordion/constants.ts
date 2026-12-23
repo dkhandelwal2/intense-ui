@@ -2,6 +2,34 @@ import { AccordionExampleItem } from "./types";
 
 export const ACCORDION_EXAMPLES: AccordionExampleItem[] = [
   {
+    id: "chat",
+    label: "Chat Style",
+    description: "Conversational FAQ accordion with left-aligned question bubbles and spring-animated right-aligned answer bubbles.",
+    code: `import { AccordionChat } from "@/components/ui/accordion";
+
+const FAQ_ITEMS = [
+  {
+    id: "accessible",
+    question: "Is it accessible?",
+    answer: "Yes. It supports keyboard arrow navigation, ARIA roles, and reduced motion.",
+  },
+  {
+    id: "styled",
+    question: "Is it styled?",
+    answer: "Yes. It adapts seamlessly to light and dark modes with customizable accent colors.",
+  },
+  {
+    id: "animated",
+    question: "Is it animated?",
+    answer: "Yes. Answers spring in smoothly from the bottom-right while sibling bubbles glide into place.",
+  },
+];
+
+export default function ChatAccordion() {
+  return <AccordionChat items={FAQ_ITEMS} defaultValue="accessible" />;
+}`,
+  },
+  {
     id: "basic",
     label: "Basic",
     description:
@@ -492,6 +520,63 @@ export default function ExpandedDefaultAccordion() {
     </Accordion>
   );
 }`,
+  },
+];
+
+export const ACCORDION_CHAT_API_REFERENCE = [
+  {
+    prop: "items",
+    type: "readonly AccordionChatItem[]",
+    defaultValue: "-",
+    description: "Array of { id, question, answer } items rendered as chat bubbles.",
+  },
+  {
+    prop: "value",
+    type: "string | null",
+    defaultValue: "-",
+    description: "Controlled ID of the currently expanded chat answer.",
+  },
+  {
+    prop: "defaultValue",
+    type: "string | null",
+    defaultValue: "null",
+    description: "Initial expanded item ID when uncontrolled.",
+  },
+  {
+    prop: "onValueChange",
+    type: "(value: string | null) => void",
+    defaultValue: "-",
+    description: "Callback fired when an item is opened or closed.",
+  },
+  {
+    prop: "accentColor",
+    type: "string",
+    defaultValue: '"var(--theme-primary, #ec4899)"',
+    description: "Background color of the right-aligned answer bubble and default avatar tint. Can also be overridden per item.",
+  },
+  {
+    prop: "answerTextColor",
+    type: "string",
+    defaultValue: '"#ffffff"',
+    description: "Text color of the right-aligned answer bubble. Can also be overridden per item.",
+  },
+  {
+    prop: "avatar",
+    type: "React.ReactNode",
+    defaultValue: "<Sparkles />",
+    description: "Avatar rendered beside the answer bubble. Pass null to hide. Can also be overridden per item.",
+  },
+  {
+    prop: "avatarBgColor",
+    type: "string",
+    defaultValue: "-",
+    description: "Optional background color override for the circular avatar container.",
+  },
+  {
+    prop: "avatarColor",
+    type: "string",
+    defaultValue: "accentColor",
+    description: "Optional icon/foreground color override inside the avatar container.",
   },
 ];
 

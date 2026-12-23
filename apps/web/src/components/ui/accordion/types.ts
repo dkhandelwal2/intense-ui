@@ -57,3 +57,25 @@ export interface AccordionContentProps {
   disabled?: boolean;
   contentColor?: string;
 }
+
+export interface AccordionChatItem {
+  id: string;
+  question: React.ReactNode;
+  answer: React.ReactNode;
+  accentColor?: string;
+  answerTextColor?: string;
+  avatar?: React.ReactNode;
+}
+
+export interface AccordionChatProps
+  extends Omit<React.ComponentPropsWithoutRef<"div">, "defaultValue"> {
+  items: readonly AccordionChatItem[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (value: string | null) => void;
+  accentColor?: string;
+  answerTextColor?: string;
+  avatar?: React.ReactNode;
+  avatarBgColor?: string;
+  avatarColor?: string;
+}

@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   AccordionContent,
+  AccordionChat,
 } from "@/components/ui/accordion";
 import { RTL_ITEMS, DEFAULT_ITEMS } from "../constants";
 import { CustomProps } from "../types";
@@ -20,6 +21,19 @@ export function AccordionVariantRenderer({
   id,
   customProps = {},
 }: AccordionVariantRendererProps) {
+  if (id === "chat") {
+    return (
+      <AccordionChat
+        defaultValue="item-1"
+        items={DEFAULT_ITEMS.map((item) => ({
+          id: item.value,
+          question: item.trigger,
+          answer: item.content,
+        }))}
+      />
+    );
+  }
+
   const isRtl = id === "rtl";
   const items = isRtl ? RTL_ITEMS : DEFAULT_ITEMS;
 

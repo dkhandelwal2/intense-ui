@@ -15,6 +15,11 @@
       "registryDependencies": [],
       "files": [
         {
+          "path": "packages/registry/src/components/accordion/accordion-chat.tsx",
+          "type": "registry:file",
+          "target": "components/ui/accordion/accordion-chat.tsx"
+        },
+        {
           "path": "packages/registry/src/components/accordion/accordion-content.tsx",
           "type": "registry:file",
           "target": "components/ui/accordion/accordion-content.tsx"

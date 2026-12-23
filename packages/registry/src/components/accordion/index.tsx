@@ -61,7 +61,7 @@ export function Accordion({
 
   return (
     <AccordionContext.Provider value={{ activeValues, toggleItem, type }}>
-      <div className={cn("w-full space-y-2", className)}>{children}</div>
+      <div className={cn("w-full space-y-2 max-w-[740px] mx-auto", className)}>{children}</div>
     </AccordionContext.Provider>
   );
 }
@@ -69,4 +69,5 @@ export function Accordion({
 export { AccordionItem } from "./accordion-item";
 export { AccordionTrigger } from "./accordion-trigger";
 export { AccordionContent } from "./accordion-content";
+export { AccordionChat } from "./accordion-chat";
 export * from "./types";

@@ -11,6 +11,7 @@ import {
   MousePointerClick,
   FolderOpen,
   SlidersHorizontal,
+  MessageSquareText,
   LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,7 @@ export const AccordionEmojis = {
   "with-onclick": "⚡",
   "expanded-default": "📖",
   customization: "🎨",
+  chat: "💬",
 } as const;
 
 export type AccordionExampleId = keyof typeof AccordionEmojis;
@@ -43,6 +45,7 @@ export const AccordionLucideIcons: Record<AccordionExampleId, LucideIcon> = {
   "with-onclick": MousePointerClick,
   "expanded-default": FolderOpen,
   customization: SlidersHorizontal,
+  chat: MessageSquareText,
 };
 
 export interface EmojiIconProps {
@@ -102,5 +105,8 @@ export const AccordionIcons = {
   ),
   customization: (props?: { className?: string }) => (
     <EmojiIcon emoji={AccordionEmojis.customization} {...props} />
+  ),
+  chat: (props?: { className?: string }) => (
+    <EmojiIcon emoji={AccordionEmojis.chat} {...props} />
   ),
 };

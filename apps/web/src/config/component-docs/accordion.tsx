@@ -8,6 +8,7 @@ import {
   ACCORDION_ITEM_API_REFERENCE,
   ACCORDION_TRIGGER_API_REFERENCE,
   ACCORDION_CONTENT_API_REFERENCE,
+  ACCORDION_CHAT_API_REFERENCE,
 } from "@/components/showcases/accordion/constants";
 import { AccordionIcons } from "@/components/showcases/accordion/_components/accordion-icons";
 
@@ -61,6 +62,10 @@ export const accordionDoc: ComponentDocData = {
     {
       title: "AccordionContent",
       props: ACCORDION_CONTENT_API_REFERENCE,
+    },
+    {
+      title: "AccordionChat",
+      props: ACCORDION_CHAT_API_REFERENCE,
     },
   ],
 };
