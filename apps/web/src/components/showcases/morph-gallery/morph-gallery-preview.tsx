@@ -31,7 +31,7 @@ export function MorphGalleryPreview({
   }
 
   return (
-    <div className="flex w-full items-center justify-center p-2">
+    <div className="flex w-full items-center justify-center">
       <MorphGallery
         key={customProps.defaultLayout}
         maxItems={customProps.itemCount}

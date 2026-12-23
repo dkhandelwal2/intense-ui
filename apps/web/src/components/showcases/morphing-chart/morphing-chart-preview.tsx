@@ -18,7 +18,7 @@ export function MorphingChartPreview({
   if (!isCustomizing && activeTocId) {
     if (activeTocId === "list-view") {
       return (
-        <div className="flex w-full items-center justify-center p-4">
+        <div className="flex w-full items-center justify-center">
           <MorphingChart defaultView="list" />
         </div>
       );
@@ -26,7 +26,7 @@ export function MorphingChartPreview({
   }
 
   return (
-    <div className="flex w-full items-center justify-center p-4">
+    <div className="flex w-full items-center justify-center">
       <MorphingChart
         key={customProps.defaultView}
         defaultView={customProps.defaultView}

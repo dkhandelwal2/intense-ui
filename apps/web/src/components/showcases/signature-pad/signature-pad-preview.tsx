@@ -31,7 +31,7 @@ export function SignaturePadPreview({
   const isInitiallyExpanded = activeTocId === "expanded";
 
   return (
-    <div className={cn("w-full flex flex-col items-center justify-center p-4 gap-4", className)}>
+    <div className={cn("w-full flex flex-col items-center justify-center gap-4", className)}>
       <SignaturePad
         key={`sig-pad-${activeTocId}`}
         width={customProps.width}

@@ -24,7 +24,7 @@ export function TimerPreview({
   if (isCustomizing) {
     if (customProps.variant === "split") {
       return (
-        <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full flex flex-col items-center justify-center gap-4">
           <TimerSplit
             key={`split-${customProps.intent}-${customProps.accentColor}-${customProps.ringColor}-${customProps.stripeColor}-${customProps.initialSeconds}`}
             initialSeconds={customProps.initialSeconds}
@@ -44,7 +44,7 @@ export function TimerPreview({
 
     if (customProps.variant === "stopwatch") {
       return (
-        <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full flex flex-col items-center justify-center gap-4">
           <TimerStopwatch
             key={`stopwatch-${customProps.showLaps}-${customProps.initialCentiseconds}`}
             initialCentiseconds={customProps.initialCentiseconds}
@@ -60,7 +60,7 @@ export function TimerPreview({
 
     if (customProps.variant === "island") {
       return (
-        <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full flex flex-col items-center justify-center gap-4">
           <TimerIsland
             key={`island-${customProps.intent}-${customProps.accentColor}-${customProps.stripeColor}-${customProps.initialSeconds}`}
             initialSeconds={customProps.initialSeconds}
@@ -80,7 +80,7 @@ export function TimerPreview({
 
     if (customProps.variant === "expandable") {
       return (
-        <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full flex flex-col items-center justify-center gap-4">
           <TimerExpandable
             key={`expandable-${customProps.intent}-${customProps.accentColor}-${customProps.stripeColor}-${customProps.stripeOrigin}-${customProps.initialSeconds}-${customProps.showPresets}`}
             initialSeconds={customProps.initialSeconds}
@@ -102,7 +102,7 @@ export function TimerPreview({
     }
 
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+      <div className="w-full flex flex-col items-center justify-center gap-4">
         <TimerPerimeter
           key={`perimeter-${customProps.intent}-${customProps.accentColor}-${customProps.stripeColor}-${customProps.stripeOrigin}-${customProps.initialSeconds}-${customProps.showPresets}`}
           initialSeconds={customProps.initialSeconds}
@@ -125,7 +125,7 @@ export function TimerPreview({
 
   if (activeTocId === "split-dial") {
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+      <div className="w-full flex flex-col items-center justify-center gap-4">
         <TimerSplit
           initialSeconds={1200}
           intent="cyan"
@@ -141,7 +141,7 @@ export function TimerPreview({
 
   if (activeTocId === "stopwatch-laps") {
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+      <div className="w-full flex flex-col items-center justify-center gap-4">
         <TimerStopwatch initialCentiseconds={0} label="Stopwatch" showLaps />
         <span className="text-xs font-mono text-muted-foreground text-center">
           Centisecond stopwatch with animated horizontal lap carousel and pause/lap controls
@@ -152,7 +152,7 @@ export function TimerPreview({
 
   if (activeTocId === "dynamic-island") {
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-6 p-8">
+      <div className="w-full flex flex-col items-center justify-center gap-6">
         <div className="flex flex-wrap items-center justify-center gap-4">
           <TimerIsland initialSeconds={300} intent="amber" allowCustomTime />
           <TimerIsland initialSeconds={600} intent="cyan" allowCustomTime />
@@ -169,7 +169,7 @@ export function TimerPreview({
 
   if (activeTocId === "expandable-island") {
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+      <div className="w-full flex flex-col items-center justify-center gap-4">
         <TimerExpandable
           initialSeconds={792}
           intent="amber"
@@ -186,7 +186,7 @@ export function TimerPreview({
 
   // Default Perimeter Timer (Dynamic Alarm Completion, Top-Center Clockwise Stripe)
   return (
-    <div className="w-full flex flex-col items-center justify-center gap-4 p-8">
+    <div className="w-full flex flex-col items-center justify-center gap-4">
       <TimerPerimeter
         initialSeconds={900}
         intent="amber"

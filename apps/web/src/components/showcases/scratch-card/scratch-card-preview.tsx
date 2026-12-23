@@ -79,7 +79,7 @@ export function ScratchCardPreview({
   const reward = VARIANT_CONTENT[activeVariant];
 
   return (
-    <div className={cn("w-full flex items-center justify-center p-4", className)}>
+    <div className={cn("w-full flex items-center justify-center", className)}>
       <ScratchCard
         key={`scratch-${activeTocId}-${activeVariant}-${activeFoil}-${customProps.width}-${customProps.height}-${customProps.brushSize}-${customProps.finishPercent}`}
         variant={activeVariant}

@@ -76,7 +76,7 @@ export function NavbarVariantRenderer({
   switch (id) {
     case "gooey":
       return (
-        <PreviewCanvas className="flex-col gap-3 py-6">
+        <PreviewCanvas className="flex-col gap-3">
           <NavbarGooey items={GOOEY_ITEMS} />
           <span className="text-[11px] text-zinc-400 dark:text-zinc-500 font-mono text-center">
             Click any segment to detach it into the fluid active pill
@@ -86,7 +86,7 @@ export function NavbarVariantRenderer({
 
     case "with-icon":
       return (
-        <PreviewCanvas className="flex-col gap-3 py-6">
+        <PreviewCanvas className="flex-col gap-3">
           <NavbarGooey
             items={WITH_ICON_ITEMS}
             activeColor="var(--theme-primary)"
@@ -99,7 +99,7 @@ export function NavbarVariantRenderer({
 
     case "floating":
       return (
-        <PreviewCanvas className="flex-col gap-3 py-6">
+        <PreviewCanvas className="flex-col gap-3">
           <NavbarFloating
             items={FLOATING_ITEMS}
             size={customProps?.size || "md"}

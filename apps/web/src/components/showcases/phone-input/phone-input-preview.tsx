@@ -18,8 +18,8 @@ export function PhoneInputPreview({
     <div
       className={
         isCustomizing
-          ? "flex w-full items-center justify-center px-3 py-6"
-          : "flex w-full items-center justify-center px-4 py-8"
+          ? "flex w-full items-center justify-center"
+          : "flex w-full items-center justify-center"
       }
     >
       <PhoneInput

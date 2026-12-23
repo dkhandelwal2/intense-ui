@@ -28,7 +28,7 @@ export function SliderPreview({
 
   if (isCustomizing) {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4">
         {customProps.isRange ? (
           <div className="w-full space-y-4">
             <div className="flex justify-between text-xs font-mono text-muted-foreground"><span>Range: {customRange[0]} - {customRange[1]}</span></div>
@@ -44,7 +44,7 @@ export function SliderPreview({
 
   if (activeTocId === "step") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full flex justify-between text-xs font-mono">
           <span className="text-muted-foreground">Step Snap Progress</span>
           <span className="font-bold text-[var(--theme-primary)]">{stepVal}%</span>
@@ -57,7 +57,7 @@ export function SliderPreview({
 
   if (activeTocId === "multi") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full flex justify-between text-xs font-mono">
           <span className="text-muted-foreground">Multi-Point Checkpoints</span>
           <span className="font-mono text-xs font-bold text-[var(--theme-primary)]">{multiVal.join(" • ")}</span>
@@ -70,7 +70,7 @@ export function SliderPreview({
 
   if (activeTocId === "zoom") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full flex justify-between text-xs font-mono"><span className="text-muted-foreground">Canvas Zoom: 100% to 500%</span><span className="font-bold text-[var(--theme-primary)]">{zoomVal}%</span></div>
         <Slider value={zoomVal} min={100} max={500} onChange={setZoomVal} zoomEffect tooltip />
         <span className="text-xs font-mono text-muted-foreground text-center">Configurable numerical boundaries with fine-grained step resolution for canvas zoom</span>
@@ -80,7 +80,7 @@ export function SliderPreview({
 
   if (activeTocId === "range") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full flex justify-between text-xs font-mono"><span className="text-muted-foreground">Price Filter:</span><span className="font-bold text-[var(--theme-primary)]">${rangeVal[0]} - ${rangeVal[1]}</span></div>
         <RangeSlider value={rangeVal} min={0} max={100} onChange={setRangeVal} tooltip />
         <span className="text-xs font-mono text-muted-foreground text-center">Dual-thumb interactive range selector with independent low and high bounds</span>
@@ -90,7 +90,7 @@ export function SliderPreview({
 
   if (activeTocId === "with-icons") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <Slider value={iconsVal} onChange={setIconsVal} leftIcon={<Volume1 className="w-4 h-4" />} rightIcon={<Volume2 className="w-4 h-4" />} />
         <span className="text-xs font-mono text-muted-foreground text-center">Interactive edge icons for instant one-click min and max boundary snaps</span>
       </div>
@@ -99,7 +99,7 @@ export function SliderPreview({
 
   if (activeTocId === "thumb-icon") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <Slider value={thumbIconVal} onChange={setThumbIconVal} thumbIcon={<Sun className="w-3.5 h-3.5" />} variant="warning" tooltip />
         <span className="text-xs font-mono text-muted-foreground text-center">Custom icon embedded directly within the sliding thumb indicator</span>
       </div>
@@ -108,7 +108,7 @@ export function SliderPreview({
 
   if (activeTocId === "vertical") {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 p-8 h-72">
+      <div className="flex flex-col items-center justify-center gap-4 h-72">
         <Slider value={vertVal} onChange={setVertVal} orientation="vertical" tooltip />
         <span className="text-xs font-mono text-muted-foreground text-center">Space-saving vertical orientation with inverted bottom-to-top fluid fill</span>
       </div>
@@ -117,7 +117,7 @@ export function SliderPreview({
 
   if (activeTocId === "animation") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full space-y-4">
           <div className="space-y-1"><span className="text-[10px] uppercase font-mono text-muted-foreground">Pulse Effect</span><Slider value={pulseVal} onChange={setPulseVal} thumbAnimation="pulse" variant="info" /></div>
           <div className="space-y-1"><span className="text-[10px] uppercase font-mono text-muted-foreground">Glow Aura</span><Slider value={glowVal} onChange={setGlowVal} thumbAnimation="glow" variant="success" /></div>
@@ -130,7 +130,7 @@ export function SliderPreview({
 
   if (activeTocId === "intents") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full space-y-4">
           <Slider value={pVal} onChange={setPVal} variant="primary" />
           <Slider value={sVal} onChange={setSVal} variant="success" />
@@ -143,7 +143,7 @@ export function SliderPreview({
 
   if (activeTocId === "with-input") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <Slider value={inputVal} onChange={setInputVal} showInput />
         <span className="text-xs font-mono text-muted-foreground text-center">Bidirectional synchronized numeric text field with real-time value validation</span>
       </div>
@@ -152,7 +152,7 @@ export function SliderPreview({
 
   if (activeTocId === "tooltip") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8 pt-12">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4 pt-12">
         <Slider value={tipVal} onChange={setTipVal} tooltip />
         <span className="text-xs font-mono text-muted-foreground text-center">Floating popover indicator displaying real-time numerical value on hover and drag</span>
       </div>
@@ -160,7 +160,7 @@ export function SliderPreview({
   }
 
   return (
-    <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+    <div className="w-full max-w-sm flex flex-col items-center gap-4">
       <div className="w-full space-y-3">
         <div className="flex justify-between text-sm font-medium"><span>Volume Intensity</span><span className="font-mono text-xs text-muted-foreground">{val}%</span></div>
         <Slider value={val} min={0} max={100} onChange={setVal} />

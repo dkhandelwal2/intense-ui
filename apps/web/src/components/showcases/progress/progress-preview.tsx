@@ -33,7 +33,7 @@ export function ProgressPreview({
   if (isCustomizing) {
     if (customProps.type === "circular") {
       return (
-        <div className="flex flex-col items-center justify-center gap-4 p-8">
+        <div className="flex flex-col items-center justify-center gap-4">
           <ProgressCircular
             value={customProps.value}
             max={customProps.max}
@@ -51,7 +51,7 @@ export function ProgressPreview({
 
     if (customProps.type === "semicircle") {
       return (
-        <div className="flex flex-col items-center justify-center gap-4 p-8">
+        <div className="flex flex-col items-center justify-center gap-4">
           <ProgressSemicircle
             value={customProps.value}
             max={customProps.max}
@@ -69,7 +69,7 @@ export function ProgressPreview({
 
     if (customProps.type === "buffer") {
       return (
-        <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4">
           <ProgressBuffer
             value={customProps.value}
             max={customProps.max}
@@ -88,7 +88,7 @@ export function ProgressPreview({
 
     if (customProps.type === "shimmer" || customProps.variant === "shimmer") {
       return (
-        <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4">
           <ProgressShimmer
             value={customProps.value}
             max={customProps.max}
@@ -104,7 +104,7 @@ export function ProgressPreview({
 
     if (customProps.type === "capsule") {
       return (
-        <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4">
           <ProgressCapsule
             value={customProps.value}
             max={customProps.max}
@@ -121,7 +121,7 @@ export function ProgressPreview({
     }
 
     return (
-      <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center justify-center gap-4">
         <Progress
           value={customProps.value}
           max={customProps.max}
@@ -143,7 +143,7 @@ export function ProgressPreview({
   // 1. Linear Progress
   if (activeTocId === "linear") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <Progress value={linearVal} showValue />
         <span className="text-xs font-mono text-muted-foreground text-center">
           Standard fluid spring-animated linear progress bar with value readout
@@ -179,7 +179,7 @@ export function ProgressPreview({
   // 4. Streaming Buffer
   if (activeTocId === "buffer") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <ProgressBuffer value={bufferVal} loaded={85} isLoading statusText="Buffering Track..." />
         <span className="text-xs font-mono text-muted-foreground text-center">
           Dual-layer media player buffer loader with secondary loaded progress layer
@@ -191,7 +191,7 @@ export function ProgressPreview({
   // 5. Shimmer Wave
   if (activeTocId === "shimmer") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <ProgressShimmer value={shimmerVal} />
         <span className="text-xs font-mono text-muted-foreground text-center">
           Futuristic high-tech glowing shimmer light beam continuously sweeping along the active track
@@ -203,7 +203,7 @@ export function ProgressPreview({
   // 6. Loaded % Inside Capsule
   if (activeTocId === "capsule") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <ProgressCapsule value={capsuleVal} label="Upload" icon={<CloudUpload className="w-4 h-4" />} />
         <span className="text-xs font-mono text-muted-foreground text-center">
           Tactile wide pill container with inverted typography and dynamic percentage inside
@@ -215,7 +215,7 @@ export function ProgressPreview({
   // 7. Striped & Animated
   if (activeTocId === "striped") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <Progress value={75} striped animated size="lg" showValue />
         <span className="text-xs font-mono text-muted-foreground text-center">
           Diagonal barbershop striped pattern with continuous marquee-flowing animation
@@ -227,7 +227,7 @@ export function ProgressPreview({
   // 8. Indeterminate
   if (activeTocId === "indeterminate") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8 space-y-2">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4 space-y-2">
         <div className="w-full flex items-center justify-between text-xs font-mono text-muted-foreground">
           <span>Fetching dependencies...</span>
           <span className="animate-pulse">Loading</span>
@@ -243,7 +243,7 @@ export function ProgressPreview({
   // 9. Intent Types
   if (activeTocId === "intents") {
     return (
-      <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+      <div className="w-full max-w-sm flex flex-col items-center gap-4">
         <div className="w-full space-y-3.5">
           <Progress value={85} variant="primary" showValue />
           <Progress value={65} variant="success" showValue />
@@ -258,7 +258,7 @@ export function ProgressPreview({
   }
 
   return (
-    <div className="w-full max-w-sm flex flex-col items-center gap-4 p-8">
+    <div className="w-full max-w-sm flex flex-col items-center gap-4">
       <Progress value={linearVal} showValue />
     </div>
   );

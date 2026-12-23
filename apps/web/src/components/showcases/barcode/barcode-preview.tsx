@@ -27,7 +27,7 @@ export function BarcodePreview({
 
   if (isCustomizing) {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8 w-full max-w-xl mx-auto">
+      <div className="flex flex-col items-center justify-center gap-6 w-full max-w-xl mx-auto">
         <Barcode
           value={customProps.value} format={customProps.format} variant={customProps.variant}
           barWidth={customProps.barWidth} height={customProps.height} dotStyle={customProps.dotStyle}
@@ -42,7 +42,7 @@ export function BarcodePreview({
 
   if (activeTocId === "brand-card") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode
           value="https://intenseui.dev"
           format="qr"
@@ -61,7 +61,7 @@ export function BarcodePreview({
 
   if (activeTocId === "location-card") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode
           value="https://maps.google.com/?q=40.6782,-73.9442"
           format="qr"
@@ -107,7 +107,7 @@ export function BarcodePreview({
 
   if (activeTocId === "data-matrix") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode value="DM-SN-99482-X" format="data-matrix" copyable downloadable />
         <span className="text-xs font-mono text-muted-foreground">Industrial Data Matrix (ECC 200) square barcode with solid L-border</span>
       </div>
@@ -116,7 +116,7 @@ export function BarcodePreview({
 
   if (activeTocId === "boarding-pass") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode
           value="AC518-YYZ-LAX-04A"
           variant="boarding-pass"
@@ -133,7 +133,7 @@ export function BarcodePreview({
 
   if (activeTocId === "shipping-label") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode
           value="1Z-999-999-99-9999"
           variant="shipping-label"
@@ -155,7 +155,7 @@ export function BarcodePreview({
 
   if (activeTocId === "cyber-scan") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode value="CYBER-NODE-0x8F" variant="cyber-scan" metadata={{ title: "CYBER_ID // 0x8F9", frequency: "915.00 MHz", opticalLock: "TRUE", status: "SCANNING" }} />
         <span className="text-xs font-mono text-muted-foreground">Sci-fi HUD terminal with real-time glowing animated laser scanline</span>
       </div>
@@ -164,7 +164,7 @@ export function BarcodePreview({
 
   if (activeTocId === "retail-tag") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode
           value="9780201379624"
           format="ean13"
@@ -178,7 +178,7 @@ export function BarcodePreview({
 
   if (activeTocId === "code39") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode value="PART-8924-X" format="code39" barWidth={2} height={75} copyable downloadable />
         <span className="text-xs font-mono text-muted-foreground">Code 39 industrial alphanumeric standard with start/stop asterisks</span>
       </div>
@@ -187,7 +187,7 @@ export function BarcodePreview({
 
   if (activeTocId === "ean13") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Barcode value="9780201379624" format="ean13" barWidth={2} height={75} copyable downloadable />
         <span className="text-xs font-mono text-muted-foreground">GS1 EAN-13 / UPC-A retail product barcode with modulo-10 checksum</span>
       </div>
@@ -195,7 +195,7 @@ export function BarcodePreview({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6 p-8">
+    <div className="flex flex-col items-center justify-center gap-6">
       <Barcode value="INTENSE-2026" format="code128" barWidth={2} height={80} copyable downloadable />
       <span className="text-xs font-mono text-muted-foreground">High-density Code 128 vector barcode rendered via single SVG path</span>
     </div>

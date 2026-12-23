@@ -50,7 +50,7 @@ export function PreviewCanvas({
   className?: string;
 }) {
   return (
-    <div className={cn("w-full flex items-center justify-center p-1", className)}>
+    <div className={cn("w-full flex items-center justify-center", className)}>
       {children}
     </div>
   );

@@ -19,14 +19,14 @@ export function InviteFieldPreview({
   if (!isCustomizing && activeTocId) {
     if (activeTocId === "overflow-stack") {
       return (
-        <div className="flex w-full items-center justify-center px-2 sm:px-6 pt-12 pb-32">
+        <div className="flex w-full items-center justify-center">
           <InviteField members={OVERFLOW_DEMO_MEMBERS} maxVisible={3} />
         </div>
       );
     }
     if (activeTocId === "admin-only") {
       return (
-        <div className="flex w-full items-center justify-center px-2 sm:px-6 pt-12 pb-32">
+        <div className="flex w-full items-center justify-center">
           <InviteField isAdmin={false} defaultRole="Member" />
         </div>
       );
@@ -34,7 +34,7 @@ export function InviteFieldPreview({
   }
 
   return (
-    <div className="flex w-full items-center justify-center px-2 sm:px-6 pt-12 pb-32">
+    <div className="flex w-full items-center justify-center">
       <InviteField
         maxVisible={customProps.maxVisible}
         maxMembers={customProps.maxMembers}

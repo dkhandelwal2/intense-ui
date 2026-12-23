@@ -17,7 +17,7 @@ export function RevealCopyPreview({
 }: RevealCopyPreviewProps) {
   if (!isCustomizing && activeTocId === "api-key") {
     return (
-      <div className="flex w-full items-center justify-center p-4">
+      <div className="flex w-full items-center justify-center">
         <RevealCopy
           value="sklive9f4a2c8e1b7d30a5"
           visibleStart={6}
@@ -32,7 +32,7 @@ export function RevealCopyPreview({
 
   if (!isCustomizing && activeTocId === "recovery-code") {
     return (
-      <div className="flex w-full items-center justify-center p-4">
+      <div className="flex w-full items-center justify-center">
         <RevealCopy
           value="9482 7103 5529"
           visibleStart={0}
@@ -48,7 +48,7 @@ export function RevealCopyPreview({
   }
 
   return (
-    <div className="flex w-full items-center justify-center p-4">
+    <div className="flex w-full items-center justify-center">
       <RevealCopy
         value={customProps.value}
         visibleStart={customProps.visibleStart}

@@ -19,7 +19,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
         ...(customProps.includeYoutube ? [{ id: "youtube", label: "YouTube", url: "https://youtube.com" }] : []),
       ];
       return (
-        <div className="flex flex-col items-center justify-center gap-4 p-8">
+        <div className="flex flex-col items-center justify-center gap-4">
           <Button
             variant="share"
             shareVariant={customProps.shareVariant || "default"}
@@ -34,7 +34,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
     }
     if (customProps.variant === "confirmation") {
       return (
-        <div className="flex flex-col items-center justify-center gap-4 p-8">
+        <div className="flex flex-col items-center justify-center gap-4">
           <Button variant="confirmation" confirmAction={customProps.confirmAction} confirmType={customProps.confirmType} size={customProps.size === "icon" ? "md" : customProps.size} onConfirm={() => setLastAction(customProps.confirmAction)} />
           {lastAction && <span className="text-xs font-mono text-emerald-500 uppercase">{lastAction} confirmed!</span>}
         </div>
@@ -60,7 +60,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "confirmation" || activeTocId === "delete") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <div className="flex flex-col items-center gap-4">
           <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">1. Pill Mode (Text + In-Place Morph)</span>
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -95,7 +95,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "text") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 p-8">
+      <div className="flex flex-wrap items-center justify-center gap-4">
         <Button variant="text">Text Only</Button>
         <Button variant="ghost"><ArrowRight className="w-4 h-4" /> Ghost Link</Button>
       </div>
@@ -104,7 +104,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "icon-btn") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 p-8">
+      <div className="flex flex-wrap items-center justify-center gap-4">
         <Button size="icon" variant="default" aria-label="Favorite"><Heart className="w-4 h-4 text-red-500 fill-red-500" /></Button>
         <Button size="icon" variant="outline" aria-label="Delete"><Trash2 className="w-4 h-4 text-zinc-400" /></Button>
         <Button size="icon" rounded variant="glow" aria-label="Quick Action"><Zap className="w-4 h-4 text-amber-400" /></Button>
@@ -124,7 +124,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "loading") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 p-8">
+      <div className="flex flex-wrap items-center justify-center gap-4">
         <Button loading>Saving...</Button>
         <Button loading variant="outline">Please wait</Button>
         <Button loading size="icon" variant="default" aria-label="Loading" />
@@ -134,7 +134,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "3d") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 p-8">
+      <div className="flex flex-wrap items-center justify-center gap-4">
         <Button variant="3d">Push 3D Button</Button>
         <Button variant="3d" size="lg"><Zap className="w-4 h-4 text-amber-400" /> Tactile Press</Button>
       </div>
@@ -143,7 +143,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "animation") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 p-8">
+      <div className="flex flex-wrap items-center justify-center gap-4">
         <Button variant="shimmer"><Sparkles className="w-4 h-4" /> Shimmer Beam</Button>
         <Button variant="ripple">Click For Ripple</Button>
         <Button variant="filled-border">Filled Border Sweep</Button>
@@ -153,7 +153,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
 
   if (activeTocId === "rounded") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 p-8">
+      <div className="flex flex-wrap items-center justify-center gap-4">
         <Button rounded variant="default">Rounded Default</Button>
         <Button rounded variant="outline">Rounded Outline</Button>
         <Button rounded variant="glow"><Sparkles className="w-4 h-4" /> Rounded Glow</Button>
@@ -192,7 +192,7 @@ export function ButtonPreview({ customProps, activeTocId = "basic", isCustomizin
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 p-8">
+    <div className="flex flex-col items-center justify-center gap-4">
       <Button variant="default" size="md">Interactive Button</Button>
       <span className="text-xs text-muted-foreground font-mono">Tap or hover to experience spring dynamic physics</span>
     </div>

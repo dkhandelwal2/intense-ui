@@ -25,7 +25,7 @@ export function RecorderPreview({
       : "video";
 
   return (
-    <div className={cn("w-full flex flex-col items-center justify-center p-4", className)}>
+    <div className={cn("w-full flex flex-col items-center justify-center", className)}>
       <Recorder
         key={`recorder-${activeTocId}-${activeVariant}-${customProps.size}-${customProps.defaultCameraOn}-${customProps.defaultMuted}`}
         variant={activeVariant}

@@ -41,7 +41,7 @@ export function EmojiReactionPreview({
   return (
     <div
       className={cn(
-        "w-full flex flex-col items-center justify-center gap-3 p-6 min-h-[220px]",
+        "w-full flex flex-col items-center justify-center gap-3",
         className
       )}
     >

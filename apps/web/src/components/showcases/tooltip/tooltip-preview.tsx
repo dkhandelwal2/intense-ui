@@ -103,7 +103,7 @@ export function TooltipPreview({
 
   // Default: Basic (Top)
   return (
-    <div className="flex flex-col items-center justify-center gap-4 p-12">
+    <div className="flex flex-col items-center justify-center gap-4">
       <Tooltip content="Quick action tooltip bubble" position="top">
         <button className="px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium text-sm shadow-md hover:scale-105 transition-transform">
           Hover over me

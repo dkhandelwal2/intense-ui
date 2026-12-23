@@ -30,7 +30,7 @@ export function ColorGridPreview({
 
   if (isCustomizing) {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <ColorGrid
           value={customColor}
           onChange={setCustomColor}
@@ -56,7 +56,7 @@ export function ColorGridPreview({
   // 1. Vertical Layout
   if (activeTocId === "vertical") {
     return (
-      <div className="flex items-center justify-center gap-8 p-8">
+      <div className="flex items-center justify-center gap-8">
         <ColorGrid
           orientation="vertical"
           value={vertColor}
@@ -76,7 +76,7 @@ export function ColorGridPreview({
   // 2. Size Variants
   if (activeTocId === "sizes") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <div className="flex items-center gap-4">
           <span className="text-[10px] font-mono text-muted-foreground uppercase w-12 text-right">SM</span>
           <ColorGrid
@@ -117,7 +117,7 @@ export function ColorGridPreview({
   // 3. Custom Hex Picker
   if (activeTocId === "custom-picker") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <ColorGrid
           value={basicColor}
           onChange={setBasicColor}
@@ -135,7 +135,7 @@ export function ColorGridPreview({
   // 4. Draggable Reorder Swatches
   if (activeTocId === "draggable") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <ColorGrid
           value={dragColor}
           onChange={setDragColor}
@@ -154,7 +154,7 @@ export function ColorGridPreview({
   // 5. Grid Layout (Columns)
   if (activeTocId === "grid-layout") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <ColorGrid
           columns={3}
           value={gridColor}
@@ -172,7 +172,7 @@ export function ColorGridPreview({
 
   // Default: Basic
   return (
-    <div className="flex flex-col items-center justify-center gap-6 p-8">
+    <div className="flex flex-col items-center justify-center gap-6">
       <ColorGrid
         value={basicColor}
         onChange={setBasicColor}

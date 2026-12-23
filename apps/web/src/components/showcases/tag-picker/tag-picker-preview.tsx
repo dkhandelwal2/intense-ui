@@ -18,14 +18,14 @@ export function TagPickerPreview({
   if (!isCustomizing && activeTocId) {
     if (activeTocId === "max-tags") {
       return (
-        <div className="flex w-full items-center justify-center p-4">
+        <div className="flex w-full items-center justify-center">
           <TagPicker maxTags={4} label="STACK (MAX 4)" />
         </div>
       );
     }
     if (activeTocId === "compact-size") {
       return (
-        <div className="flex w-full items-center justify-center p-4">
+        <div className="flex w-full items-center justify-center">
           <TagPicker size="sm" label="TOPICS" />
         </div>
       );
@@ -33,7 +33,7 @@ export function TagPickerPreview({
   }
 
   return (
-    <div className="flex w-full items-center justify-center p-4">
+    <div className="flex w-full items-center justify-center">
       <TagPicker
         size={customProps.size}
         label={customProps.label}

@@ -25,10 +25,10 @@ export function SwitchPreview({
 
   if (isCustomizing) {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch
           checked={customProps.checked}
-          onChange={() => {}}
+          onChange={() => { }}
           disabled={customProps.disabled}
           variant={customProps.variant}
           size={customProps.size}
@@ -46,7 +46,7 @@ export function SwitchPreview({
   // 1. Cutout Ring Thumb
   if (activeTocId === "cutout") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch variant="cutout" checked={cutoutVal} onChange={setCutoutVal} size="md" />
         <span className="text-xs font-mono text-muted-foreground">
           Neon ring donut thumb sliding edge-to-edge inside recessed track
@@ -58,7 +58,7 @@ export function SwitchPreview({
   // 2. Capsule with Internal Text
   if (activeTocId === "capsule-text") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch variant="capsule-text" checked={capsuleVal} onChange={setCapsuleVal} size="md" />
         <span className="text-xs font-mono text-muted-foreground">
           Capsule outline with inline OFF / ON text typography
@@ -70,7 +70,7 @@ export function SwitchPreview({
   // 3. Industrial Binary Switch
   if (activeTocId === "industrial") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch variant="industrial" checked={industrialVal} onChange={setIndustrialVal} size="md" />
         <span className="text-xs font-mono text-muted-foreground">
           Tactile machinery toggle with binary | (ON) and ○ (OFF) indicators
@@ -82,7 +82,7 @@ export function SwitchPreview({
   // 4. Square Push Tile
   if (activeTocId === "square") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch variant="square" checked={squareVal} onChange={setSquareVal} sliderText="yes/no" size="md" />
         <span className="text-xs font-mono text-muted-foreground">
           Tactile neo-brutalist square push tile with NO / YES labels
@@ -94,7 +94,7 @@ export function SwitchPreview({
   // 5. Classic Pill Track
   if (activeTocId === "pill") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch variant="pill" checked={pillVal} onChange={setPillVal} size="md" />
         <span className="text-xs font-mono text-muted-foreground">
           Ultra-smooth minimalist pill slider with edge-to-edge spring thumb
@@ -106,7 +106,7 @@ export function SwitchPreview({
   // 6. Binary I/O Morphing Capsule
   if (activeTocId === "binary-io") {
     return (
-      <div className="flex flex-col items-center justify-center gap-6 p-8">
+      <div className="flex flex-col items-center justify-center gap-6">
         <Switch variant="binary-io" checked={binaryVal} onChange={setBinaryVal} size="md" />
         <span className="text-xs font-mono text-muted-foreground">
           Neon binary switch morphing between green bar (ON) and orange ring (OFF)
@@ -117,7 +117,7 @@ export function SwitchPreview({
 
   // Default: 3D Origami Rocker
   return (
-    <div className="flex flex-col items-center justify-center gap-4 p-8">
+    <div className="flex flex-col items-center justify-center gap-4">
       <Switch checked={checked} onChange={setChecked} variant="rocker" size="md" />
       <span className="text-xs font-mono text-muted-foreground">
         3D physical rocker with crease tilt & status indicator
