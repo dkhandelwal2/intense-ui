@@ -22,7 +22,7 @@ function PlayroomTileHeader({ tag, title, href }: HomePlayroomHeaderProps) {
   return (
     <div className="flex items-start justify-between gap-3">
       <div>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--theme-primary)]">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[#C80067] dark:text-[#FF4DA6]">
           {tag}
         </span>
         <h3 className="mt-1 text-lg font-semibold tracking-tight text-foreground">
@@ -76,7 +76,7 @@ export function HomePlayroom() {
     >
       <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--theme-primary)]">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#C80067] dark:text-[#FF4DA6]">
             Interactive Playroom
           </p>
           <h2 className="mt-2 text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-5xl">
@@ -138,7 +138,7 @@ export function HomePlayroom() {
             />
             <div className="flex flex-1 min-h-[320px] w-full flex-col items-center justify-center gap-7 overflow-visible rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-4 sm:p-5 dark:border-white/8 dark:bg-black/30">
               <div className="flex w-full justify-center overflow-visible py-4">
-                <div className="origin-center scale-[0.76] sm:scale-[0.86] xl:scale-[0.9]">
+                <div className="origin-center scale-[0.6] min-[420px]:scale-[0.7] sm:scale-[0.86] xl:scale-[0.9]">
                   <InviteField />
                 </div>
               </div>

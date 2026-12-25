@@ -95,7 +95,7 @@ export function GithubActivity2DMatrix({
     <div ref={matrixContainerRef} style={themeStyle} className="w-full overflow-x-auto scrollbar-none touch-pan-x py-1 my-auto">
       <div className="flex flex-col w-full min-w-max">
         {showMonthLabels && (
-          <div className="flex text-[10px] font-medium text-zinc-400 dark:text-zinc-500 mb-1 select-none w-full min-w-max">
+          <div className="flex text-[10px] font-medium text-zinc-600 dark:text-zinc-400 mb-1 select-none w-full min-w-max">
             {showDayLabels && <div className="sticky left-0 z-20 bg-white dark:bg-zinc-900 w-8 shrink-0 pr-2" />}
             <div className={cn("flex pl-2 pr-2 h-4 gap-[2px] sm:gap-[2.5px]", isJustifyBetween ? "flex-1 justify-between" : "")}>
               {isLoading ? (

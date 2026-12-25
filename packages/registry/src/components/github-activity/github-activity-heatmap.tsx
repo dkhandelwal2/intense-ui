@@ -103,14 +103,14 @@ export function GithubActivityHeatmap({
               <button
                 type="button" aria-label="Flat heat map" title="Flat heat map" aria-pressed={viewMode === "2d"}
                 onClick={() => { setViewMode("2d"); onModeChange?.("2d"); }}
-                className={cn("p-1 rounded-md transition-all cursor-pointer", viewMode === "2d" ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xs" : "text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200")}
+                className={cn("flex min-h-[28px] min-w-[28px] items-center justify-center p-1.5 rounded-md transition-all cursor-pointer", viewMode === "2d" ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xs" : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200")}
               >
                 <AnimatedGridIcon className="size-3.5" animate={!staticIcons && viewMode === "3d"} />
               </button>
               <button
                 type="button" aria-label="3D skyline" title="3D skyline" aria-pressed={viewMode === "3d"}
                 onClick={() => { setViewMode("3d"); onModeChange?.("3d"); }}
-                className={cn("p-1 rounded-md transition-all cursor-pointer", viewMode === "3d" ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xs" : "text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200")}
+                className={cn("flex min-h-[28px] min-w-[28px] items-center justify-center p-1.5 rounded-md transition-all cursor-pointer", viewMode === "3d" ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xs" : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200")}
               >
                 <AnimatedBoxIcon className="size-3.5" animate={!staticIcons && viewMode === "2d"} />
               </button>

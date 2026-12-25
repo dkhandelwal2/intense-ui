@@ -58,7 +58,7 @@ export function GithubActivityHeader({
                 {user?.name || user?.username || "User"}
               </h3>
               {user?.username && (
-                <span className="text-xs text-zinc-400 dark:text-zinc-500 font-mono truncate">
+                <span className="text-xs text-zinc-600 dark:text-zinc-400 font-mono truncate">
                   @{user.username}
                 </span>
               )}
@@ -106,10 +106,10 @@ export function GithubActivityHeader({
                 aria-pressed={mode === "2d"}
                 onClick={() => onModeChange?.("2d")}
                 className={cn(
-                  "p-1 rounded-md transition-all cursor-pointer",
+                  "flex min-h-[28px] min-w-[28px] items-center justify-center p-1.5 rounded-md transition-all cursor-pointer",
                   mode === "2d"
                     ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xs"
-                    : "text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                 )}
               >
                 <AnimatedGridIcon className="size-3.5" animate={!staticIcons && mode === "3d"} />
@@ -121,10 +121,10 @@ export function GithubActivityHeader({
                 aria-pressed={mode === "3d"}
                 onClick={() => onModeChange?.("3d")}
                 className={cn(
-                  "p-1 rounded-md transition-all cursor-pointer",
+                  "flex min-h-[28px] min-w-[28px] items-center justify-center p-1.5 rounded-md transition-all cursor-pointer",
                   mode === "3d"
                     ? "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-2xs"
-                    : "text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                 )}
               >
                 <AnimatedBoxIcon className="size-3.5" animate={!staticIcons && mode === "2d"} />

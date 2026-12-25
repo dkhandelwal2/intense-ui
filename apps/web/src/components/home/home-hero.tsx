@@ -157,7 +157,7 @@ export function HomeHero() {
             <div className="flex w-full max-w-fit flex-wrap items-center justify-center gap-2 rounded-full border border-zinc-200/90 bg-white/92 p-2 shadow-xl shadow-black/[0.06] backdrop-blur-sm dark:border-white/12 dark:bg-[#121216]/94 dark:shadow-black/50">
               <Link
                 href={APP_ROUTES.DOCS}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--theme-primary)] px-6 text-sm font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#C80067] px-6 text-sm font-semibold text-white transition-transform hover:scale-[1.02] hover:bg-[#B0005B] active:scale-[0.98]"
               >
                 <span>Get Started</span>
                 <ArrowRight className="h-4 w-4" />
