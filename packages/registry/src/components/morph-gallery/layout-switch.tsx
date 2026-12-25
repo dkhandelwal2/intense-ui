@@ -107,6 +107,7 @@ export const LayoutSwitch = memo(function LayoutSwitch({
               type="button"
               role="radio"
               aria-checked={isActive}
+              aria-label={option.label}
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(option.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}

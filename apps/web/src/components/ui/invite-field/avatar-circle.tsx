@@ -68,6 +68,10 @@ export function AvatarCircle({
           <img
             src={member.avatarUrl}
             alt={member.name}
+            width={isSmall ? 24 : 32}
+            height={isSmall ? 24 : 32}
+            loading="lazy"
+            decoding="async"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover"
           />

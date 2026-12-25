@@ -187,9 +187,11 @@ export function HomePlayroom() {
                 </h3>
                 <Image
                   src="/logo-icon.png"
-                  alt="logo"
+                  alt=""
                   width={200}
                   height={200}
+                  loading="lazy"
+                  aria-hidden="true"
                   className="pointer-events-none absolute -top-10 -right-10 select-none sm:-top-16 sm:-right-16 opacity-20 h-48 w-48 sm:h-72 sm:w-72 lg:h-88 lg:w-88"
                 />
               </div>

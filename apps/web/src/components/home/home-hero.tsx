@@ -70,7 +70,8 @@ export function HomeHero() {
         <div
           ref={glowRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_closest-side,rgba(255,0,132,0.18),transparent_100%)] dark:bg-[radial-gradient(ellipse_closest-side,rgba(255,0,132,0.24),transparent_100%)]"
+          style={{ transform: "translate3d(-50%, -50%, 0) scale(1)" }}
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[780px] rounded-full bg-[radial-gradient(ellipse_closest-side,rgba(255,0,132,0.18),transparent_100%)] dark:bg-[radial-gradient(ellipse_closest-side,rgba(255,0,132,0.24),transparent_100%)]"
         />
 
         {/* Top Metadata */}
@@ -132,14 +133,14 @@ export function HomeHero() {
               initial={{ opacity: 0, scaleX: 0.92 }}
               animate={{ opacity: 1, scaleX: 1 }}
               transition={{ duration: 0.55, delay: 0.35, ease: HOME_EASE }}
-              className="mt-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:gap-5"
+              className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 px-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:mt-8 sm:gap-5 sm:text-[10px] sm:tracking-[0.2em]"
             >
               <span className="hidden h-px w-10 bg-zinc-300 sm:block dark:bg-white/20" />
-              <span>Spring Physics</span>
-              <span className="h-1 w-1 rounded-full bg-[var(--theme-primary)]" />
-              <span>Copy &amp; Paste</span>
-              <span className="h-1 w-1 rounded-full bg-[var(--theme-primary)]" />
-              <span>Free Forever</span>
+              <span className="whitespace-nowrap">Spring Physics</span>
+              <span className="h-1 w-1 shrink-0 rounded-full bg-[var(--theme-primary)]" />
+              <span className="whitespace-nowrap">Copy &amp; Paste</span>
+              <span className="h-1 w-1 shrink-0 rounded-full bg-[var(--theme-primary)]" />
+              <span className="whitespace-nowrap">Free Forever</span>
               <span className="hidden h-px w-10 bg-zinc-300 sm:block dark:bg-white/20" />
             </motion.div>
           </div>

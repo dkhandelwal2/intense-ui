@@ -122,6 +122,9 @@ export const MorphCard = memo(function MorphCard({
           <img
             src={item.image}
             alt=""
+            width={400}
+            height={500}
+            loading="lazy"
             decoding="async"
             draggable={false}
             className="h-full w-full object-cover"
