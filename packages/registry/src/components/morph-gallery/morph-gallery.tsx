@@ -15,6 +15,7 @@ export function MorphGallery({
   maxItems,
   layouts,
   showSwitch,
+  switchOrientation = "vertical",
   title,
   lede,
   defaultLayout = "grid",
@@ -53,12 +54,18 @@ export function MorphGallery({
         </header>
       )}
 
-      <div className="flex flex-col gap-2.5 md:flex-row md:items-start">
+      <div
+        className={cn(
+          "flex flex-col gap-2.5",
+          switchOrientation === "vertical" && "md:flex-row md:items-start"
+        )}
+      >
         {shouldShowSwitch && (
           <LayoutSwitch
             value={state.activeLayout}
             options={state.availableOptions}
             onChange={state.setLayout}
+            orientation={switchOrientation}
             reducedMotion={reducedMotion}
           />
         )}

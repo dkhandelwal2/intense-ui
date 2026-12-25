@@ -91,6 +91,16 @@ export function EmojiReaction({
     const anchor = barRef.current ?? rootRef.current;
     if (!anchor || typeof window === "undefined") return;
     const rect = anchor.getBoundingClientRect();
+    const headerClearance = 84;
+    // Close popover if anchor scrolls out of the visible viewport
+    const hasLayout = rect.width > 0 || rect.height > 0;
+    if (
+      hasLayout &&
+      (rect.bottom < headerClearance || rect.top > window.innerHeight - 24)
+    ) {
+      setIsBundleOpen(false);
+      return;
+    }
     const isDesktop = window.innerWidth >= 768;
     const popoverWidth = Math.min(324, window.innerWidth - 24);
     const popoverHeight = 300;
@@ -103,7 +113,7 @@ export function EmojiReaction({
         : Math.max(12, rect.left - popoverWidth - 12);
       const centeredTop = rect.top + rect.height / 2 - popoverHeight / 2;
       const top = Math.max(
-        88,
+        headerClearance,
         Math.min(centeredTop, window.innerHeight - popoverHeight - 16)
       );
       setPopoverCoords({ left, top, placement: "right" });
@@ -115,7 +125,6 @@ export function EmojiReaction({
       12,
       Math.min(centeredLeft, window.innerWidth - popoverWidth - 12)
     );
-    const headerClearance = 84;
     const fitsAbove = rect.top - popoverHeight - 10 >= headerClearance;
     if (fitsAbove) {
       setPopoverCoords({ left, top: rect.top - 10, placement: "top" });

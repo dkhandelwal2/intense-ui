@@ -37,6 +37,8 @@ export interface MorphGalleryProps {
   layouts?: readonly MorphLayout[];
   /** Show or hide the layout switcher rail (auto-hides when only 1 layout is available). */
   showSwitch?: boolean;
+  /** Orientation of the layout switcher rail. Defaults to "vertical" on desktop. */
+  switchOrientation?: "vertical" | "horizontal";
   /** Initial active layout mode. */
   defaultLayout?: MorphLayout;
   /** Controlled active layout mode. */
@@ -103,6 +105,7 @@ export interface LayoutSwitchProps {
   value: MorphLayout;
   options?: readonly LayoutOption[];
   onChange: (layout: MorphLayout) => void;
+  orientation?: "vertical" | "horizontal";
   reducedMotion?: boolean | null;
 }
 

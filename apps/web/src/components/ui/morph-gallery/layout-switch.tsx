@@ -22,8 +22,10 @@ export const LayoutSwitch = memo(function LayoutSwitch({
   value,
   options = LAYOUT_OPTIONS,
   onChange,
+  orientation = "vertical",
   reducedMotion = false,
 }: LayoutSwitchProps) {
+  const isHorizontal = orientation === "horizontal";
   const pillLayoutId = useId();
   const barLayoutId = useId();
   const activeIndex = Math.max(
@@ -66,7 +68,7 @@ export const LayoutSwitch = memo(function LayoutSwitch({
         "relative flex w-full flex-col gap-1 overflow-hidden rounded-2xl border p-1.5 backdrop-blur-md",
         "border-zinc-200/90 bg-gradient-to-b from-zinc-50/95 via-white/90 to-zinc-100/90 shadow-sm",
         "dark:border-white/10 dark:bg-gradient-to-b dark:from-zinc-900/95 dark:via-zinc-950/95 dark:to-zinc-900/80 dark:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.75)]",
-        "md:w-[156px] md:shrink-0 md:self-stretch md:p-2"
+        !isHorizontal && "md:w-[156px] md:shrink-0 md:self-stretch md:p-2"
       )}
     >
       {/* Subtle top-edge specular sheen */}
@@ -76,20 +78,24 @@ export const LayoutSwitch = memo(function LayoutSwitch({
       />
 
       {/* Desktop micro header */}
-      <div className="hidden items-center justify-between px-2 pb-1 pt-0.5 md:flex">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
-          Layout
-        </span>
-        <span className="font-mono text-[10px] font-medium text-zinc-400 tabular-nums dark:text-zinc-500">
-          {String(activeIndex + 1).padStart(2, "0")}/
-          {String(options.length).padStart(2, "0")}
-        </span>
-      </div>
+      {!isHorizontal && (
+        <div className="hidden items-center justify-between px-2 pb-1 pt-0.5 md:flex">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 dark:text-zinc-500">
+            Layout
+          </span>
+          <span className="font-mono text-[10px] font-medium text-zinc-400 tabular-nums dark:text-zinc-500">
+            {String(activeIndex + 1).padStart(2, "0")}/
+            {String(options.length).padStart(2, "0")}
+          </span>
+        </div>
+      )}
 
       {/* Options */}
       <div
         className={cn(
-          "grid w-full gap-0.5 md:flex md:flex-1 md:flex-col md:justify-between md:gap-0.5",
+          "grid w-full gap-0.5",
+          !isHorizontal &&
+            "md:flex md:flex-1 md:flex-col md:justify-between md:gap-0.5",
           MOBILE_GRID_COLS[options.length] ?? "grid-cols-9"
         )}
       >
@@ -104,12 +110,16 @@ export const LayoutSwitch = memo(function LayoutSwitch({
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(option.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              whileHover={reducedMotion ? undefined : { x: isActive ? 0 : 2 }}
+              whileHover={
+                reducedMotion || isHorizontal
+                  ? undefined
+                  : { x: isActive ? 0 : 2 }
+              }
               whileTap={reducedMotion ? undefined : { scale: 0.96 }}
               transition={{ type: "spring", stiffness: 500, damping: 32 }}
               className={cn(
                 "group relative flex items-center justify-center rounded-xl px-1 py-1.5 text-xs font-medium outline-none transition-colors",
-                "md:w-full md:justify-between md:px-2 md:py-1",
+                !isHorizontal && "md:w-full md:justify-between md:px-2 md:py-1",
                 "focus-visible:ring-2 focus-visible:ring-zinc-900/30 dark:focus-visible:ring-white/30",
                 isActive
                   ? "text-zinc-950 dark:text-white"
@@ -132,8 +142,8 @@ export const LayoutSwitch = memo(function LayoutSwitch({
                 />
               )}
 
-              {/* Sliding vertical accent bar (desktop) */}
-              {isActive && (
+              {/* Sliding vertical accent bar (desktop vertical mode) */}
+              {isActive && !isHorizontal && (
                 <motion.span
                   layoutId={barLayoutId}
                   transition={
@@ -155,29 +165,33 @@ export const LayoutSwitch = memo(function LayoutSwitch({
                 >
                   <LayoutModeIcon layout={option.id} className="h-3.5 w-3.5" />
                 </span>
-                <span className="hidden truncate text-[12px] font-medium tracking-tight md:inline">
-                  {option.label}
-                </span>
-              </span>
-
-              {/* Right micro indicator dot / index (desktop) */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "relative z-10 hidden items-center md:flex",
-                  isActive
-                    ? "text-zinc-900 dark:text-white"
-                    : "text-zinc-400/0 transition-all duration-200 group-hover:text-zinc-400 dark:group-hover:text-zinc-500"
-                )}
-              >
-                {isActive ? (
-                  <span className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_6px_currentColor]" />
-                ) : (
-                  <span className="font-mono text-[9px] tabular-nums">
-                    {index + 1}
+                {!isHorizontal && (
+                  <span className="hidden truncate text-[12px] font-medium tracking-tight md:inline">
+                    {option.label}
                   </span>
                 )}
               </span>
+
+              {/* Right micro indicator dot / index (desktop vertical mode) */}
+              {!isHorizontal && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "relative z-10 hidden items-center md:flex",
+                    isActive
+                      ? "text-zinc-900 dark:text-white"
+                      : "text-zinc-400/0 transition-all duration-200 group-hover:text-zinc-400 dark:group-hover:text-zinc-500"
+                  )}
+                >
+                  {isActive ? (
+                    <span className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_6px_currentColor]" />
+                  ) : (
+                    <span className="font-mono text-[9px] tabular-nums">
+                      {index + 1}
+                    </span>
+                  )}
+                </span>
+              )}
             </motion.button>
           );
         })}
