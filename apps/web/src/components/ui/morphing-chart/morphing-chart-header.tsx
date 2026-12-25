@@ -158,7 +158,7 @@ export const MorphingChartHeader = React.memo(function MorphingChartHeader({
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.96 }}
                 transition={{ duration: 0.16 }}
                 className={cn(
-                  "absolute right-0 top-full mt-1.5 z-40 w-44 rounded-xl p-1.5 border shadow-lg",
+                  "absolute right-0 top-full mt-1.5 z-40 w-auto rounded-xl p-1.5 border shadow-lg",
                   "bg-white border-zinc-200 dark:bg-zinc-900 dark:border-zinc-700"
                 )}
               >
@@ -173,7 +173,7 @@ export const MorphingChartHeader = React.memo(function MorphingChartHeader({
                     type="button"
                     onClick={() => selectSort(opt.id)}
                     className={cn(
-                      "w-full text-left px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium transition-colors cursor-pointer",
+                      "w-full text-left px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium transition-colors cursor-pointer whitespace-nowrap",
                       sortOrder === opt.id
                         ? "bg-[var(--theme-primary)]/12 text-[var(--theme-primary)]"
                         : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/60"
