@@ -177,7 +177,7 @@ export function HomePlayroom() {
           <MiniControlsBlock />
 
           <Link href={APP_ROUTES.COMPONENTS} className="block h-full">
-            <HomeSpotlightCard className="flex h-full flex-col justify-between p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-primary)]/45">
+            <HomeSpotlightCard className="flex h-full flex-col justify-between overflow-hidden p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-primary)]/45">
               <div className="relative flex h-full w-full flex-col justify-end">
                 <p className="text-4xl font-semibold tracking-[-0.04em] text-foreground tabular-nums">
                   {ENABLED_COMPONENTS_COUNT} +

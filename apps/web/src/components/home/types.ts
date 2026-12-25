@@ -70,3 +70,14 @@ export interface HeroAccentOption {
 }
 
 export type HeroDemoId = "chart" | "scratch" | "reveal" | "emoji";
+
+export interface HeroScrollRefs {
+  runwayRef: React.RefObject<HTMLElement | null>;
+  gridRef: React.RefObject<HTMLDivElement | null>;
+  glowRef: React.RefObject<HTMLDivElement | null>;
+  wordRef: React.RefObject<HTMLDivElement | null>;
+  topChromeRef: React.RefObject<HTMLDivElement | null>;
+  specRef: React.RefObject<HTMLDivElement | null>;
+  dockRef: React.RefObject<HTMLDivElement | null>;
+  curtainRef: React.RefObject<HTMLDivElement | null>;
+}

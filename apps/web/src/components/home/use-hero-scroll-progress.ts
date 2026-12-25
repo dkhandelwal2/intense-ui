@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import type { RefObject } from "react";
+import type { HeroScrollRefs } from "./types";
 
 const STICKY_TOP_PX = 80;
 const PHASE_ONE_END = 0.88;
@@ -18,57 +18,121 @@ function smoothStep(value: number): number {
 }
 
 /**
- * Drives Lenis-style two-phase CSS custom properties (--p1, --p2) directly on
- * the hero runway element via rAF-throttled passive scroll events so the zoom
- * and curtain wipe run purely on the compositor with zero React re-renders.
+ * Updates only direct GPU-composited properties (transform / opacity) on the
+ * specific hero layer refs—no CSS custom-property cascade across descendants,
+ * no React re-renders, and cached layout geometry so mobile address-bar shifts
+ * cannot cause scroll jank.
  */
 export function useHeroScrollProgress(
-  runwayRef: RefObject<HTMLElement | null>,
+  refs: HeroScrollRefs,
   disabled: boolean
 ): void {
   useEffect(() => {
-    const runway = runwayRef.current;
+    const runway = refs.runwayRef.current;
     if (!runway) return;
 
+    const resetLayers = () => {
+      if (refs.gridRef.current) refs.gridRef.current.style.opacity = "1";
+      if (refs.glowRef.current) {
+        refs.glowRef.current.style.opacity = "0.95";
+        refs.glowRef.current.style.transform = "translate3d(-50%, -50%, 0) scale(1)";
+      }
+      if (refs.wordRef.current) {
+        refs.wordRef.current.style.opacity = "1";
+        refs.wordRef.current.style.transform = "scale(1)";
+      }
+      if (refs.topChromeRef.current) refs.topChromeRef.current.style.opacity = "1";
+      if (refs.specRef.current) refs.specRef.current.style.opacity = "1";
+      if (refs.dockRef.current) {
+        refs.dockRef.current.style.opacity = "1";
+        refs.dockRef.current.style.transform = "translate3d(0, 0, 0)";
+      }
+      if (refs.curtainRef.current) {
+        refs.curtainRef.current.style.transform = "scaleX(0) translateZ(0)";
+      }
+    };
+
     if (disabled) {
-      runway.style.setProperty("--p1", "0");
-      runway.style.setProperty("--p2", "0");
+      resetLayers();
       return;
     }
 
-    let rafId: number | null = null;
+    let totalScrollable = 1;
+    let startOffset = 0;
+    let maxScaleDelta = 7.5;
+
+    const measure = () => {
+      const isNarrow = window.innerWidth < 768;
+      maxScaleDelta = isNarrow ? 3.2 : 7.5;
+      const stageHeight = window.visualViewport?.height ?? window.innerHeight;
+      const visibleHeight = stageHeight - STICKY_TOP_PX;
+      totalScrollable = Math.max(1, runway.offsetHeight - visibleHeight);
+      startOffset = runway.offsetTop - STICKY_TOP_PX;
+    };
 
     const applyProgress = () => {
-      rafId = null;
-      const rect = runway.getBoundingClientRect();
-      const viewportHeight = window.innerHeight - STICKY_TOP_PX;
-      const totalScrollable = Math.max(1, rect.height - viewportHeight);
-      const raw = clampUnit((STICKY_TOP_PX - rect.top) / totalScrollable);
+      const raw = clampUnit((window.scrollY - startOffset) / totalScrollable);
 
       const p1 = smoothStep(clampUnit(raw / PHASE_ONE_END));
       const p2 = smoothStep(
         clampUnit((raw - PHASE_TWO_START) / (1 - PHASE_TWO_START))
       );
 
-      runway.style.setProperty("--p1", p1.toFixed(4));
-      runway.style.setProperty("--p2", p2.toFixed(4));
+      if (refs.gridRef.current) {
+        refs.gridRef.current.style.opacity = (1 - p1 * 0.65).toFixed(3);
+      }
+      if (refs.glowRef.current) {
+        refs.glowRef.current.style.opacity = (0.95 - p1 * 0.85).toFixed(3);
+        refs.glowRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${(
+          1 +
+          p1 * 1.1
+        ).toFixed(3)})`;
+      }
+      if (refs.wordRef.current) {
+        refs.wordRef.current.style.opacity = clampUnit(1 - p2 * 0.85).toFixed(3);
+        refs.wordRef.current.style.transform = `scale(${(
+          1 +
+          p1 * maxScaleDelta
+        ).toFixed(3)})`;
+      }
+
+      const chromeOpacity = clampUnit(1 - p1 * 3.8).toFixed(3);
+      if (refs.topChromeRef.current) {
+        refs.topChromeRef.current.style.opacity = chromeOpacity;
+      }
+      if (refs.specRef.current) {
+        refs.specRef.current.style.opacity = clampUnit(1 - p1 * 4).toFixed(3);
+      }
+      if (refs.dockRef.current) {
+        refs.dockRef.current.style.opacity = chromeOpacity;
+        refs.dockRef.current.style.transform = `translate3d(0, ${(
+          p1 * 24
+        ).toFixed(1)}px, 0)`;
+      }
+      if (refs.curtainRef.current) {
+        refs.curtainRef.current.style.transform = `scaleX(${p2.toFixed(
+          4
+        )}) translateZ(0)`;
+      }
     };
 
     const scheduleUpdate = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(applyProgress);
+      applyProgress();
     };
 
+    const handleResize = () => {
+      measure();
+      applyProgress();
+    };
+
+    measure();
     applyProgress();
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", handleResize);
     };
-  }, [runwayRef, disabled]);
+  }, [refs, disabled]);
 }
