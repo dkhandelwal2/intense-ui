@@ -120,6 +120,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   compress: true,
+  productionBrowserSourceMaps: true,
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },

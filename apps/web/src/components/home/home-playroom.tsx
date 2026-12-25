@@ -188,11 +188,11 @@ export function HomePlayroom() {
                 <Image
                   src="/logo-icon.png"
                   alt=""
-                  width={200}
-                  height={200}
+                  width={256}
+                  height={256}
                   loading="lazy"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 -right-10 select-none sm:-top-16 sm:-right-16 opacity-20 h-48 w-48 sm:h-72 sm:w-72 lg:h-88 lg:w-88"
+                  className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 max-w-none aspect-square object-contain select-none opacity-20 sm:-top-16 sm:-right-16 sm:h-72 sm:w-72 lg:h-88 lg:w-88"
                 />
               </div>
             </HomeSpotlightCard>
