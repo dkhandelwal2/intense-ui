@@ -24,12 +24,15 @@ function smoothStep(value: number): number {
  * cannot cause scroll jank.
  */
 export function useHeroScrollProgress(
-  refs: HeroScrollRefs,
-  disabled: boolean
+  refs: HeroScrollRefs
 ): void {
   useEffect(() => {
     const runway = refs.runwayRef.current;
     if (!runway) return;
+
+    const disabled = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     const resetLayers = () => {
       if (refs.gridRef.current) refs.gridRef.current.style.opacity = "1";
@@ -134,5 +137,5 @@ export function useHeroScrollProgress(
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", handleResize);
     };
-  }, [refs, disabled]);
+  }, [refs]);
 }

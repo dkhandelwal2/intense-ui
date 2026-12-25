@@ -1,15 +1,19 @@
 "use client";
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Check, Copy, Terminal } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
 import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
 import { siteConfig } from "@/config/site";
-import { HOME_EASE, HOME_INSTALL_TABS } from "./constants";
-import { HeroMagneticGrid } from "./hero-magnetic-grid";
+import { HOME_INSTALL_TABS } from "./constants";
 import { useHeroScrollProgress } from "./use-hero-scroll-progress";
+
+const HeroMagneticGrid = dynamic(
+  () => import("./hero-magnetic-grid").then((mod) => mod.HeroMagneticGrid),
+  { ssr: false }
+);
 
 const WORD_TOP = ["I", "N", "T", "E", "N", "S", "E"] as const;
 const WORD_BOTTOM = ["M", "O", "T", "I", "O", "N"] as const;
@@ -25,7 +29,6 @@ export function HomeHero() {
   const dockRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
 
-  const reducedMotion = Boolean(useReducedMotion());
   const cliCommand = HOME_INSTALL_TABS[0].command;
 
   const scrollRefs = useMemo(
@@ -42,7 +45,7 @@ export function HomeHero() {
     []
   );
 
-  useHeroScrollProgress(scrollRefs, reducedMotion);
+  useHeroScrollProgress(scrollRefs);
 
   const handleCopy = useCallback(async () => {
     try {
@@ -61,7 +64,7 @@ export function HomeHero() {
     >
       {/* Sticky Full-Viewport Portal Stage (no overflow on outer section) */}
       <div className="sticky top-20 flex h-[calc(100svh-5rem)] w-full flex-col items-center justify-between overflow-hidden px-4 pb-8 pt-6 [contain:layout_paint] sm:px-6 md:pb-10 md:pt-8">
-        {/* Live Magnetic Dot Canvas */}
+        {/* Live Magnetic Dot Canvas (lazy-loaded off critical LCP path) */}
         <div ref={gridRef} className="absolute inset-0 z-0">
           <HeroMagneticGrid accentColor="#FF0084" />
         </div>
@@ -76,19 +79,14 @@ export function HomeHero() {
 
         {/* Top Metadata */}
         <div ref={topChromeRef} className="relative z-10 w-full max-w-[1440px]">
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: HOME_EASE }}
-            className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground"
-          >
+          <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
             <span>{ENABLED_COMPONENTS_COUNT}+ Primitives</span>
             <span className="hidden sm:inline">Scroll to enter</span>
             <span>React · Tailwind · MIT</span>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Lenis-Style Zooming Vector Wordmark (sharp DOM text, direct ref transforms) */}
+        {/* Lenis-Style Zooming Vector Wordmark (instant SSR LCP, zero Framer Motion) */}
         <div
           ref={wordRef}
           style={{ transformOrigin: "50% 28%" }}
@@ -98,7 +96,7 @@ export function HomeHero() {
             aria-label="Intense Motion"
             className="flex flex-col items-center leading-[0.88] tracking-[-0.055em]"
           >
-            {/* Row 1: Solid interactive letters (pure CSS hover, zero scroll overhead) */}
+            {/* Row 1: Solid interactive letters */}
             <span className="flex items-center justify-center text-[clamp(3.3rem,12.5vw,9.8rem)] font-bold text-zinc-950 dark:text-white">
               {WORD_TOP.map((letter, idx) => (
                 <span
@@ -129,12 +127,7 @@ export function HomeHero() {
 
           {/* Dimension Spec Bar */}
           <div ref={specRef}>
-            <motion.div
-              initial={{ opacity: 0, scaleX: 0.92 }}
-              animate={{ opacity: 1, scaleX: 1 }}
-              transition={{ duration: 0.55, delay: 0.35, ease: HOME_EASE }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 px-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:mt-8 sm:gap-5 sm:text-[10px] sm:tracking-[0.2em]"
-            >
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 px-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:mt-8 sm:gap-5 sm:text-[10px] sm:tracking-[0.2em]">
               <span className="hidden h-px w-10 bg-zinc-300 sm:block dark:bg-white/20" />
               <span className="whitespace-nowrap">Spring Physics</span>
               <span className="h-1 w-1 shrink-0 rounded-full bg-[var(--theme-primary)]" />
@@ -142,18 +135,13 @@ export function HomeHero() {
               <span className="h-1 w-1 shrink-0 rounded-full bg-[var(--theme-primary)]" />
               <span className="whitespace-nowrap">Free Forever</span>
               <span className="hidden h-px w-10 bg-zinc-300 sm:block dark:bg-white/20" />
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Floating Glass Command Dock + Scroll Hint */}
         <div ref={dockRef} className="relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.42, ease: HOME_EASE }}
-            className="flex flex-col items-center gap-4"
-          >
+          <div className="flex flex-col items-center gap-4">
             <div className="flex w-full max-w-fit flex-wrap items-center justify-center gap-2 rounded-full border border-zinc-200/90 bg-white/92 p-2 shadow-xl shadow-black/[0.06] backdrop-blur-sm dark:border-white/12 dark:bg-[#121216]/94 dark:shadow-black/50">
               <Link
                 href={APP_ROUTES.DOCS}
@@ -195,7 +183,7 @@ export function HomeHero() {
               <span>Scroll</span>
               <ArrowDown className="h-3 w-3 animate-bounce" />
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Phase 2 Horizontal Curtain Wipe (matches HomePlayroom bg-background) */}
