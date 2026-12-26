@@ -10,9 +10,9 @@ const TIME_FORMAT_OPTIONS: ReadonlyArray<{
   id: WidgetSettings["timeFormat"];
   label: string;
 }> = [
-  { id: "12h", label: "AM/PM" },
-  { id: "24h", label: "24H" },
-];
+    { id: "12h", label: "AM/PM" },
+    { id: "24h", label: "24H" },
+  ];
 
 interface SettingsSheetRowsProps {
   settings: WidgetSettings;
@@ -75,7 +75,7 @@ export const SettingsSheetRows = React.memo(function SettingsSheetRows({
             <button
               type="button"
               onClick={onLaunchScreensaver}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono font-medium bg-[var(--theme-primary)]/12 hover:bg-[var(--theme-primary)]/20 text-[var(--theme-primary)] border border-[var(--theme-primary)]/25 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono font-medium text-[var(--theme-primary)] border border-[var(--theme-primary)]/25 transition-colors cursor-pointer"
               title="Open screensaver now"
             >
               <Sparkles className="size-3" />

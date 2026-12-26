@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ListFilter } from "lucide-react";
+import { ArrowDownWideNarrow, ArrowUpNarrowWide, ListFilter, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MorphingChartBrandIcon, MorphingChartSwitcherIcon } from "@/assets/svg";
 import { MORPH_BEZIER, resolveItemAccentColor, withColorAlpha } from "./constants";
@@ -132,7 +132,7 @@ export const MorphingChartHeader = React.memo(function MorphingChartHeader({
               "relative inline-flex items-center justify-center gap-1.5 rounded-full text-[12px] font-medium border transition-colors cursor-pointer",
               showFilterLabel ? "px-3 py-1.5" : "h-8 w-8",
               isFilterActive
-                ? "bg-[var(--theme-primary)]/12 border-[var(--theme-primary)]/40 text-[var(--theme-primary)]"
+                ? "border-[var(--theme-primary)]/40 text-[var(--theme-primary)]"
                 : "bg-[#E5E5E7] border-transparent text-[#1C1C1E] hover:bg-[#DCDCDF] dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
             )}
@@ -141,7 +141,7 @@ export const MorphingChartHeader = React.memo(function MorphingChartHeader({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "h-1.5 w-1.5 rounded-full bg-[var(--theme-primary)]",
+                  "h-1.5 w-1.5 rounded-full",
                   !showFilterLabel && "absolute top-1 right-1"
                 )}
               />
@@ -158,37 +158,39 @@ export const MorphingChartHeader = React.memo(function MorphingChartHeader({
                 exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4, scale: 0.96 }}
                 transition={{ duration: 0.16 }}
                 className={cn(
-                  "absolute right-0 top-full mt-1.5 z-40 w-auto rounded-xl p-1.5 border shadow-lg",
+                  "absolute right-0 top-full mt-1.5 z-40 w-auto rounded-md border shadow-lg",
                   "bg-white border-zinc-200 dark:bg-zinc-900 dark:border-zinc-700"
                 )}
               >
                 {(
                   [
-                    { id: "desc", label: sortDescLabel },
-                    { id: "asc", label: sortAscLabel },
+                    { id: "desc", label: sortDescLabel, icon: ArrowDownWideNarrow },
+                    { id: "asc", label: sortAscLabel, icon: ArrowUpNarrowWide },
                   ] as const
-                ).map((opt) => (
+                ).map(({ id, label, icon: Icon }) => (
                   <button
-                    key={opt.id}
+                    key={id}
                     type="button"
-                    onClick={() => selectSort(opt.id)}
+                    onClick={() => selectSort(id)}
                     className={cn(
-                      "w-full text-left px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium transition-colors cursor-pointer whitespace-nowrap",
-                      sortOrder === opt.id
-                        ? "bg-[var(--theme-primary)]/12 text-[var(--theme-primary)]"
+                      "w-full flex items-center gap-1.5 text-left px-2.5 py-1.5 rounded-md text-[11.5px] font-medium transition-colors cursor-pointer whitespace-nowrap",
+                      sortOrder === id
+                        ? "text-[var(--theme-primary)]"
                         : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/60"
                     )}
                   >
-                    {opt.label}
+                    <Icon className="w-3.5 h-3.5 opacity-85 shrink-0" />
+                    <span>{label}</span>
                   </button>
                 ))}
                 {isFilterActive && (
                   <button
                     type="button"
                     onClick={() => selectSort("default")}
-                    className="mt-1 pt-1.5 w-full text-left px-2.5 py-1 border-t border-zinc-100 dark:border-zinc-800 text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
+                    className="pt-1.5 w-full flex items-center gap-1.5 text-left px-2.5 py-1.5 border-t border-zinc-100 dark:border-zinc-800 text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
                   >
-                    {resetFilterLabel}
+                    <RotateCcw className="w-3.5 h-3.5 opacity-85 shrink-0" />
+                    <span>{resetFilterLabel}</span>
                   </button>
                 )}
               </motion.div>

@@ -22,7 +22,7 @@ export { Logo, type LogoProps } from "./header-components";
 export function SiteHeader() {
   const router = useRouter();
   const pathname = usePathname();
-  const isComponentPage = pathname?.startsWith("/docs/components") ?? false;
+  const isComponentPage = /^\/docs\/components\/[^/]+/.test(pathname ?? "");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
