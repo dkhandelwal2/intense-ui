@@ -32,7 +32,7 @@ function PlayroomTileHeader({ tag, title, href }: HomePlayroomHeaderProps) {
       <Link
         href={href}
         aria-label={`Open ${title} documentation`}
-        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:border-[var(--theme-primary)]/60 hover:text-[var(--theme-primary)] dark:border-white/12 dark:text-zinc-300"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-100/90 text-zinc-600 transition-colors hover:bg-[#C80067]/10 hover:text-[#C80067] dark:bg-white/[0.06] dark:text-zinc-300 dark:hover:bg-[#FF4DA6]/15 dark:hover:text-[#FF4DA6]"
       >
         <ArrowUpRight className="h-3.5 w-3.5" />
       </Link>
@@ -52,7 +52,7 @@ function MiniControlsBlock() {
           href={`${APP_ROUTES.COMPONENTS}/button`}
         />
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-4 dark:border-white/8 dark:bg-black/30">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-2xl bg-zinc-100/60 p-4 dark:bg-white/[0.02]">
           <Switch checked={active} onChange={setActive} size="md" />
           <Separator variant="gradient" className="max-w-[140px]" />
           <Button
@@ -99,7 +99,7 @@ export function HomePlayroom() {
               title="Github Activity"
               href={`${APP_ROUTES.COMPONENTS}/github-activity`}
             />
-            <div className="flex flex-1 min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-3 sm:p-4 dark:border-white/8 dark:bg-black/30">
+            <div className="flex flex-1 min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl p-1 sm:p-2">
               <div className="w-full max-w-full overflow-x-auto">
                 <GithubActivity
                   username="octocat"
@@ -120,7 +120,7 @@ export function HomePlayroom() {
               title="Morph Gallery"
               href={`${APP_ROUTES.COMPONENTS}/morph-gallery`}
             />
-            <div className="flex flex-1 min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-3 sm:p-4 dark:border-white/8 dark:bg-black/30">
+            <div className="flex flex-1 min-h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl p-1 sm:p-2">
               <div className="w-full">
                 <MorphGallery maxItems={6} switchOrientation="horizontal" />
               </div>
@@ -136,13 +136,13 @@ export function HomePlayroom() {
               title="Invite Field & Emoji Reaction"
               href={`${APP_ROUTES.COMPONENTS}/invite-field`}
             />
-            <div className="flex flex-1 min-h-[320px] w-full flex-col items-center justify-center gap-7 overflow-visible rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-4 sm:p-5 dark:border-white/8 dark:bg-black/30">
-              <div className="flex w-full justify-center overflow-visible py-4">
+            <div className="flex flex-1 min-h-[320px] w-full flex-col items-center justify-center gap-7 overflow-visible rounded-2xl bg-zinc-100/50 p-4 sm:p-5 dark:bg-white/[0.02]">
+              <div className="flex w-full justify-center overflow-visible">
                 <div className="origin-center scale-[0.6] min-[420px]:scale-[0.7] sm:scale-[0.86] xl:scale-[0.9]">
                   <InviteField />
                 </div>
               </div>
-              <Separator variant="gradient" className="max-w-[200px]" />
+              <Separator variant="gradient" className="max-w-[200px] my-4" />
               <div className="flex justify-center">
                 <EmojiReaction
                   variant="bar"
@@ -164,7 +164,7 @@ export function HomePlayroom() {
               title="Morphing Chart"
               href={`${APP_ROUTES.COMPONENTS}/morphing-chart`}
             />
-            <div className="flex flex-1 min-h-[320px] items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-4 dark:border-white/8 dark:bg-black/30">
+            <div className="flex flex-1 min-h-[320px] items-center justify-center overflow-hidden rounded-2xl bg-zinc-100/50 p-4 dark:bg-white/[0.02]">
               <div className="scale-[0.82] sm:scale-[0.9]">
                 <MorphingChart items={HOME_PLAYROOM_DATA.chartItems} />
               </div>

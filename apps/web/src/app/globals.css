@@ -330,3 +330,12 @@ html[data-theme-vt="active"]::view-transition-new(root) {
     }
   }
 }
+
+@keyframes pillars-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
