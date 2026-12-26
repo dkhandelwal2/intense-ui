@@ -56,17 +56,18 @@ export function HeaderActions({
       <button
         type="button"
         onClick={onOpenSearch}
+        aria-label="Search documentation"
         className={cn(
-          "inline-flex items-center justify-center rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[var(--theme-primary)]/40 hover:text-foreground text-muted-foreground transition-all cursor-pointer shrink-0 group active:scale-95",
+          "inline-flex items-center justify-center rounded-full bg-zinc-100/80 dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] hover:border-[#E10075]/40 dark:hover:border-[#FF2E97]/40 hover:bg-zinc-100 dark:hover:bg-white/[0.09] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all cursor-pointer shrink-0 group active:scale-95",
           "h-10 w-10 sm:h-9 sm:w-auto sm:px-3 sm:gap-2"
         )}
         title="Search documentation (⌘K)"
       >
-        <Search className="h-4 w-4 text-zinc-400 group-hover:text-[var(--theme-primary)] transition-colors" />
-        <span className="hidden sm:inline text-xs text-muted-foreground/80 group-hover:text-foreground transition-colors">
-          Search...
+        <Search className="h-4 w-4 text-zinc-500 dark:text-zinc-400 group-hover:text-[#C80067] dark:group-hover:text-[#FF4DA6] transition-colors" />
+        <span className="hidden sm:inline text-xs text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition-colors">
+          Search
         </span>
-        <kbd className="hidden xl:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono text-muted-foreground/70 bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10">
+        <kbd className="hidden xl:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono text-zinc-500 dark:text-zinc-400 bg-white/80 dark:bg-white/[0.07]">
           ⌘K
         </kbd>
       </button>

@@ -85,7 +85,7 @@ export function ShowcaseCard({
       initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
-      className={`group/card relative flex flex-col justify-between rounded-2xl border border-zinc-200/90 dark:border-white/[0.1] bg-white/90 dark:bg-zinc-950/90 shadow-sm hover:z-30 focus-within:z-30 hover:shadow-xl hover:shadow-black/[0.05] dark:hover:shadow-black/50 hover:border-[var(--theme-primary)]/40 transition-all duration-200 ${spanClass}`}
+      className={`group/card relative flex flex-col justify-between rounded-2xl border border-zinc-200/90 dark:border-white/[0.1] bg-white/90 dark:bg-zinc-950/90 shadow-sm hover:z-30 focus-within:z-30 hover:shadow-xl hover:shadow-black/[0.05] dark:hover:shadow-black/50 hover:border-[var(--theme-primary)]/40 transition-all duration-200 overflow-hidden ${spanClass}`}
     >
       {/* Card Spotlight Glow */}
       <div
@@ -158,9 +158,8 @@ export function ShowcaseCard({
             <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover/link:text-[var(--theme-primary)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all shrink-0" />
           </div>
           <p
-            className={`text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed ${
-              searchQuery?.trim() ? "" : "line-clamp-2 min-h-[2.5rem]"
-            }`}
+            className={`text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed ${searchQuery?.trim() ? "" : "line-clamp-2 min-h-[2.5rem]"
+              }`}
           >
             <HighlightText text={component.description} query={searchQuery} />
           </p>

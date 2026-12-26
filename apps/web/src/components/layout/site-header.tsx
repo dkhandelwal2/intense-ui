@@ -143,6 +143,10 @@ export function SiteHeader() {
       {/* ─── 3. INTERACTIVE SEARCH COMMAND DIALOG MODAL ─── */}
       <HeaderSearchDialog
         isOpen={isSearchOpen}
+        onOpen={() => {
+          if (isMenuOpen) handleCloseMenu();
+          setIsSearchOpen(true);
+        }}
         onClose={() => setIsSearchOpen(false)}
         onNavigate={handleNavigate}
       />

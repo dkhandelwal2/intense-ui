@@ -1,28 +1,56 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, CornerDownLeft } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Search, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { useHeaderSearch } from "@/hooks/use-header-search";
-import { HeaderSearchDialogProps } from "./types";
+import { SEARCH_FILTERS } from "./search-utils";
+import { HeaderSearchResults } from "./header-search-results";
+import { HeaderSearchPreview } from "./header-search-preview";
+import type { HeaderSearchDialogProps } from "./types";
 
 /**
- * Interactive search command dialog modal with keyboard navigation (Cmd+K, Escape, Arrows, Enter)
+ * Liquid-glass two-pane command palette with live preview inspector,
+ * Tab scope cycling, recent history, copyable CLI snippets, and full keyboard navigation.
  */
 export function HeaderSearchDialog({
   isOpen,
+  onOpen,
   onClose,
   onNavigate,
 }: HeaderSearchDialogProps) {
+  const instanceId = useId();
+  const listboxId = `${instanceId}-listbox`;
+  const optionIdPrefix = `${instanceId}-option`;
+
   const {
+    pathname,
     searchInputRef,
+    itemRefs,
     searchQuery,
     setSearchQuery,
+    activeFilter,
+    cycleFilter,
+    filterCounts,
     selectedSearchIndex,
     setSelectedSearchIndex,
-    filteredSearchItems,
-  } = useHeaderSearch({ isOpen, onClose, onNavigate });
+    groups,
+    flatItems,
+    isFallback,
+    activeItem,
+    copiedId,
+    handleCopy,
+    handleSelectItem,
+    handleClearRecent,
+  } = useHeaderSearch({ isOpen, onOpen, onClose, onNavigate });
+
+  const activeDescendantId =
+    flatItems.length > 0 ? `${optionIdPrefix}-${selectedSearchIndex}` : undefined;
+  const activeFilterLabel =
+    SEARCH_FILTERS.find((f) => f.value === activeFilter)?.label ?? "All";
+  const showScopePill = searchQuery.trim().length > 0 || activeFilter !== "All";
+  const isActiveCopied = activeItem ? copiedId === activeItem.id : false;
 
   return (
     <AnimatePresence>
@@ -32,152 +60,148 @@ export function HeaderSearchDialog({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, pointerEvents: "none" }}
-          transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[150] flex items-start justify-center pt-16 sm:pt-24 px-4"
+          transition={{ duration: 0.16 }}
+          className="fixed inset-0 z-[150] flex items-start md:items-center justify-center pt-4 md:pt-0 px-3 sm:px-4"
         >
-          {/* Modal Backdrop */}
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 dark:bg-black/80 backdrop-blur-md"
+            aria-hidden="true"
+            className="fixed inset-0 bg-zinc-950/35 dark:bg-black/65 backdrop-blur-[3px]"
           />
 
-          {/* Modal Window */}
+          {/* Liquid-Glass Two-Pane Command Palette */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -16 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Search components, guides, and pages"
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -16 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-2xl rounded-2xl bg-background/95 dark:bg-zinc-950/95 backdrop-blur-2xl border border-primary/30 shadow-[0_20px_60px_rgba(0,0,0,0.4),0_0_30px_rgba(249,115,22,0.15)] overflow-hidden z-10"
+            className="relative w-full max-w-[760px] h-[min(536px,80dvh)] flex flex-col rounded-[22px] bg-white/92 dark:bg-[#17171a]/92 backdrop-blur-xl ring-1 ring-black/[0.08] dark:ring-white/[0.11] shadow-[0_1px_0_0_rgba(255,255,255,0.8)_inset,0_28px_80px_-18px_rgba(0,0,0,0.28)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.14)_inset,0_34px_90px_-14px_rgba(0,0,0,0.9)] overflow-hidden z-10"
           >
-            {/* Top Search Input */}
-            <div className="flex items-center px-4 border-b border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.02]">
-              <Search className="w-5 h-5 text-muted-foreground shrink-0 mr-3" />
+            {/* Top Search Input Row */}
+            <div className="shrink-0 flex items-center gap-2.5 px-4 sm:px-5 h-14 border-b border-black/[0.07] dark:border-white/[0.08]">
+              <Search className="w-[18px] h-[18px] text-zinc-400 dark:text-zinc-500 shrink-0" />
               <input
                 ref={searchInputRef}
                 type="text"
+                role="combobox"
+                aria-expanded="true"
+                aria-autocomplete="list"
+                aria-controls={listboxId}
+                aria-activedescendant={activeDescendantId}
+                aria-label="Search components, guides, and pages"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search docs, components, CLI... (e.g. Accordion, Installation)"
-                aria-label="Search docs, components, and CLI"
-                className="w-full h-14 bg-transparent text-sm sm:text-base outline-none text-foreground placeholder:text-muted-foreground"
+                placeholder="Search components, guides, pages..."
+                className="w-full h-full bg-transparent text-[15px] outline-none text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
               />
-              {searchQuery ? (
+
+              {/* Inline Scope Pill (cycles on click or Tab) */}
+              {showScopePill && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => {
+                    cycleFilter(1);
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label={`Filter scope: ${activeFilterLabel} (${filterCounts[activeFilter]}). Click or press Tab to switch.`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] font-medium text-zinc-700 dark:text-zinc-300 bg-black/[0.04] dark:bg-white/[0.07] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors cursor-pointer shrink-0"
+                >
+                  <span>{activeFilterLabel}</span>
+                  <span className="font-mono text-[11px] tabular-nums text-zinc-400 dark:text-zinc-500">
+                    {filterCounts[activeFilter]}
+                  </span>
+                  <kbd className="hidden sm:inline-flex items-center justify-center h-4 px-1 rounded bg-black/[0.06] dark:bg-white/[0.08] font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                    ⇥
+                  </kbd>
+                </button>
+              )}
+
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    searchInputRef.current?.focus();
+                  }}
                   aria-label="Clear search query"
                   title="Clear search query"
-                  className="p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-black/[0.06] dark:hover:bg-white/[0.08] text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors cursor-pointer shrink-0"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
-              ) : (
-                <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 font-mono text-[10px] text-muted-foreground">
-                  ESC
-                </kbd>
               )}
             </div>
 
-            {/* Search Results List */}
-            <div className="max-h-[380px] overflow-y-auto p-2">
-              {filteredSearchItems.length === 0 ? (
-                <div className="py-12 px-4 text-center">
-                  <div className="inline-flex items-center justify-center h-10 w-10 rounded-full bg-primary/10 text-primary mb-3">
-                    <Search className="w-5 h-5" />
-                  </div>
-                  <div className="font-semibold text-sm">No matching results found</div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    No results for &quot;{searchQuery}&quot;. Try searching for &quot;Accordion&quot; or &quot;Installation&quot;.
-                  </p>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-1">
-                  {filteredSearchItems.map((item, index) => {
-                    const isSelected = index === selectedSearchIndex;
-                    const Icon = item.icon;
-                    return (
-                      <button
-                        key={item.href + item.title}
-                        onClick={() => onNavigate(item.href)}
-                        onMouseEnter={() => setSelectedSearchIndex(index)}
-                        className={cn(
-                          "w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer group",
-                          isSelected
-                            ? "bg-primary/15 text-foreground border border-primary/30 shadow-xs"
-                            : "hover:bg-black/5 dark:hover:bg-white/5 text-muted-foreground hover:text-foreground border border-transparent"
-                        )}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div
-                            className={cn(
-                              "h-8 w-8 rounded-lg flex items-center justify-center shrink-0 transition-colors",
-                              isSelected
-                                ? "bg-primary text-white"
-                                : "bg-black/5 dark:bg-white/10 text-muted-foreground group-hover:text-foreground"
-                            )}
-                          >
-                            <Icon className="w-4 h-4" />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={cn(
-                                  "text-sm font-semibold truncate",
-                                  isSelected ? "text-primary" : "text-foreground"
-                                )}
-                              >
-                                {item.title}
-                              </span>
-                              <span
-                                className={cn(
-                                  "text-[10px] px-1.5 py-0.2 rounded-full font-bold uppercase",
-                                  item.category === "Guide"
-                                    ? "bg-blue-500/10 text-blue-500 border border-blue-500/20"
-                                    : "bg-primary/10 text-primary border border-primary/20"
-                                )}
-                              >
-                                {item.category}
-                              </span>
-                            </div>
-                            <p className="text-xs text-muted-foreground truncate max-w-md mt-0.5">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 shrink-0 ml-3">
-                          {isSelected && (
-                            <span className="flex items-center gap-1 text-[11px] text-primary font-mono font-medium">
-                              <span>Select</span>
-                              <CornerDownLeft className="w-3.5 h-3.5" />
-                            </span>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Modal Footer with Keyboard Shortcuts */}
-            <div className="px-4 py-3 bg-black/[0.03] dark:bg-white/[0.03] border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px] text-muted-foreground">
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px]">↑</kbd>
-                  <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px]">↓</kbd>
-                  <span>to navigate</span>
-                </span>
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px]">↵</kbd>
-                  <span>to select</span>
-                </span>
+            {/* Split Two-Pane Body */}
+            <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+              {/* Left Pane: Results List */}
+              <div className="relative min-h-0 md:border-r md:border-black/[0.06] md:dark:border-white/[0.07]">
+                <HeaderSearchResults
+                  groups={groups}
+                  query={searchQuery}
+                  selectedIndex={selectedSearchIndex}
+                  currentPath={pathname}
+                  listboxId={listboxId}
+                  optionIdPrefix={optionIdPrefix}
+                  isFallback={isFallback}
+                  onSelectIndex={setSelectedSearchIndex}
+                  onSelectItem={handleSelectItem}
+                  onClearRecent={handleClearRecent}
+                  itemRefs={itemRefs}
+                />
               </div>
-              <span>{filteredSearchItems.length} results</span>
+
+              {/* Right Pane: Live Preview Inspector */}
+              <HeaderSearchPreview
+                item={activeItem}
+                currentPath={pathname}
+                copiedId={copiedId}
+                onCopy={handleCopy}
+              />
+            </div>
+
+            {/* Bottom Utility Bar (non-overlapping flex footer) */}
+            <div className="shrink-0 px-3.5 py-2.5 border-t border-black/[0.06] dark:border-white/[0.07] bg-white/60 dark:bg-[#17171a]/60 flex items-center justify-between gap-2">
+              {/* Left: Quick theme toggle pill */}
+              <div className="flex items-center gap-1.5">
+                <ThemeToggle className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-white/90 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white ring-1 ring-black/[0.08] dark:ring-white/[0.12] shadow-xs transition-colors cursor-pointer p-0" />
+              </div>
+
+              {/* Right: Contextual Primary Action + Close */}
+              <div className="flex items-center gap-1.5">
+                {activeItem && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectItem(activeItem)}
+                    className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/92 dark:bg-zinc-800/92 hover:bg-zinc-100 dark:hover:bg-zinc-700/90 text-[12px] font-medium text-zinc-900 dark:text-zinc-100 ring-1 ring-black/[0.08] dark:ring-white/[0.12] shadow-xs transition-colors cursor-pointer"
+                  >
+                    <span>{isActiveCopied ? "Copied" : activeItem.ctaLabel}</span>
+                    <kbd className="inline-flex items-center justify-center h-4 px-1 rounded bg-black/[0.06] dark:bg-white/[0.1] font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                      ↵
+                    </kbd>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close search dialog"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/92 dark:bg-zinc-800/92 hover:bg-zinc-100 dark:hover:bg-zinc-700/90 text-[12px] font-medium text-zinc-600 dark:text-zinc-300 ring-1 ring-black/[0.08] dark:ring-white/[0.12] shadow-xs transition-colors cursor-pointer"
+                >
+                  <span>Close</span>
+                  <kbd className="inline-flex items-center justify-center h-4 px-1.5 rounded bg-black/[0.06] dark:bg-white/[0.1] font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                    esc
+                  </kbd>
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>

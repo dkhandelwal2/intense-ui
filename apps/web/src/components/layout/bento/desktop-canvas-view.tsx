@@ -89,7 +89,7 @@ export const DesktopCanvasView = React.memo(function DesktopCanvasView({
   const cutoutY = Math.max(260, h - bottomBarHeight - gap);
 
   return (
-    <div className="flex-1 min-h-0 min-w-0 flex flex-row gap-3 items-stretch overflow-hidden">
+    <div className="flex-1 min-h-0 min-w-0 flex flex-row gap-4 items-stretch overflow-hidden">
       {/* Left Column: Molded SVG Frame + Stage + Dock + Cutout */}
       <div ref={leftStageRef} className="relative flex-1 min-h-0 min-w-0 h-full">
         <CanvasBackdropSvg width={w} height={h} dockWidth={dockWidth} cutoutY={cutoutY} hasMeasured={hasMeasured} />
