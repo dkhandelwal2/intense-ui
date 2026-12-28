@@ -178,15 +178,13 @@ export function useHeaderSearch({
     const containerRect = container.getBoundingClientRect();
 
     if (nodeRect.top < containerRect.top + padding) {
-      container.scrollTo({
-        top: Math.max(0, container.scrollTop - (containerRect.top + padding - nodeRect.top)),
-        behavior: "smooth",
-      });
+      container.scrollTop = Math.max(
+        0,
+        container.scrollTop - (containerRect.top + padding - nodeRect.top)
+      );
     } else if (nodeRect.bottom > containerRect.bottom - padding) {
-      container.scrollTo({
-        top: container.scrollTop + (nodeRect.bottom - (containerRect.bottom - padding)),
-        behavior: "smooth",
-      });
+      container.scrollTop =
+        container.scrollTop + (nodeRect.bottom - (containerRect.bottom - padding));
     }
   }, [selectedSearchIndex, isOpen]);
 

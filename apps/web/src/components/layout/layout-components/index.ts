@@ -10,6 +10,7 @@ export { ComponentSidebarHeader } from "./component-sidebar-header";
 export { PreviewTabContent } from "./preview-tab-content";
 export { InstallTabContent } from "@/components/showcases/cli-installation";
 export { CodeTabContent } from "./code-tab-content";
+export { BottomSheet } from "./bottom-sheet";
 export { ComponentBottomSheet } from "./component-bottom-sheet";
 export { ComponentInspectorSidebar } from "./component-inspector-sidebar";
 export { ComponentTabPanel } from "./component-tab-panel";

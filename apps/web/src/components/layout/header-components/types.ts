@@ -64,6 +64,11 @@ export interface HeaderSearchDialogProps {
   onNavigate: (href: string) => void;
 }
 
+export interface HeaderSettingsDialogProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
 export interface HeaderSearchResultsProps {
   groups: SearchGroup[];
   query: string;

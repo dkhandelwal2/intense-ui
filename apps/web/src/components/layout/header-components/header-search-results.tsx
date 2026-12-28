@@ -1,17 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { HeaderSearchResultsProps } from "./types";
-
-const ACTIVE_PILL_SPRING = {
-  type: "spring" as const,
-  stiffness: 520,
-  damping: 38,
-  mass: 0.6,
-};
 
 function HighlightedText({ text, query }: { text: string; query: string }) {
   const trimmed = query.trim();
@@ -99,21 +91,14 @@ export function HeaderSearchResults({
                   onClick={() => onSelectItem(item)}
                   onMouseEnter={() => onSelectIndex(flatIndex)}
                   className={cn(
-                    "relative w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-[10px] text-left transition-colors cursor-pointer",
+                    "relative w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-[10px] text-left transition-colors duration-100 cursor-pointer",
                     isSelected
-                      ? "text-zinc-950 dark:text-white"
-                      : "text-zinc-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.045]"
+                      ? "bg-black/[0.065] dark:bg-white/[0.1] text-zinc-950 dark:text-white shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.1)]"
+                      : "text-zinc-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.045]",
+                    flatIndex === groups.flatMap((g) => g.items).length - 1 && "mb-13"
                   )}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="header-search-active-pill"
-                      transition={ACTIVE_PILL_SPRING}
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-[10px] bg-black/[0.06] dark:bg-white/[0.09] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.1)] pointer-events-none"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center gap-2.5 min-w-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <div
                       className={cn(
                         "h-7 w-7 rounded-[8px] bg-gradient-to-br flex items-center justify-center shrink-0 text-white shadow-xs ring-1 ring-white/20",
@@ -129,7 +114,7 @@ export function HeaderSearchResults({
 
                   <span
                     className={cn(
-                      "relative z-10 text-[11px] shrink-0 font-normal",
+                      "text-[11px] shrink-0 font-normal",
                       isCurrent
                         ? "text-[#C80067] dark:text-[#FF4DA6] font-medium"
                         : "text-zinc-400 dark:text-zinc-500"

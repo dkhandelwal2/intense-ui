@@ -30,13 +30,7 @@ export function HeaderSearchPreview({
   const isCopied = copiedId === item.id;
 
   return (
-    <motion.div
-      key={item.id}
-      initial={{ opacity: 0.55, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={PREVIEW_TRANSITION}
-      className="hidden md:flex flex-col justify-between gap-5 p-5 pb-6 min-w-0"
-    >
+    <div className="hidden md:flex flex-col justify-between gap-5 p-5 pb-13 min-w-0">
       <div>
         {/* Centered visual preview card inspired by liquid-glass Spotlight inspector */}
         <div className="relative h-36 rounded-2xl bg-zinc-100/80 dark:bg-white/[0.04] ring-1 ring-black/[0.05] dark:ring-white/[0.06] flex items-center justify-center overflow-hidden mb-4">
@@ -44,14 +38,18 @@ export function HeaderSearchPreview({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(225,0,117,0.08),transparent_68%)] dark:bg-[radial-gradient(circle_at_50%_45%,rgba(255,31,145,0.12),transparent_68%)]"
           />
-          <div
+          <motion.div
+            key={item.id}
+            initial={{ scale: 0.92, opacity: 0.7 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={PREVIEW_TRANSITION}
             className={cn(
               "relative h-16 w-16 rounded-[18px] bg-gradient-to-br flex items-center justify-center text-white shadow-[0_14px_30px_-8px_rgba(0,0,0,0.28)] ring-1 ring-white/25",
               item.iconBg
             )}
           >
             <Icon className="w-8 h-8" strokeWidth={1.85} />
-          </div>
+          </motion.div>
           {item.slug && (
             <span className="absolute bottom-3 inset-x-3 text-center font-mono text-[10px] text-zinc-500 dark:text-zinc-400 truncate">
               @intense-ui/{item.slug}
@@ -119,6 +117,6 @@ export function HeaderSearchPreview({
           </span>
         </button>
       )}
-    </motion.div>
+    </div>
   );
 }

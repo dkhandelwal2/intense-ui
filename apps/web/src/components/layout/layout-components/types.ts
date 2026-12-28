@@ -28,6 +28,23 @@ export interface ComponentPageLayoutProps {
 }
 
 
+export interface BottomSheetProps {
+  isOpen: boolean;
+  onClose: () => void;
+  ariaLabel: string;
+  header?: React.ReactNode;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+  contentRef?: React.RefObject<HTMLDivElement | null>;
+  backdropClassName?: string;
+  panelClassName?: string;
+  headerClassName?: string;
+  contentClassName?: string;
+  dragDismissOffset?: number;
+  dragDismissVelocity?: number;
+  lockBodyScroll?: boolean;
+}
+
 export interface ComponentSidebarHeaderProps {
   title: string;
   slug?: string;
