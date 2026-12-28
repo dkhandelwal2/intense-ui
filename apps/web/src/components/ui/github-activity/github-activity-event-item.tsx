@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Tag,
   Star,
@@ -62,6 +62,13 @@ export function GithubActivityEventItem({
   className,
 }: GithubActivityEventItemProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const Icon = EVENT_ICONS[event.type] || AnimatedCommitIcon;
   const iconStyle = EVENT_COLOR_CLASSES[event.type] || EVENT_COLOR_CLASSES.commit;
 
@@ -70,7 +77,11 @@ export function GithubActivityEventItem({
     if (!event.sha) return;
     navigator.clipboard.writeText(event.sha);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 1500);
   };
 
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, Navigation2, Radio } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -28,6 +28,13 @@ export function LocationCardBarcode({
   ...props
 }: LocationCardBarcodeProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   // Defaults aligned with Pinterest reference (Brooklyn GPS check-in)
   const title = metadata?.title || metadata?.place || "BROOKLYN";
@@ -51,7 +58,11 @@ export function LocationCardBarcode({
       navigator.clipboard.writeText(coordinates || value);
       setCopied(true);
       toast.success("Coordinates copied to clipboard!");
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     }
   };
 

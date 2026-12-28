@@ -103,8 +103,10 @@ export function DocsHolodeckStage() {
           e.preventDefault();
           if (cooldownRef.current) return;
           cooldownRef.current = true;
-          setTimeout(() => {
+          if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+          cooldownTimerRef.current = setTimeout(() => {
             cooldownRef.current = false;
+            cooldownTimerRef.current = null;
           }, 650);
 
           const nextStep = activeStep + 1;
@@ -117,8 +119,10 @@ export function DocsHolodeckStage() {
           e.preventDefault();
           if (cooldownRef.current) return;
           cooldownRef.current = true;
-          setTimeout(() => {
+          if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+          cooldownTimerRef.current = setTimeout(() => {
             cooldownRef.current = false;
+            cooldownTimerRef.current = null;
           }, 650);
 
           const prevStep = activeStep - 1;
@@ -128,9 +132,11 @@ export function DocsHolodeckStage() {
       }
     };
 
+    const cooldownTimerRef: { current: ReturnType<typeof setTimeout> | null } = { current: null };
     window.addEventListener("wheel", handleWheel, { passive: false });
     return () => {
       window.removeEventListener("wheel", handleWheel);
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
     };
   }, []);
 

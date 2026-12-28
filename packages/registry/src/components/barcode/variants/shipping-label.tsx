@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, Plane, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BarcodeSVG } from "../barcode-svg";
@@ -32,6 +32,13 @@ export function ShippingLabelBarcode({
   className,
 }: BarcodeProps) {
   const [copiedId, setCopiedId] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const accent = accentColor || metadata?.accentColor || "#f59e0b";
   const { carrier = "GLOBAL AIR CARGO", subtitle = "FREIGHT WAYBILL // EXPEDITE", weight = "2.45 KG", badge = "PRIORITY 1 // AIR" } = metadata || {};
   const { from = "JFK", fromCity = "NEW YORK, NY", to = "ORD-04", toCity = "CHICAGO O'HARE" } = metadata || {};
@@ -51,7 +58,11 @@ export function ShippingLabelBarcode({
     if (!trackingId) return;
     navigator.clipboard?.writeText(trackingId);
     setCopiedId(true);
-    setTimeout(() => setCopiedId(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopiedId(false);
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   return (

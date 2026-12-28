@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, Link2 } from "lucide-react";
 import type { LegalSection } from "@/config/legal-docs";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,13 @@ export const LegalSectionCard = React.memo(function LegalSectionCard({
   isActive,
 }: LegalSectionCardProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const numLabel = String(index + 1).padStart(2, "0");
   const cleanTitle = section.title.replace(/^\d+\.\s*/, "");
 
@@ -26,7 +33,11 @@ export const LegalSectionCard = React.memo(function LegalSectionCard({
     navigator.clipboard?.writeText(url);
     window.history.replaceState(null, "", `#${section.id}`);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 1600);
   };
 
   return (

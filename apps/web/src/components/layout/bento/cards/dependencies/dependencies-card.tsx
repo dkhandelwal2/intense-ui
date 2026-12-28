@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { Package } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DependenciesCardProps } from "../../types";
@@ -22,12 +22,23 @@ export const DependenciesCard = React.memo(function DependenciesCard({
 }: DependenciesCardProps) {
   const [depFilter, setDepFilter] = useState<"all" | "direct" | "peer">("all");
   const [copiedChip, setCopiedChip] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const copyChip = useCallback(
     (name: string) => {
       navigator.clipboard.writeText(getPackageInstallCommand(name, packageManager));
       setCopiedChip(name);
-      setTimeout(() => setCopiedChip(null), 1500);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedChip(null);
+        copyTimerRef.current = null;
+      }, 1500);
     },
     [packageManager]
   );

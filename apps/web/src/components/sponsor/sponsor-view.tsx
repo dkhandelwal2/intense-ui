@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Mail, ArrowRight, ShieldCheck, Copy, Check } from "lucide-react";
 import { GithubIcon, XTwitterIcon } from "@/assets/icons";
@@ -18,6 +18,13 @@ export function SponsorView() {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly");
   const [previewBrand, setPreviewBrand] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const { rates, isLive } = useExchangeRates();
   const tiersRef = useRef<HTMLElement>(null);
 
@@ -29,7 +36,11 @@ export function SponsorView() {
     try {
       await navigator.clipboard.writeText(EXTERNAL_LINKS.EMAIL);
       setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedEmail(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       // Clipboard blocked
     }

@@ -9,6 +9,7 @@ import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { cn } from "@/lib/utils";
 import { modernLightTheme } from "@/lib/code-theme";
 import { PackageManager, PackageManagerDropdown } from "./package-manager";
+import { ShadcnInitInfoTooltip } from "./shadcn-init-info-tooltip";
 import { WindowDots } from "./window-header";
 
 export interface CodeBlockProps {
@@ -21,6 +22,7 @@ export interface CodeBlockProps {
   showLineNumbers?: boolean;
   packageManager?: PackageManager;
   onPackageManagerChange?: (pm: PackageManager) => void;
+  infoTooltip?: React.ReactNode;
 }
 
 export const CodeBlock = React.memo(function CodeBlock({
@@ -33,21 +35,32 @@ export const CodeBlock = React.memo(function CodeBlock({
   showLineNumbers = false,
   packageManager,
   onPackageManagerChange,
+  infoTooltip,
 }: CodeBlockProps) {
   const [hasCopied, setHasCopied] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
+  const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const { resolvedTheme } = useTheme();
 
   React.useEffect(() => {
     setMounted(true);
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
   }, []);
 
   const onCopy = React.useCallback(() => {
     navigator.clipboard.writeText(code);
     setHasCopied(true);
     toast.success("Copied to clipboard!");
-    setTimeout(() => {
+    if (copyTimeoutRef.current) {
+      clearTimeout(copyTimeoutRef.current);
+    }
+    copyTimeoutRef.current = setTimeout(() => {
       setHasCopied(false);
+      copyTimeoutRef.current = null;
     }, 2000);
   }, [code]);
 
@@ -71,15 +84,18 @@ export const CodeBlock = React.memo(function CodeBlock({
           <span className="text-[var(--theme-primary)] font-bold select-none shrink-0">&gt;</span>
           <span className="text-zinc-800 dark:text-zinc-200 whitespace-nowrap select-all font-medium">{code}</span>
         </div>
-        <button
-          type="button"
-          onClick={onCopy}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 shadow-xs transition-all shrink-0 active:scale-95 cursor-pointer"
-          title="Copy command"
-        >
-          {hasCopied ? <Check className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-          <span className="sr-only">Copy</span>
-        </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {infoTooltip ?? (code.includes("shadcn@latest init") ? <ShadcnInitInfoTooltip /> : null)}
+          <button
+            type="button"
+            onClick={onCopy}
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 shadow-xs transition-all shrink-0 active:scale-95 cursor-pointer"
+            title="Copy command"
+          >
+            {hasCopied ? <Check className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span className="sr-only">Copy</span>
+          </button>
+        </div>
       </div>
     );
   }

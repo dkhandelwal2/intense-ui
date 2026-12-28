@@ -33,7 +33,8 @@ export function PackageManagerDropdown({
   const menuRef = useRef<HTMLDivElement>(null);
 
   const [coords, setCoords] = useState<{
-    top: number;
+    top?: number;
+    bottom?: number;
     left: number;
     width: number;
     isFlipped: boolean;
@@ -46,16 +47,25 @@ export function PackageManagerDropdown({
   const updateCoords = useCallback(() => {
     if (!buttonRef.current) return;
     const rect = buttonRef.current.getBoundingClientRect();
-    const menuHeight = size === "sm" ? 116 : 124;
+    const estimatedHeight = size === "sm" ? 136 : 144;
     const spaceBelow = window.innerHeight - rect.bottom;
-    const shouldFlip = spaceBelow < menuHeight && rect.top > menuHeight;
+    const shouldFlip = spaceBelow < estimatedHeight && rect.top > estimatedHeight;
 
-    setCoords({
-      top: shouldFlip ? rect.top - menuHeight : rect.bottom,
-      left: rect.left,
-      width: rect.width,
-      isFlipped: shouldFlip,
-    });
+    setCoords(
+      shouldFlip
+        ? {
+          bottom: window.innerHeight - rect.top,
+          left: rect.left,
+          width: rect.width,
+          isFlipped: true,
+        }
+        : {
+          top: rect.bottom,
+          left: rect.left,
+          width: rect.width,
+          isFlipped: false,
+        }
+    );
   }, [size]);
 
   // Track scroll and resize across all containers
@@ -63,15 +73,23 @@ export function PackageManagerDropdown({
     if (!isOpen) return;
     updateCoords();
 
-    const handleScrollOrResize = () => {
+    const handleScroll = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Node && menuRef.current?.contains(target)) {
+        return;
+      }
+      setIsOpen(false);
+    };
+
+    const handleResize = () => {
       updateCoords();
     };
 
-    window.addEventListener("scroll", handleScrollOrResize, true);
-    window.addEventListener("resize", handleScrollOrResize);
+    window.addEventListener("scroll", handleScroll, true);
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener("scroll", handleScrollOrResize, true);
-      window.removeEventListener("resize", handleScrollOrResize);
+      window.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("resize", handleResize);
     };
   }, [isOpen, updateCoords]);
 
@@ -114,15 +132,16 @@ export function PackageManagerDropdown({
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={cn(
-          "inline-flex items-center justify-between gap-1 rounded-lg border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 font-mono font-medium transition-colors cursor-pointer select-none shrink-0",
+          "inline-flex items-center justify-between gap-1 rounded-lg border bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-800 dark:text-zinc-200 font-mono font-medium transition-colors cursor-pointer select-none shrink-0",
+          !isOpen && "border-black/10 dark:border-white/10",
           size === "sm" ? "h-7 w-[84px] px-2 text-[11px]" : "h-8 w-[90px] px-2.5 text-xs",
+          className,
           isOpen &&
           (coords.isFlipped
-            ? "rounded-t-none border-t-transparent ring-1 ring-[var(--theme-primary)]/40 border-[var(--theme-primary)]/40 bg-black/10 dark:bg-white/10"
-            : "rounded-b-none border-b-transparent ring-1 ring-[var(--theme-primary)]/40 border-[var(--theme-primary)]/40 bg-black/10 dark:bg-white/10"),
-          className
+            ? "rounded-t-none border-[var(--theme-primary)]/40 border-t-transparent bg-white dark:bg-[#141416]"
+            : "rounded-b-none border-[var(--theme-primary)]/40 border-b-transparent bg-white dark:bg-[#141416]")
         )}
-        title="Select package manager"
+        aria-label="Select package manager"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
       >
@@ -155,15 +174,16 @@ export function PackageManagerDropdown({
                 style={{
                   position: "fixed",
                   top: coords.top,
+                  bottom: coords.bottom,
                   left: coords.left,
                   width: coords.width,
                   zIndex: 9999,
                 }}
                 className={cn(
-                  "bg-white/95 dark:bg-[#141416]/98 backdrop-blur-xl border border-black/10 dark:border-white/10 shadow-xl shadow-black/30 p-0.5 flex flex-col gap-0.5 select-none overflow-hidden",
+                  "bg-white dark:bg-[#141416] border border-[var(--theme-primary)]/40 shadow-xl shadow-black/25 p-1 flex flex-col gap-0.5 select-none overflow-hidden",
                   coords.isFlipped
-                    ? "rounded-t-lg origin-bottom border-b-0 border-[var(--theme-primary)]/40 ring-1 ring-[var(--theme-primary)]/40"
-                    : "rounded-b-lg origin-top border-t-0 border-[var(--theme-primary)]/40 ring-1 ring-[var(--theme-primary)]/40"
+                    ? "rounded-t-lg origin-bottom border-b-0"
+                    : "rounded-b-lg origin-top border-t-0"
                 )}
                 role="listbox"
               >
@@ -178,9 +198,9 @@ export function PackageManagerDropdown({
                         setIsOpen(false);
                       }}
                       className={cn(
-                        "w-full flex items-center justify-between px-1.5 py-1 rounded text-[11px] font-mono transition-colors cursor-pointer group",
+                        "w-full flex items-center justify-between px-1.5 py-1 rounded-md text-[11px] font-mono transition-colors cursor-pointer group",
                         isSelected
-                          ? "bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] font-bold"
+                          ? "text-[var(--theme-primary)] font-bold"
                           : "text-zinc-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/5 hover:text-zinc-950 dark:hover:text-white"
                       )}
                       role="option"

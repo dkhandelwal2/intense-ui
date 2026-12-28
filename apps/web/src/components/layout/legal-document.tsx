@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -37,11 +37,22 @@ export function LegalDocument({ doc }: LegalDocumentProps) {
   const { activeSectionId, scrollProgress, lockActiveSection } =
     useLegalScrollSpy(doc.sections);
   const [emailCopied, setEmailCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(EXTERNAL_LINKS.EMAIL);
     setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 1800);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setEmailCopied(false);
+      copyTimerRef.current = null;
+    }, 1800);
   };
 
   return (

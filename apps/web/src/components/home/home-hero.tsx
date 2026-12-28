@@ -1,17 +1,41 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, Copy, Terminal } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
 import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
+import { getShadcnInitCommand } from "@/config/registry";
 import { siteConfig } from "@/config/site";
-import { HOME_INSTALL_TABS } from "./constants";
+import type { PackageManager } from "@/components/docs/package-manager";
 import { useHeroScrollProgress } from "./use-hero-scroll-progress";
 
 const HeroMagneticGrid = dynamic(
   () => import("./hero-magnetic-grid").then((mod) => mod.HeroMagneticGrid),
+  { ssr: false }
+);
+
+const PackageManagerDropdown = dynamic(
+  () =>
+    import("@/components/docs/package-manager").then(
+      (mod) => mod.PackageManagerDropdown
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <span className="inline-flex h-7 w-[84px] items-center justify-center rounded-lg border border-black/10 bg-black/5 px-2 font-mono text-[11px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300">
+        npm
+      </span>
+    ),
+  }
+);
+
+const ShadcnInitInfoTooltip = dynamic(
+  () =>
+    import("@/components/docs/shadcn-init-info-tooltip").then(
+      (mod) => mod.ShadcnInitInfoTooltip
+    ),
   { ssr: false }
 );
 
@@ -20,6 +44,14 @@ const WORD_BOTTOM = ["M", "O", "T", "I", "O", "N"] as const;
 
 export function HomeHero() {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const runwayRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
@@ -29,7 +61,7 @@ export function HomeHero() {
   const dockRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
 
-  const cliCommand = HOME_INSTALL_TABS[0].command;
+  const cliCommand = getShadcnInitCommand(packageManager);
 
   const scrollRefs = useMemo(
     () => ({
@@ -51,11 +83,28 @@ export function HomeHero() {
     try {
       await navigator.clipboard.writeText(cliCommand);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       setCopied(false);
     }
   }, [cliCommand]);
+
+  const handleScrollToPlayroom = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      const target = document.getElementById("playroom");
+      if (!target) return;
+      e.preventDefault();
+      const headerOffset = 72;
+      const top =
+        target.getBoundingClientRect().top + window.scrollY - headerOffset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    },
+    []
+  );
 
   return (
     <section
@@ -98,16 +147,33 @@ export function HomeHero() {
           >
             {/* Row 1: Solid interactive letters */}
             <span className="flex items-center justify-center text-[clamp(3.3rem,12.5vw,9.8rem)] font-bold text-zinc-950 dark:text-white">
-              {WORD_TOP.map((letter, idx) => (
-                <span
-                  key={`top-${idx}`}
-                  className={`inline-block cursor-pointer transition-[color,transform] duration-200 ease-out hover:-translate-y-3 hover:scale-[1.06] hover:text-[var(--theme-primary)] ${
-                    idx % 2 === 0 ? "hover:-rotate-3" : "hover:rotate-3"
-                  }`}
-                >
-                  {letter}
-                </span>
-              ))}
+              {WORD_TOP.map((letter, idx) =>
+                idx === 0 ? (
+                  <span
+                    key={`top-${idx}`}
+                    className="group/letter relative inline-block cursor-pointer transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-3 hover:scale-[1.06] hover:-rotate-3"
+                  >
+                    <span className="block bg-[linear-gradient(to_right,var(--theme-primary)_50%,#09090b_50%)] dark:bg-[linear-gradient(to_right,var(--theme-primary)_50%,#ffffff_50%)] bg-clip-text text-transparent transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/letter:opacity-0">
+                      {letter}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 block bg-[linear-gradient(to_right,#09090b_50%,var(--theme-primary)_50%)] dark:bg-[linear-gradient(to_right,#ffffff_50%,var(--theme-primary)_50%)] bg-clip-text text-transparent opacity-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/letter:opacity-100"
+                    >
+                      {letter}
+                    </span>
+                  </span>
+                ) : (
+                  <span
+                    key={`top-${idx}`}
+                    className={`inline-block cursor-pointer transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-3 hover:scale-[1.06] hover:text-[var(--theme-primary)] ${
+                      idx % 2 === 0 ? "hover:-rotate-3" : "hover:rotate-3"
+                    }`}
+                  >
+                    {letter}
+                  </span>
+                )
+              )}
             </span>
 
             {/* Row 2: Stroke-outline interactive letters */}
@@ -115,7 +181,7 @@ export function HomeHero() {
               {WORD_BOTTOM.map((letter, idx) => (
                 <span
                   key={`bot-${idx}`}
-                  className={`inline-block cursor-pointer text-transparent [-webkit-text-stroke:1.5px_var(--theme-primary)] sm:[-webkit-text-stroke:2px_var(--theme-primary)] transition-[color,transform] duration-200 ease-out hover:-translate-y-2.5 hover:scale-[1.05] hover:text-[var(--theme-primary)] ${
+                  className={`inline-block cursor-pointer text-transparent [-webkit-text-stroke:1.5px_var(--theme-primary)] sm:[-webkit-text-stroke:2px_var(--theme-primary)] transition-[color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2.5 hover:scale-[1.05] hover:text-[var(--theme-primary)] ${
                     idx % 2 === 0 ? "hover:rotate-3" : "hover:-rotate-3"
                   }`}
                 >
@@ -151,20 +217,36 @@ export function HomeHero() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
-              <button
-                type="button"
-                onClick={handleCopy}
-                aria-label={copied ? "Command copied" : "Copy install command"}
-                className="hidden h-11 cursor-pointer items-center gap-2 rounded-full bg-zinc-100/90 px-4 font-mono text-xs text-foreground transition-colors hover:bg-zinc-200/80 sm:inline-flex dark:bg-white/[0.06] dark:hover:bg-white/[0.12]"
-              >
-                <Terminal className="h-3.5 w-3.5 text-muted-foreground" />
-                <span>{cliCommand}</span>
-                {copied ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5 text-muted-foreground" />
-                )}
-              </button>
+              <div className="hidden h-11 items-center gap-2 rounded-full bg-zinc-100/90 pl-2 pr-3 font-mono text-xs text-foreground sm:inline-flex dark:bg-white/[0.06]">
+                <PackageManagerDropdown
+                  value={packageManager}
+                  onChange={setPackageManager}
+                  size="sm"
+                />
+                <span className="h-4 w-px bg-zinc-300 dark:bg-white/15" />
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  aria-label={copied ? "Command copied" : "Copy install command"}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full py-1 pl-1 pr-1.5 transition-colors hover:text-[var(--theme-primary)]"
+                >
+                  <Terminal className="h-3.5 w-3.5 text-muted-foreground" />
+                  <span className="whitespace-nowrap">{cliCommand}</span>
+                </button>
+                <ShadcnInitInfoTooltip position="top" />
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  aria-label={copied ? "Command copied" : "Copy install command"}
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-black/5 hover:text-[var(--theme-primary)] dark:hover:bg-white/10"
+                >
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
 
               <Link
                 href={siteConfig.links.github}
@@ -178,6 +260,7 @@ export function HomeHero() {
 
             <a
               href="#playroom"
+              onClick={handleScrollToPlayroom}
               className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-[var(--theme-primary)]"
             >
               <span>Scroll</span>

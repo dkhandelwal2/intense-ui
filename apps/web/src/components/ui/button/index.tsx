@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
@@ -20,6 +20,15 @@ export function Button({
   confirmType, holdDuration, onConfirm, onClick, disabled, ...props
 }: ButtonProps) {
   const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
+  const rippleTimersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+
+  useEffect(() => {
+    const timers = rippleTimersRef.current;
+    return () => {
+      timers.forEach((id) => clearTimeout(id));
+      timers.clear();
+    };
+  }, []);
 
   if (variant === "share") {
     return <ShareButton size={size === "icon" ? "md" : size} color={color} shareVariant={shareVariant} platforms={platforms} onShare={onShare} className={className} />;
@@ -42,7 +51,11 @@ export function Button({
     if (variant === "ripple") {
       const rect = e.currentTarget.getBoundingClientRect(), id = Date.now();
       setRipples((prev) => [...prev, { x: e.clientX - rect.left, y: e.clientY - rect.top, id }]);
-      setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 600);
+      const timerId = setTimeout(() => {
+        rippleTimersRef.current.delete(timerId);
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 600);
+      rippleTimersRef.current.add(timerId);
     }
     onClick?.(e);
   };

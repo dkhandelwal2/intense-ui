@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useRef } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { BarcodeSVGProps } from "./types";
@@ -27,6 +27,13 @@ export function BarcodeSVG({
 }: BarcodeSVGProps) {
   const [copied, setCopied] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const encoded = useMemo(() => encodeBarcode(format, value), [format, value]);
 
   const { pathData, svgWidth, svgHeight, badgeDim } = useMemo(() => {
@@ -76,7 +83,11 @@ export function BarcodeSVG({
     if (!value) return;
     navigator.clipboard?.writeText(value);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   const handleDownload = () => {

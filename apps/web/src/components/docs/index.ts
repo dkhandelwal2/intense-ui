@@ -12,6 +12,8 @@ export { OpenSourceCard, LicenseCard, ContactCard, GithubIcon, XTwitterIcon } fr
 export { ScrollMotionSection, SidebarMotionSection } from "@/components/layout/scroll-motion-section";
 export type { ScrollMotionSectionProps, SidebarMotionSectionProps } from "@/components/layout/scroll-motion-section";
 export { CodeBlock } from "./code-block";
+export { ShadcnInitInfoTooltip } from "./shadcn-init-info-tooltip";
+export type { ShadcnInitInfoTooltipProps } from "./shadcn-init-info-tooltip";
 export { SyntaxHighlighter } from "./code-highlighter";
 export { PackageManagerDropdown } from "./package-manager";
 export type { PackageManager } from "./package-manager";

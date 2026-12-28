@@ -3,21 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Terminal, Check, Copy, Flame } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowRight, Flame } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
 import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
+import { getShadcnInitCommand } from "@/config/registry";
+import { CodeBlock, type PackageManager } from "@/components/docs";
 
 export function DocsHero() {
-  const [copied, setCopied] = useState(false);
-  const cliCommand = "npx intense-ui add signature-pad";
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(cliCommand);
-    setCopied(true);
-    toast.success("Command copied to clipboard!");
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
 
   return (
     <div className="relative w-full pt-4 sm:pt-8 pb-10 sm:pb-14 flex flex-col items-center text-center select-none overflow-visible">
@@ -63,12 +56,12 @@ export function DocsHero() {
         island widgets directly into your React &amp; Tailwind CSS codebase. Zero monolithic lock-in.
       </motion.p>
 
-      {/* 5. Action Buttons & Quick Copy */}
+      {/* 5. Action Buttons & Shared Tabbed CLI Install Card */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.15 }}
-        className="mt-8 flex flex-wrap items-center justify-center gap-3 w-full max-w-md sm:max-w-none"
+        className="mt-8 flex flex-col items-center justify-center gap-4 w-full"
       >
         <Link
           href={APP_ROUTES.INSTALLATION}
@@ -78,21 +71,13 @@ export function DocsHero() {
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
         </Link>
 
-        {/* Quick CLI Copy Pill */}
-        <button
-          type="button"
-          onClick={handleCopy}
-          aria-label="Copy CLI install command"
-          className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-zinc-100/90 dark:bg-zinc-800/90 border border-zinc-200/90 dark:border-zinc-700/90 text-zinc-800 dark:text-zinc-200 font-mono text-xs hover:border-[var(--theme-primary)]/60 transition-all cursor-pointer active:scale-95 shadow-sm"
-        >
-          <Terminal className="w-3.5 h-3.5 text-zinc-400" />
-          <span>{cliCommand}</span>
-          {copied ? (
-            <Check className="w-3.5 h-3.5 text-emerald-500" />
-          ) : (
-            <Copy className="w-3.5 h-3.5 text-zinc-400" />
-          )}
-        </button>
+        <CodeBlock
+          code={getShadcnInitCommand(packageManager)}
+          language="bash"
+          packageManager={packageManager}
+          onPackageManagerChange={setPackageManager}
+          className="w-full max-w-md text-left"
+        />
       </motion.div>
 
       {/* 6. Floating Metrics Capsule */}

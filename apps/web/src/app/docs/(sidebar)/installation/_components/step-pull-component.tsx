@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Package,
@@ -41,6 +41,16 @@ export function StepPullComponent({
   const [hasCopied, setHasCopied] = useState(false);
   const [isSimulating, setIsSimulating] = useState(false);
   const [simStep, setSimStep] = useState(0);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const simTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      simTimersRef.current.forEach((id) => clearTimeout(id));
+      simTimersRef.current = [];
+    };
+  }, []);
 
   const currentAddCmd = getAddCommand(selectedPm, selectedComp);
 
@@ -48,22 +58,29 @@ export function StepPullComponent({
     navigator.clipboard.writeText(currentAddCmd);
     setHasCopied(true);
     toast.success("Command copied to clipboard!");
-    setTimeout(() => setHasCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setHasCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   const handleSimulate = () => {
     if (isSimulating) return;
+    simTimersRef.current.forEach((id) => clearTimeout(id));
     setIsSimulating(true);
     setSimStep(1);
 
-    setTimeout(() => setSimStep(2), 500);
-    setTimeout(() => setSimStep(3), 1100);
-    setTimeout(() => setSimStep(4), 1700);
-    setTimeout(() => {
-      setSimStep(5);
-      setIsSimulating(false);
-      toast.success(`Simulation of ${selectedComp} completed!`);
-    }, 2400);
+    simTimersRef.current = [
+      setTimeout(() => setSimStep(2), 500),
+      setTimeout(() => setSimStep(3), 1100),
+      setTimeout(() => setSimStep(4), 1700),
+      setTimeout(() => {
+        setSimStep(5);
+        setIsSimulating(false);
+        toast.success(`Simulation of ${selectedComp} completed!`);
+      }, 2400),
+    ];
   };
 
   return (

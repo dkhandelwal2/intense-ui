@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Terminal } from "lucide-react";
@@ -58,6 +58,13 @@ export function ShowcaseCard({
   searchQuery,
 }: ShowcaseCardProps) {
   const [copiedCli, setCopiedCli] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
   const { ref, spotlightProps } = useSpotlight<HTMLDivElement>();
   const shouldReduceMotion = useReducedMotion();
 
@@ -71,7 +78,11 @@ export function ShowcaseCard({
         getComponentAddCommand("npm", component.slug)
       );
       setCopiedCli(true);
-      window.setTimeout(() => setCopiedCli(false), 1800);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedCli(false);
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       // Clipboard blocked
     }

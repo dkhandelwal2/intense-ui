@@ -2,21 +2,16 @@
 
 import React, { useCallback, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy, Terminal } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
 import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
-import { HOME_INSTALL_TABS } from "./constants";
-import type { HomeInstallTabId } from "./types";
+import { getShadcnInitCommand } from "@/config/registry";
+import { CodeBlock, type PackageManager } from "@/components/docs";
+import { HomeCtaMarquee } from "./home-cta-marquee";
 
 export function HomeCta() {
-  const [activeTab, setActiveTab] = useState<HomeInstallTabId>("npm");
-  const [copied, setCopied] = useState(false);
+  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
   const containerRef = useRef<HTMLDivElement>(null);
-
-  const currentTab =
-    HOME_INSTALL_TABS.find((tab) => tab.id === activeTab) ??
-    HOME_INSTALL_TABS[0];
 
   const handleMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     const node = containerRef.current;
@@ -25,16 +20,6 @@ export function HomeCta() {
     node.style.setProperty("--mx", `${e.clientX - rect.left}px`);
     node.style.setProperty("--my", `${e.clientY - rect.top}px`);
   }, []);
-
-  const handleCopy = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(currentTab.command);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  }, [currentTab.command]);
 
   return (
     <section className="mx-auto w-full max-w-[1320px] px-4 pb-20 pt-8 sm:px-6 md:pb-28">
@@ -90,57 +75,15 @@ export function HomeCta() {
             </div>
           </div>
 
-          <div className="w-full max-w-md rounded-2xl border border-white/15 bg-black/45 p-5 backdrop-blur-xl">
-            <div className="flex items-center justify-between gap-2">
-              <div
-                role="tablist"
-                aria-label="Package manager"
-                className="flex flex-wrap gap-1.5"
-              >
-                {HOME_INSTALL_TABS.map((tab) => {
-                  const isActive = tab.id === activeTab;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => {
-                        setActiveTab(tab.id);
-                        setCopied(false);
-                      }}
-                      className={cn(
-                        "cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors",
-                        isActive
-                          ? "bg-white text-[#141318]"
-                          : "bg-white/10 text-white/75 hover:bg-white/20 hover:text-white"
-                      )}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <Terminal className="h-4 w-4 text-white/50" />
-            </div>
-
-            <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5">
-              <code className="truncate font-mono text-xs text-white sm:text-[13px]">
-                {currentTab.command}
-              </code>
-              <button
-                type="button"
-                onClick={handleCopy}
-                aria-label={copied ? "Command copied" : "Copy install command"}
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[var(--theme-primary)] text-white transition-transform hover:scale-105"
-              >
-                {copied ? (
-                  <Check className="h-3.5 w-3.5" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-              </button>
-            </div>
+          <div className="flex w-full min-w-0 flex-1 flex-col gap-5 lg:max-w-[520px] lg:items-end">
+            <HomeCtaMarquee />
+            <CodeBlock
+              code={getShadcnInitCommand(packageManager)}
+              language="bash"
+              packageManager={packageManager}
+              onPackageManagerChange={setPackageManager}
+              className="w-full max-w-md border-white/15 bg-black/55"
+            />
           </div>
         </div>
       </div>

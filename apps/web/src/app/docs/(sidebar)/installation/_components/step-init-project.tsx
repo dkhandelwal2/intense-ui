@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Terminal, Copy, Check, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -21,13 +21,24 @@ export function StepInitProject({
   onSelectPm,
 }: StepInitProjectProps) {
   const [hasCopied, setHasCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleCopy = () => {
     const cmd = getInitCommand(selectedPm);
     navigator.clipboard.writeText(cmd);
     setHasCopied(true);
     toast.success("Command copied to clipboard!");
-    setTimeout(() => setHasCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setHasCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   return (

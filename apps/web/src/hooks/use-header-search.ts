@@ -35,6 +35,13 @@ export function useHeaderSearch({
   const [selectedSearchIndex, setSelectedSearchIndex] = useState(0);
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const searchItems = useMemo(() => buildSearchItems(), []);
 
@@ -110,8 +117,10 @@ export function useHeaderSearch({
       });
     }
     setCopiedId(id);
-    window.setTimeout(() => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
       setCopiedId((prev) => (prev === id ? null : prev));
+      copyTimerRef.current = null;
     }, 1800);
   }, []);
 

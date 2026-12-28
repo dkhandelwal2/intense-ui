@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Loader2, X } from "lucide-react";
@@ -16,6 +16,13 @@ export function FooterNewsletter() {
   const [agreed, setAgreed] = useState(true);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+    };
+  }, []);
   const shouldReduceMotion = useReducedMotion();
   const isEmailValid = EMAIL_REGEX.test(email.trim());
   const isButtonDisabled = !isEmailValid || status === "submitting";
@@ -66,7 +73,11 @@ export function FooterNewsletter() {
       setStatus("subscribed");
       setEmail("");
       toast.success("Subscribed! You are on the Intense UI list.");
-      window.setTimeout(() => setStatus("idle"), 3000);
+      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = setTimeout(() => {
+        setStatus("idle");
+        resetTimerRef.current = null;
+      }, 3000);
     } catch {
       setErrorMessage("Network error. Please try again.");
       setStatus("idle");

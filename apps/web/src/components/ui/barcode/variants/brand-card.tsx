@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Check, CheckCircle2, Copy, QrCode, Radio, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,13 @@ export function BrandCardBarcode({
   ...props
 }: BrandCardBarcodeProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const title = metadata?.title || "Intense UI";
   const subtitle = metadata?.subtitle || "Scan to explore components";
@@ -48,7 +55,11 @@ export function BrandCardBarcode({
       navigator.clipboard.writeText(value);
       setCopied(true);
       toast.success("Brand pass link copied!");
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     }
   };
 

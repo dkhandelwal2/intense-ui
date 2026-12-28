@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, Cpu, Search, Terminal, X } from "lucide-react";
+import { ArrowUpRight, Cpu, Search, Terminal, X } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
+import { getShadcnInitCommand } from "@/config/registry";
+import { CodeBlock, type PackageManager } from "@/components/docs";
 import {
   COMPONENT_CATEGORIES,
   type ComponentCategoryId,
 } from "./constants";
-
-const QUICK_INIT_CMD = "npx intense-ui@latest init";
 
 interface ShowcaseHeroProps {
   readonly totalCount: number;
@@ -31,7 +31,7 @@ export function ShowcaseHero({
   onCategoryChange,
   categoryCounts,
 }: ShowcaseHeroProps) {
-  const [copiedInit, setCopiedInit] = useState(false);
+  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
   const searchInputRef = useRef<HTMLInputElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -53,16 +53,6 @@ export function ShowcaseHero({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
-
-  const handleCopyInit = async () => {
-    try {
-      await navigator.clipboard.writeText(QUICK_INIT_CMD);
-      setCopiedInit(true);
-      window.setTimeout(() => setCopiedInit(false), 1800);
-    } catch {
-      // Clipboard blocked
-    }
-  };
 
   return (
     <header className="w-full space-y-8 pt-2 sm:pt-4">
@@ -107,36 +97,13 @@ export function ShowcaseHero({
           transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0"
         >
-          {/* Frosted CLI Quick-Copy Pill */}
-          <div className="relative group/cli">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[var(--theme-primary)]/30 via-fuchsia-500/20 to-violet-500/30 opacity-0 group-hover/cli:opacity-100 blur-md transition-opacity duration-300"
-            />
-            <button
-              type="button"
-              onClick={handleCopyInit}
-              aria-label="Copy init command"
-              className="relative flex items-center gap-3 pl-3.5 pr-2.5 py-2 rounded-xl bg-zinc-100/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200/90 dark:border-white/[0.1] hover:border-[var(--theme-primary)]/50 transition-colors cursor-pointer"
-            >
-              <span className="font-mono text-xs text-[var(--theme-primary)] font-bold select-none">
-                $
-              </span>
-              <code className="font-mono text-xs text-zinc-800 dark:text-zinc-200">
-                {QUICK_INIT_CMD}
-              </code>
-              <span className="inline-flex items-center justify-center h-6 px-2 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200/80 dark:border-white/10 text-[10px] font-mono font-semibold text-zinc-600 dark:text-zinc-300">
-                {copiedInit ? (
-                  <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                    <Check className="w-3 h-3" />
-                    Copied
-                  </span>
-                ) : (
-                  <Copy className="w-3 h-3" />
-                )}
-              </span>
-            </button>
-          </div>
+          <CodeBlock
+            code={getShadcnInitCommand(packageManager)}
+            language="bash"
+            packageManager={packageManager}
+            onPackageManagerChange={setPackageManager}
+            className="w-full sm:min-w-[330px]"
+          />
 
           {/* Minimal Action Links */}
           <div className="flex items-center gap-4 text-xs font-medium text-zinc-500 dark:text-zinc-400">

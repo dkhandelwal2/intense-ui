@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Check, Copy } from "lucide-react";
+import { ShadcnInitInfoTooltip } from "@/components/docs/shadcn-init-info-tooltip";
 import { cn } from "@/lib/utils";
 import type { HeaderSearchPreviewProps } from "./types";
 
@@ -99,23 +100,28 @@ export function HeaderSearchPreview({
 
       {/* Inline copyable CLI pill for components / actions */}
       {item.copyText && (
-        <button
-          type="button"
-          onClick={() => onCopy(item.copyText ?? "", item.id)}
-          aria-label={`Copy ${item.copyText}`}
-          className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-zinc-100/90 dark:bg-white/[0.05] hover:bg-zinc-200/70 dark:hover:bg-white/[0.09] ring-1 ring-black/[0.05] dark:ring-white/[0.06] transition-colors cursor-pointer group"
-        >
-          <code className="font-mono text-[11px] text-zinc-700 dark:text-zinc-300 truncate">
+        <div className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-white/[0.05] ring-1 ring-black/[0.05] dark:ring-white/[0.06]">
+          <code className="font-mono text-[11px] text-zinc-700 dark:text-zinc-300 truncate min-w-0 flex-1">
             {item.copyText}
           </code>
-          <span className="shrink-0 text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
-            {isCopied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-500" />
-            ) : (
-              <Copy className="w-3.5 h-3.5" />
+          <div className="flex items-center gap-1 shrink-0">
+            {item.copyText.includes("shadcn@latest init") && (
+              <ShadcnInitInfoTooltip position="top" />
             )}
-          </span>
-        </button>
+            <button
+              type="button"
+              onClick={() => onCopy(item.copyText ?? "", item.id)}
+              aria-label={`Copy ${item.copyText}`}
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              {isCopied ? (
+                <Check className="w-3.5 h-3.5 text-emerald-500" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
