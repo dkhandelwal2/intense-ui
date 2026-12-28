@@ -48,6 +48,9 @@ export function Barcode({
   centerIcon,
   headerIcon,
   metadata,
+  enableColorPicker,
+  colorPalette,
+  onColorChange,
   className,
   ...props
 }: BarcodeProps) {
@@ -83,6 +86,9 @@ export function Barcode({
         centerIcon={centerIcon}
         headerIcon={headerIcon}
         metadata={metadata}
+        enableColorPicker={enableColorPicker}
+        colorPalette={colorPalette}
+        onColorChange={onColorChange}
         className={className}
         {...props}
       />
@@ -181,6 +187,9 @@ export function Barcode({
         showText={showText}
         copyable={copyable}
         downloadable={downloadable}
+        enableColorPicker={enableColorPicker}
+        colorPalette={colorPalette}
+        onColorChange={onColorChange}
       />
     </div>
   );

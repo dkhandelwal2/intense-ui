@@ -63,6 +63,7 @@ export const colorGridDoc: ComponentDocData = {
         { prop: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Dimensions scale for swatch circles." },
         { prop: "orientation", type: '"horizontal" | "vertical"', defaultValue: '"horizontal"', description: "Arrangement axis for the swatch container." },
         { prop: "showCustomPicker", type: "boolean", defaultValue: "false", description: "Display eye dropper and native color picker button." },
+        { prop: "showSelectedColor", type: "boolean", defaultValue: "false", description: "Display a copyable selected color card alongside the swatch grid." },
         { prop: "draggable", type: "boolean", defaultValue: "false", description: "Enable drag and drop reordering of palette swatches." },
         { prop: "columns", type: "number", defaultValue: "-", description: "Multi-row grid layout with explicit column count." },
       ],

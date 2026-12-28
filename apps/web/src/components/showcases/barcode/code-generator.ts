@@ -35,6 +35,10 @@ export function generateBarcodeCode(props: BarcodeCustomProps): string {
     parts.push(`downloadable`);
   }
 
+  if (props.enableColorPicker) {
+    parts.push(`enableColorPicker`);
+  }
+
   return `"use client";
 
 import { Barcode } from "@/components/ui/barcode";

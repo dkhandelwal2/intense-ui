@@ -23,6 +23,8 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ColorGrid } from "@/components/ui/color-grid";
+import { toast } from "@/components/ui/toast";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -294,6 +296,44 @@ const MorphingChartCardPreview = (
   </div>
 );
 
+const ToastCardPreview = (
+  <div className="relative flex w-full max-w-[230px] flex-col items-center justify-center pt-3">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 h-11 w-[82%] rounded-2xl border border-zinc-200/70 bg-white/70 dark:border-white/[0.08] dark:bg-zinc-900/70"
+    />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute top-1.5 h-11 w-[91%] rounded-2xl border border-zinc-200/80 bg-white/85 dark:border-white/[0.1] dark:bg-zinc-900/85"
+    />
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toast.success("Copied to clipboard!", {
+          description: "Ready to paste in your project.",
+        });
+      }}
+      className="relative z-10 flex h-12 w-full cursor-pointer items-center gap-2.5 overflow-hidden rounded-2xl border border-emerald-500/25 bg-white px-3 text-left shadow-md transition-transform hover:-translate-y-0.5 active:scale-[0.98] dark:bg-[#141418]"
+    >
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[11.5px] font-semibold text-zinc-900 dark:text-zinc-100">
+          Changes saved
+        </p>
+        <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+          Click to fire live toast
+        </p>
+      </div>
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-[2px] bg-emerald-500/70"
+      />
+    </button>
+  </div>
+);
+
 // ---------------------------------------------------------------------------
 // Card-grid mini previews — keyed by both title-case name and slug
 // ---------------------------------------------------------------------------
@@ -355,6 +395,8 @@ export const componentPreviews: Record<string, React.ReactNode> = {
   "phone-input": PhoneInputCardPreview,
   "Morphing Chart": MorphingChartCardPreview,
   "morphing-chart": MorphingChartCardPreview,
+  "Toast": ToastCardPreview,
+  "toast": ToastCardPreview,
 };
 
 // ---------------------------------------------------------------------------

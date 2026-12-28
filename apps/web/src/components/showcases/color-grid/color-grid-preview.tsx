@@ -39,16 +39,10 @@ export function ColorGridPreview({
           size={customProps.size}
           orientation={customProps.orientation}
           showCustomPicker={customProps.showCustomPicker}
+          showSelectedColor={customProps.showSelectedColor ?? true}
           draggable={customProps.draggable}
           columns={customProps.columns}
         />
-        <div className="flex items-center gap-3">
-          <div
-            className="w-16 h-8 rounded-lg border border-border/80 shadow-inner transition-colors duration-200"
-            style={{ backgroundColor: customColor }}
-          />
-          <span className="text-xs font-mono text-muted-foreground">{customColor}</span>
-        </div>
       </div>
     );
   }
@@ -64,10 +58,7 @@ export function ColorGridPreview({
           defaultValue={DEFAULT_COLOR}
           onClear={() => setVertColor(DEFAULT_COLOR)}
           showCustomPicker
-        />
-        <div
-          className="w-12 h-28 rounded-xl border border-border shadow-inner transition-colors"
-          style={{ backgroundColor: vertColor }}
+          showSelectedColor
         />
       </div>
     );
@@ -179,10 +170,7 @@ export function ColorGridPreview({
         defaultValue={DEFAULT_COLOR}
         onClear={() => setBasicColor(DEFAULT_COLOR)}
         showCustomPicker
-      />
-      <div
-        className="w-24 h-10 rounded-xl border border-border shadow-inner transition-colors duration-200"
-        style={{ backgroundColor: basicColor }}
+        showSelectedColor
       />
     </div>
   );

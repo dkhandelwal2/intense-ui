@@ -10,6 +10,7 @@ export interface ColorGridProps {
   columns?: number;
   size?: "sm" | "md" | "lg";
   showCustomPicker?: boolean;
+  showSelectedColor?: boolean;
   className?: string;
 }
 

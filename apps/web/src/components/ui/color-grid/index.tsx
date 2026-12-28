@@ -6,6 +6,7 @@ import { GripVertical, GripHorizontal, Plus, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip } from "@/components/ui/tooltip";
 import { ColorGridProps } from "./types";
+import { SelectedColorChip } from "./selected-color-chip";
 import {
   DEFAULT_COLORS,
   getDisplayColor,
@@ -28,6 +29,7 @@ export function ColorGrid({
   columns,
   size = "md",
   showCustomPicker = true,
+  showSelectedColor = false,
   className,
 }: ColorGridProps) {
   const isVertical = orientation === "vertical";
@@ -121,7 +123,10 @@ export function ColorGrid({
             initial={{ opacity: 0, scale: 0.6, filter: "blur(4px)" }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, scale: 0.6, filter: "blur(4px)" }}
-            transition={COLOR_GRID_SPRING}
+            transition={{
+              ...COLOR_GRID_SPRING,
+              filter: { duration: 0.18, ease: "easeOut" },
+            }}
             className={cn("flex items-center shrink-0", COLOR_GRID_GAP_MAP[size] || COLOR_GRID_GAP_MAP.md, isVertical ? "flex-col" : "flex-row")}
           >
             {!isGrid && (
@@ -157,14 +162,33 @@ export function ColorGrid({
     </motion.div>
   );
 
-  if (draggable && !isGrid) {
+  const wrappedGrid = draggable && !isGrid ? (
+    <motion.div drag dragMomentum={false} className="inline-block relative z-40 touch-none">
+      {Content}
+    </motion.div>
+  ) : (
+    <div className="inline-block relative">{Content}</div>
+  );
+
+  if (showSelectedColor && value) {
     return (
-      <motion.div drag dragMomentum={false} className="inline-block relative z-40 touch-none">
-        {Content}
-      </motion.div>
+      <div
+        className={cn(
+          "inline-flex items-center justify-center",
+          isVertical ? "flex-row gap-6" : "flex-col gap-4"
+        )}
+      >
+        {wrappedGrid}
+        <SelectedColorChip
+          color={value}
+          label={labels?.[value]}
+          layout={isVertical ? "vertical" : "horizontal"}
+        />
+      </div>
     );
   }
-  return <div className="inline-block relative">{Content}</div>;
+
+  return wrappedGrid;
 }
 
 export const ColorPalette = ColorGrid;

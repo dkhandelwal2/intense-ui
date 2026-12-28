@@ -43,6 +43,9 @@ export interface BarcodeProps extends React.HTMLAttributes<HTMLDivElement> {
   downloadable?: boolean;
   dotStyle?: BarcodeDotStyle;
   centerIcon?: React.ReactNode;
+  enableColorPicker?: boolean;
+  colorPalette?: ReadonlyArray<string>;
+  onColorChange?: (color: string) => void;
   headerIcon?: React.ReactNode;
   airplaneIcon?: React.ReactNode;
   metadata?: {
@@ -125,6 +128,9 @@ export interface BarcodeSVGProps extends React.HTMLAttributes<HTMLDivElement> {
   downloadable?: boolean;
   dotStyle?: BarcodeDotStyle;
   centerIcon?: React.ReactNode;
+  enableColorPicker?: boolean;
+  colorPalette?: ReadonlyArray<string>;
+  onColorChange?: (color: string) => void;
 }
 
 export interface BrandCardBarcodeProps extends BarcodeProps {

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Maximize2, LayoutGrid, Pipette, Move } from "lucide-react";
+import { Maximize2, LayoutGrid, Pipette, Move, Palette } from "lucide-react";
 import { PlaygroundStudio, PlaygroundStudioStepData } from "./core";
 import { ColorGridCustomProps, DEFAULT_COLOR_GRID_PROPS } from "@/components/showcases/color-grid/types";
 import { ColorGrid } from "@/components/ui/color-grid";
@@ -32,16 +32,10 @@ export const ColorGridLivePreview = React.memo(function ColorGridLivePreview({
         size={customProps.size}
         orientation={customProps.orientation}
         showCustomPicker={customProps.showCustomPicker}
+        showSelectedColor={customProps.showSelectedColor ?? true}
         draggable={customProps.draggable}
         columns={customProps.columns}
       />
-      <div className="flex items-center gap-2">
-        <div
-          className="w-10 h-5 rounded-md border border-border/80 shadow-inner transition-colors duration-200"
-          style={{ backgroundColor: value }}
-        />
-        <span className="text-[11px] font-mono text-muted-foreground">{value}</span>
-      </div>
     </div>
   );
 });
@@ -122,6 +116,18 @@ export function ColorGridPlaygroundStudio({
             onChange((p) => ({ ...p, showCustomPicker: checked })),
           onSelect: () =>
             onChange((p) => ({ ...p, showCustomPicker: !p.showCustomPicker })),
+        },
+        {
+          id: "toggle-selected-color",
+          label: "Selected Color Card",
+          spec: "Show copyable swatch name & hex readout card",
+          thumbnail: <Palette className="w-4 h-4 text-zinc-500" />,
+          actionType: "toggle" as const,
+          toggleChecked: customProps.showSelectedColor ?? true,
+          onToggleChange: (checked: boolean) =>
+            onChange((p) => ({ ...p, showSelectedColor: checked })),
+          onSelect: () =>
+            onChange((p) => ({ ...p, showSelectedColor: !(p.showSelectedColor ?? true) })),
         },
         {
           id: "toggle-draggable",

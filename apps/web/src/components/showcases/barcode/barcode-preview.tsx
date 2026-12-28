@@ -32,6 +32,7 @@ export function BarcodePreview({
           value={customProps.value} format={customProps.format} variant={customProps.variant}
           barWidth={customProps.barWidth} height={customProps.height} dotStyle={customProps.dotStyle}
           showText={customProps.showText} copyable={customProps.copyable} downloadable={customProps.downloadable}
+          enableColorPicker={customProps.enableColorPicker}
         />
         <span className="text-xs font-mono text-muted-foreground uppercase">
           Format: {customProps.format} • Variant: {customProps.variant} • Dot: {customProps.dotStyle || "square"}

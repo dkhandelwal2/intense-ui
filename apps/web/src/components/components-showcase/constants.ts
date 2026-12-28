@@ -43,6 +43,7 @@ const SLUG_CATEGORY_MAP: Record<string, Exclude<ComponentCategoryId, "all">> = {
   timer: "data",
   progress: "feedback",
   skeleton: "feedback",
+  toast: "feedback",
   tooltip: "feedback",
 };
 

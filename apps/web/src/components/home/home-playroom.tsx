@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GithubActivity } from "@/components/ui/github-activity";
@@ -9,8 +9,7 @@ import { InviteField } from "@/components/ui/invite-field";
 import { Separator } from "@/components/ui/separator";
 import { EmojiReaction } from "@/components/ui/emoji-reaction";
 import { MorphGallery } from "@/components/ui/morph-gallery";
-import { Switch } from "@/components/ui/switch";
-import { Button } from "@/components/ui/button";
+import { Timer } from "@/components/ui/timer";
 import { APP_ROUTES } from "@/config/routes";
 import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
 import { HOME_PLAYROOM_DATA } from "./constants";
@@ -40,28 +39,18 @@ function PlayroomTileHeader({ tag, title, href }: HomePlayroomHeaderProps) {
   );
 }
 
-function MiniControlsBlock() {
-  const [active, setActive] = useState(true);
-
+function TimerIslandBlock() {
   return (
     <HomeSpotlightCard className="h-full p-5">
       <div className="flex h-full flex-col gap-5">
         <PlayroomTileHeader
-          tag="05 · Core UI"
-          title="Switch & Button"
-          href={`${APP_ROUTES.COMPONENTS}/button`}
+          tag="05 · Dynamic Island"
+          title="Timer"
+          href={`${APP_ROUTES.COMPONENTS}/timer`}
         />
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-2xl bg-zinc-100/60 p-4 dark:bg-white/[0.02]">
-          <Switch checked={active} onChange={setActive} size="md" />
-          <Separator variant="gradient" className="max-w-[140px]" />
-          <Button
-            variant="confirmation"
-            confirmType="pill"
-            confirmAction="confirm"
-            size="md"
-            className="bg-[var(--theme-primary)] hover:bg-[var(--theme-primary)]/90"
-          />
+        <div className="flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-zinc-100/60 p-4 dark:bg-white/[0.02]">
+          <Timer variant="island" initialSeconds={300} label="Focus" />
         </div>
       </div>
     </HomeSpotlightCard>
@@ -174,7 +163,7 @@ export function HomePlayroom() {
 
         {/* Right Column: Two Equal-Height Stacked Blocks */}
         <div className="grid grid-rows-2 gap-5 lg:col-span-3">
-          <MiniControlsBlock />
+          <TimerIslandBlock />
 
           <Link href={APP_ROUTES.COMPONENTS} className="block h-full">
             <HomeSpotlightCard className="flex h-full flex-col justify-between overflow-hidden p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-primary)]/45">
@@ -192,7 +181,7 @@ export function HomePlayroom() {
                   height={256}
                   loading="lazy"
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 max-w-none aspect-square object-contain select-none opacity-20 sm:-top-16 sm:-right-16 sm:h-72 sm:w-72 lg:h-88 lg:w-88"
+                  className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 max-w-none aspect-square object-contain select-none opacity-20 animate-[spin_18s_linear_infinite_reverse] [animation-play-state:paused] group-hover/spot:[animation-play-state:running] sm:-top-16 sm:-right-16 sm:h-72 sm:w-72 lg:h-88 lg:w-88"
                 />
               </div>
             </HomeSpotlightCard>

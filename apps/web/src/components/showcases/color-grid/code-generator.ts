@@ -11,6 +11,7 @@ export function generateColorGridCode(props: ColorGridCustomProps): string {
   if (props.size !== "md") parts.push(`size="${props.size}"`);
   if (props.orientation !== "horizontal") parts.push(`orientation="${props.orientation}"`);
   if (props.showCustomPicker) parts.push(`showCustomPicker`);
+  if (props.showSelectedColor) parts.push(`showSelectedColor`);
   if (props.draggable) parts.push(`draggable`);
   if (props.columns) parts.push(`columns={${props.columns}}`);
 
@@ -25,10 +26,6 @@ export default function ColorGridDemo() {
   return (
     <div className="flex flex-col items-center gap-6 p-8">
       <ColorGrid ${parts.join(" ")} />
-      <div
-        className="w-24 h-10 rounded-xl border border-border shadow-sm transition-colors"
-        style={{ backgroundColor: color }}
-      />
     </div>
   );
 }`;

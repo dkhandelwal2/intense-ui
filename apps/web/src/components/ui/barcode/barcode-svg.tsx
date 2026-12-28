@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useState, useRef } from "react";
+import React, { useEffect, useId, useMemo, useState, useRef } from "react";
+import { motion } from "framer-motion";
 import { Check, Copy, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { BarcodeSVGProps } from "./types";
 import { encodeBarcode, binaryToSvgPath } from "./encoders";
+import { QrColorPicker, resolveQrColor } from "./qr-color-picker";
 
 export type { BarcodeSVGProps } from "./types";
+export { DEFAULT_QR_COLOR_PALETTE, QrColorPicker } from "./qr-color-picker";
 
 export function BarcodeSVG({
   value,
@@ -22,12 +25,31 @@ export function BarcodeSVG({
   downloadable = false,
   dotStyle = "square",
   centerIcon,
+  enableColorPicker = false,
+  colorPalette,
+  onColorChange,
   className,
   ...props
 }: BarcodeSVGProps) {
+  const reactId = useId().replace(/:/g, "");
+  const gradientId = `qr-rad-${reactId}`;
+  const clipId = `qr-clip-${reactId}`;
+  const glowId = `qr-glow-${reactId}`;
   const [copied, setCopied] = useState(false);
+  const [pickedColor, setPickedColor] = useState<string | null>(null);
+  const [waveTick, setWaveTick] = useState(0);
   const svgRef = useRef<SVGSVGElement>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activePickerColor =
+    pickedColor ?? (color && color !== "currentColor" ? color : "");
+  const resolvedPickedColor = pickedColor ? resolveQrColor(pickedColor) : null;
+
+  const handlePickColor = (nextColor: string) => {
+    setPickedColor(nextColor);
+    setWaveTick((prev) => prev + 1);
+    onColorChange?.(nextColor);
+  };
 
   useEffect(() => {
     return () => {
@@ -152,7 +174,69 @@ export function BarcodeSVG({
           {background && background !== "transparent" && (
             <rect width="100%" height="100%" fill={background} rx={8} />
           )}
-          <path d={pathData} fill={color} />
+          {encoded.is2D && resolvedPickedColor && (
+            <defs>
+              <radialGradient id={gradientId} cx="50%" cy="50%" r="76%">
+                <stop offset="0%" stopColor="currentColor" />
+                <stop offset="48%" stopColor="currentColor" />
+                <stop offset="100%" stopColor={resolvedPickedColor} stopOpacity="0.92" />
+              </radialGradient>
+              <clipPath id={clipId}>
+                <path d={pathData} />
+              </clipPath>
+              <filter id={glowId} x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+          )}
+          <path
+            d={pathData}
+            fill={encoded.is2D && resolvedPickedColor ? `url(#${gradientId})` : color}
+          />
+          {encoded.is2D && resolvedPickedColor && waveTick > 0 && (
+            <g className="pointer-events-none">
+              {/* Soft outer neon bloom wave radiating behind/across modules */}
+              <motion.circle
+                key={`bloom-${waveTick}`}
+                cx={svgWidth / 2}
+                cy={svgHeight / 2}
+                fill="none"
+                stroke={resolvedPickedColor}
+                filter={`url(#${glowId})`}
+                initial={{ r: 2, strokeWidth: 18, opacity: 0.75 }}
+                animate={{ r: svgWidth * 0.78, strokeWidth: 10, opacity: 0 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* Bright white-hot core ring clipped directly onto QR modules */}
+              <motion.circle
+                key={`core-${waveTick}`}
+                cx={svgWidth / 2}
+                cy={svgHeight / 2}
+                fill="none"
+                stroke="#ffffff"
+                clipPath={`url(#${clipId})`}
+                initial={{ r: 2, strokeWidth: 10, opacity: 0.95 }}
+                animate={{ r: svgWidth * 0.78, strokeWidth: 4, opacity: 0 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              />
+              {/* Saturated color wavefront clipped onto QR modules */}
+              <motion.circle
+                key={`wave-${waveTick}`}
+                cx={svgWidth / 2}
+                cy={svgHeight / 2}
+                fill="none"
+                stroke={resolvedPickedColor}
+                clipPath={`url(#${clipId})`}
+                initial={{ r: 0, strokeWidth: 22, opacity: 0.85 }}
+                animate={{ r: svgWidth * 0.78, strokeWidth: 8, opacity: 0 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </g>
+          )}
           {centerIcon && encoded.is2D && badgeDim && (
             <g className="qr-center-icon" transform={`translate(${badgeDim.pos}, ${badgeDim.pos})`}>
               {typeof centerIcon === "string" ? (
@@ -195,6 +279,17 @@ export function BarcodeSVG({
           )}
         </svg>
       </div>
+
+      {enableColorPicker && encoded.is2D && (
+        <div className="mt-2.5 flex items-center justify-center w-full">
+          <QrColorPicker
+            value={activePickerColor}
+            palette={colorPalette}
+            onChange={handlePickColor}
+            onClear={() => setPickedColor(null)}
+          />
+        </div>
+      )}
 
       {showText && (
         <span

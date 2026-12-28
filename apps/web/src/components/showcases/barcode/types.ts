@@ -11,6 +11,7 @@ export interface BarcodeCustomProps {
   showText: boolean;
   copyable: boolean;
   downloadable: boolean;
+  enableColorPicker?: boolean;
 }
 
 export const DEFAULT_BARCODE_PROPS: BarcodeCustomProps = {
@@ -23,4 +24,5 @@ export const DEFAULT_BARCODE_PROPS: BarcodeCustomProps = {
   showText: true,
   copyable: true,
   downloadable: true,
+  enableColorPicker: false,
 };

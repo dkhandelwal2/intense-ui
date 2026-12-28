@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Layers, Sliders, Hash } from "lucide-react";
+import { Layers, Sliders, Hash, Palette } from "lucide-react";
 import { PlaygroundStudio, PlaygroundStudioStepData } from "./core";
 import { BarcodeCustomProps, DEFAULT_BARCODE_PROPS } from "@/components/showcases/barcode/types";
 import { Barcode, BarcodeFormat, BarcodeVariant } from "@/components/ui/barcode";
@@ -32,6 +32,7 @@ export const BarcodeLivePreview = React.memo(function BarcodeLivePreview({
           showText={customProps.showText}
           copyable={customProps.copyable}
           downloadable={customProps.downloadable}
+          enableColorPicker={customProps.enableColorPicker}
         />
       </div>
     </div>
@@ -73,7 +74,7 @@ export function BarcodePlaygroundStudio({
       id: "variant",
       titleLine1: "Barcode Card &",
       titleLine2: "archetype",
-      categoryTag: "01 / 03",
+      categoryTag: "01 / 04",
       colorGradient: "bg-gradient-to-br from-[#3B82F6] via-[#2563EB] to-[#1D4ED8]",
       icon: <Layers className="w-3.5 h-3.5" />,
       headerTitle: "Card Archetype",
@@ -92,7 +93,7 @@ export function BarcodePlaygroundStudio({
       id: "format",
       titleLine1: "Symbology &",
       titleLine2: "standard",
-      categoryTag: "02 / 03",
+      categoryTag: "02 / 04",
       colorGradient: "bg-gradient-to-br from-[#10B981] via-[#059669] to-[#047857]",
       icon: <Hash className="w-3.5 h-3.5" />,
       headerTitle: "Barcode Standard",
@@ -123,7 +124,7 @@ export function BarcodePlaygroundStudio({
       id: "dimensions",
       titleLine1: "Bar Scale &",
       titleLine2: "dot style",
-      categoryTag: "03 / 03",
+      categoryTag: "03 / 04",
       colorGradient: "bg-gradient-to-br from-[#F59E0B] via-[#D97706] to-[#B45309]",
       icon: <Sliders className="w-3.5 h-3.5" />,
       headerTitle: "Scale & Styling",
@@ -141,6 +142,41 @@ export function BarcodePlaygroundStudio({
         isSelected: customProps.barWidth === s.scale,
         onSelect: () => onChange((p) => ({ ...p, barWidth: s.scale, height: s.height, dotStyle: s.dot })),
       })),
+    },
+    {
+      id: "color-picker",
+      titleLine1: "QR Color Picker",
+      titleLine2: "animation",
+      categoryTag: "04 / 04",
+      colorGradient: "bg-gradient-to-br from-[#EC4899] via-[#DB2777] to-[#BE185D]",
+      icon: <Palette className="w-3.5 h-3.5" />,
+      headerTitle: "Radial Color Wave",
+      headerSubtitle: "interactive QR palette picker",
+      headerEmoji: "🎨",
+      rows: [
+        {
+          id: "picker-off",
+          label: "Off",
+          spec: "Standard monochrome modules",
+          thumbnail: <span className="text-sm select-none">⚪</span>,
+          isSelected: !customProps.enableColorPicker,
+          onSelect: () => onChange((p) => ({ ...p, enableColorPicker: false })),
+        },
+        {
+          id: "picker-on",
+          label: "Radial Wave",
+          spec: "Center-outward animated color picker",
+          thumbnail: <span className="text-sm select-none">🎨</span>,
+          isSelected: Boolean(customProps.enableColorPicker),
+          onSelect: () =>
+            onChange((p) => ({
+              ...p,
+              enableColorPicker: true,
+              format: "qr",
+              value: p.value === "INTENSE-2026" ? "https://intenseui.dev" : p.value,
+            })),
+        },
+      ],
     },
   ];
 
