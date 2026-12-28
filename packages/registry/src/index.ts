@@ -20,4 +20,5 @@ export * from "./components/step-carousel";
 export * from "./components/switch";
 export * from "./components/tag-picker";
 export * from "./components/timer";
+export * from "./components/toast";
 export * from "./components/tooltip";

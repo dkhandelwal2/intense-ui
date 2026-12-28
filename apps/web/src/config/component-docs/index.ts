@@ -22,6 +22,7 @@ import { revealCopyDoc } from "./reveal-copy";
 import { phoneInputDoc } from "./phone-input";
 import { morphingChartDoc } from "./morphing-chart";
 import { timerDoc } from "./timer";
+import { toastDoc } from "./toast";
 import { githubActivityDoc } from "./github-activity";
 import { signaturePadDoc } from "./signature-pad";
 import { getFallbackDoc } from "./fallback";
@@ -50,6 +51,7 @@ export * from "./reveal-copy";
 export * from "./phone-input";
 export * from "./morphing-chart";
 export * from "./timer";
+export * from "./toast";
 export * from "./github-activity";
 export * from "./signature-pad";
 
@@ -70,6 +72,7 @@ const DOCS_MAP: Record<string, ComponentDocData> = {
   "phone-input": phoneInputDoc,
   "morphing-chart": morphingChartDoc,
   "tooltip": tooltipDoc,
+  "toast": toastDoc,
   "separator": separatorDoc,
   "breadcrumb": breadcrumbDoc,
   "skeleton": skeletonDoc,

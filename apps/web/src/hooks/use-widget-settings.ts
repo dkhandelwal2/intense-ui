@@ -24,13 +24,15 @@ export const DEFAULT_WIDGET_SETTINGS: WidgetSettings = {
   showDynamicIsland: true,
 };
 
+let cachedSettings: WidgetSettings | null = null;
+
 function readStoredSettings(): WidgetSettings {
   if (typeof window === "undefined") return DEFAULT_WIDGET_SETTINGS;
   const timeFormat = getStoredTimeFormat();
   try {
     const raw = window.localStorage.getItem(WIDGET_SETTINGS_STORAGE_KEY);
     if (!raw) {
-      return { ...DEFAULT_WIDGET_SETTINGS, timeFormat };
+      return cachedSettings ?? { ...DEFAULT_WIDGET_SETTINGS, timeFormat };
     }
     const parsed = JSON.parse(raw) as Partial<WidgetSettings>;
     return {
@@ -45,13 +47,16 @@ function readStoredSettings(): WidgetSettings {
           : DEFAULT_WIDGET_SETTINGS.showDynamicIsland,
     };
   } catch {
-    return { ...DEFAULT_WIDGET_SETTINGS, timeFormat };
+    return cachedSettings ?? { ...DEFAULT_WIDGET_SETTINGS, timeFormat };
   }
 }
 
-function persistSettings(next: WidgetSettings): void {
+function persistSettings(next: WidgetSettings, persistTimeFormat: boolean): void {
+  cachedSettings = next;
   if (typeof window === "undefined") return;
-  saveTimeFormat(next.timeFormat);
+  if (persistTimeFormat) {
+    saveTimeFormat(next.timeFormat);
+  }
   try {
     window.localStorage.setItem(
       WIDGET_SETTINGS_STORAGE_KEY,
@@ -76,11 +81,14 @@ export function useWidgetSettings() {
   );
 
   useEffect(() => {
-    setSettings(readStoredSettings());
+    const initial = readStoredSettings();
+    cachedSettings = initial;
+    setSettings(initial);
 
     const handleSettingsSync = (e: Event) => {
       const detail = (e as CustomEvent<WidgetSettings>).detail;
       if (detail) {
+        cachedSettings = detail;
         setSettings(detail);
       }
     };
@@ -88,11 +96,12 @@ export function useWidgetSettings() {
     const handleTimeFormatSync = (e: Event) => {
       const nextFormat = (e as CustomEvent<TimeFormat>).detail;
       if (nextFormat === "12h" || nextFormat === "24h") {
-        setSettings((prev) =>
-          prev.timeFormat === nextFormat
-            ? prev
-            : { ...prev, timeFormat: nextFormat }
-        );
+        setSettings((prev) => {
+          if (prev.timeFormat === nextFormat) return prev;
+          const next = { ...prev, timeFormat: nextFormat };
+          cachedSettings = next;
+          return next;
+        });
       }
     };
 
@@ -109,12 +118,15 @@ export function useWidgetSettings() {
   }, []);
 
   const updateSettings = useCallback((patch: Partial<WidgetSettings>) => {
-    const next: WidgetSettings = { ...readStoredSettings(), ...patch };
-    persistSettings(next);
+    const prev = cachedSettings ?? readStoredSettings();
+    const next: WidgetSettings = { ...prev, ...patch };
+    const shouldSaveTimeFormat =
+      patch.timeFormat !== undefined && patch.timeFormat !== prev.timeFormat;
+    persistSettings(next, shouldSaveTimeFormat);
   }, []);
 
   const resetSettings = useCallback(() => {
-    persistSettings(DEFAULT_WIDGET_SETTINGS);
+    persistSettings(DEFAULT_WIDGET_SETTINGS, true);
   }, []);
 
   return {

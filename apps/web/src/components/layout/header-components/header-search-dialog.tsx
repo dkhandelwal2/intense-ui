@@ -169,7 +169,7 @@ export function HeaderSearchDialog({
             </div>
 
             {/* Bottom Utility Bar (non-overlapping flex footer) */}
-            <div className="shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2 absolute bottom-0 w-full z-11 bg-linear-to-b from-transparent to-white dark:bg-linear-to-b dark:from-transparent dark:to-zinc-900">
+            <div className="shrink-0 px-3.5 py-2.5 flex items-center justify-between gap-2 relative md:absolute bottom-0 w-full z-11 bg-linear-to-b from-transparent to-white dark:bg-linear-to-b dark:from-transparent dark:to-zinc-900">
               {/* Left: Quick theme toggle pill */}
               <div className="flex items-center gap-1.5">
                 <ThemeToggle className="inline-flex items-center justify-center h-8 w-8 rounded-full bg-white/90 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white shadow-xs transition-colors cursor-pointer p-0" />
@@ -188,7 +188,7 @@ export function HeaderSearchDialog({
                   <button
                     type="button"
                     onClick={() => handleSelectItem(activeItem)}
-                    className="inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-mono text-zinc-900 dark:text-zinc-100 shadow-xs transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-8 text-[12px] font-mono text-zinc-900 dark:text-zinc-100 shadow-xs transition-colors cursor-pointer"
                   >
                     <kbd className="inline-flex items-center justify-center h-4 px-1 rounded bg-black/[0.06] dark:bg-white/[0.1] font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                       ↵
@@ -201,7 +201,7 @@ export function HeaderSearchDialog({
                   type="button"
                   onClick={onClose}
                   aria-label="Close search dialog"
-                  className="inline-flex items-center gap-1.5 h-8 px-3 text-[12px] font-mono text-zinc-600 dark:text-zinc-300 shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-8 text-[12px] font-mono text-zinc-600 dark:text-zinc-300 shadow-xs transition-colors cursor-pointer"
                 >
                   <kbd className="inline-flex items-center justify-center h-4 px-1.5 rounded bg-black/[0.06] dark:bg-white/[0.1] font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                     esc

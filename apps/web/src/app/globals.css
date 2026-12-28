@@ -339,3 +339,12 @@ html[data-theme-vt="active"]::view-transition-new(root) {
     transform: scaleX(1);
   }
 }
+
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

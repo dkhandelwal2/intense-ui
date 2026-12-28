@@ -2,14 +2,15 @@
 
 import * as React from "react";
 import { Check, Copy, Terminal } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/toast";
 import { useTheme } from "next-themes";
 import { SyntaxHighlighter } from "./code-highlighter";
 import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { cn } from "@/lib/utils";
 import { modernLightTheme } from "@/lib/code-theme";
+import { getComponentAddCommand } from "@/config/registry";
 import { PackageManager, PackageManagerDropdown } from "./package-manager";
-import { ShadcnInitInfoTooltip } from "./shadcn-init-info-tooltip";
+import { ShadcnInitInfoTooltip, type ShadcnSetupMode } from "./shadcn-init-info-tooltip";
 import { WindowDots } from "./window-header";
 
 export interface CodeBlockProps {
@@ -39,8 +40,15 @@ export const CodeBlock = React.memo(function CodeBlock({
 }: CodeBlockProps) {
   const [hasCopied, setHasCopied] = React.useState(false);
   const [mounted, setMounted] = React.useState(false);
+  const [setupMode, setSetupMode] = React.useState<ShadcnSetupMode>("new");
   const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const { resolvedTheme } = useTheme();
+
+  const isInitCommand = code.includes("shadcn@latest init");
+  const displayedCode =
+    isInitCommand && setupMode === "existing"
+      ? getComponentAddCommand(packageManager ?? "npm", "<component>")
+      : code;
 
   React.useEffect(() => {
     setMounted(true);
@@ -52,9 +60,19 @@ export const CodeBlock = React.memo(function CodeBlock({
   }, []);
 
   const onCopy = React.useCallback(() => {
-    navigator.clipboard.writeText(code);
+    navigator.clipboard.writeText(displayedCode);
     setHasCopied(true);
-    toast.success("Copied to clipboard!");
+    if (isInitCommand && setupMode === "new") {
+      toast.info("Init command copied", {
+        description: "Run once to set up shadcn — skip if already done.",
+      });
+    } else if (isInitCommand && setupMode === "existing") {
+      toast.info("Add command copied", {
+        description: "Replace <component> with any Intense UI slug.",
+      });
+    } else {
+      toast.success("Copied to clipboard!");
+    }
     if (copyTimeoutRef.current) {
       clearTimeout(copyTimeoutRef.current);
     }
@@ -62,7 +80,7 @@ export const CodeBlock = React.memo(function CodeBlock({
       setHasCopied(false);
       copyTimeoutRef.current = null;
     }, 2000);
-  }, [code]);
+  }, [displayedCode, isInitCommand, setupMode]);
 
   const isLight = mounted && resolvedTheme === "light";
   const syntaxStyle = isLight ? modernLightTheme : vscDarkPlus;
@@ -73,7 +91,7 @@ export const CodeBlock = React.memo(function CodeBlock({
   // Single-line CLI command strip (e.g., npx shadcn@latest add ...)
   if (isCliCommand) {
     return (
-      <div className={cn("w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0c0c0e] px-2.5 sm:px-3 py-2 flex items-center justify-between gap-2.5 shadow-xs transition-colors relative", className)}>
+      <div className={cn("w-full max-w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0c0c0e] px-2.5 sm:px-3 py-2 flex items-center justify-between gap-2.5 shadow-xs transition-colors relative", className)}>
         {packageManager && onPackageManagerChange && (
           <div className="flex items-center gap-2 shrink-0">
             <PackageManagerDropdown value={packageManager} onChange={onPackageManagerChange} size="sm" />
@@ -82,10 +100,13 @@ export const CodeBlock = React.memo(function CodeBlock({
         )}
         <div className="flex items-center gap-2.5 overflow-x-auto hide-scrollbar min-w-0 flex-1 font-mono text-xs sm:text-[13px]">
           <span className="text-[var(--theme-primary)] font-bold select-none shrink-0">&gt;</span>
-          <span className="text-zinc-800 dark:text-zinc-200 whitespace-nowrap select-all font-medium">{code}</span>
+          <span className="text-zinc-800 dark:text-zinc-200 whitespace-nowrap select-all font-medium">{displayedCode}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          {infoTooltip ?? (code.includes("shadcn@latest init") ? <ShadcnInitInfoTooltip /> : null)}
+          {infoTooltip ??
+            (isInitCommand ? (
+              <ShadcnInitInfoTooltip mode={setupMode} onModeChange={setSetupMode} />
+            ) : null)}
           <button
             type="button"
             onClick={onCopy}

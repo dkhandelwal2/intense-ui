@@ -95,7 +95,7 @@ export function HeaderSearchResults({
                     isSelected
                       ? "bg-black/[0.065] dark:bg-white/[0.1] text-zinc-950 dark:text-white shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.1)]"
                       : "text-zinc-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.045]",
-                    flatIndex === groups.flatMap((g) => g.items).length - 1 && "mb-13"
+                    flatIndex === groups.flatMap((g) => g.items).length - 1 && "md:mb-13"
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">

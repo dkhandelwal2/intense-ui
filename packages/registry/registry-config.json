@@ -144,6 +144,12 @@
     "enabled": true
   },
   {
+    "name": "toast",
+    "title": "Toast",
+    "description": "A beautifully designed, accessible Toast component.",
+    "enabled": true
+  },
+  {
     "name": "tooltip",
     "title": "Tooltip",
     "description": "A beautifully designed, accessible Tooltip component.",

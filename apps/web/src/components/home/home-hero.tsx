@@ -6,9 +6,10 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, Check, Copy, Terminal } from "lucide-react";
 import { APP_ROUTES } from "@/config/routes";
 import { ENABLED_COMPONENTS_COUNT } from "@/config/components";
-import { getShadcnInitCommand } from "@/config/registry";
+import { getComponentAddCommand, getShadcnInitCommand } from "@/config/registry";
 import { siteConfig } from "@/config/site";
 import type { PackageManager } from "@/components/docs/package-manager";
+import type { ShadcnSetupMode } from "@/components/docs/shadcn-init-info-tooltip";
 import { useHeroScrollProgress } from "./use-hero-scroll-progress";
 
 const HeroMagneticGrid = dynamic(
@@ -46,6 +47,7 @@ export function HomeHero() {
   const [copied, setCopied] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [packageManager, setPackageManager] = useState<PackageManager>("npm");
+  const [setupMode, setSetupMode] = useState<ShadcnSetupMode>("new");
 
   useEffect(() => {
     return () => {
@@ -61,7 +63,10 @@ export function HomeHero() {
   const dockRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
 
-  const cliCommand = getShadcnInitCommand(packageManager);
+  const cliCommand =
+    setupMode === "new"
+      ? getShadcnInitCommand(packageManager)
+      : getComponentAddCommand(packageManager, "<component>");
 
   const scrollRefs = useMemo(
     () => ({
@@ -83,6 +88,17 @@ export function HomeHero() {
     try {
       await navigator.clipboard.writeText(cliCommand);
       setCopied(true);
+      import("@/components/ui/toast").then(({ toast }) => {
+        toast.info(
+          setupMode === "new" ? "Init command copied" : "Add command copied",
+          {
+            description:
+              setupMode === "new"
+                ? "Run once to set up shadcn — skip if already done."
+                : "Replace <component> with any Intense UI slug.",
+          }
+        );
+      });
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => {
         setCopied(false);
@@ -228,12 +244,16 @@ export function HomeHero() {
                   type="button"
                   onClick={handleCopy}
                   aria-label={copied ? "Command copied" : "Copy install command"}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full py-1 pl-1 pr-1.5 transition-colors hover:text-[var(--theme-primary)]"
+                  className="inline-flex w-[206px] cursor-pointer items-center gap-2 overflow-x-auto rounded-full py-1 pl-1 pr-1.5 transition-colors hover:text-[var(--theme-primary)] hide-scrollbar"
                 >
-                  <Terminal className="h-3.5 w-3.5 text-muted-foreground" />
+                  <Terminal className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <span className="whitespace-nowrap">{cliCommand}</span>
                 </button>
-                <ShadcnInitInfoTooltip position="top" />
+                <ShadcnInitInfoTooltip
+                  position="top"
+                  mode={setupMode}
+                  onModeChange={setSetupMode}
+                />
                 <button
                   type="button"
                   onClick={handleCopy}

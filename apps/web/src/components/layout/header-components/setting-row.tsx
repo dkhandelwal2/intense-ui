@@ -70,7 +70,7 @@ export const SettingToggleRow = React.memo(function SettingToggleRow({
         aria-label={title}
         onClick={onToggle}
         className={cn(
-          "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer",
+          "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer touch-manipulation",
           checked
             ? "bg-[var(--theme-primary)] border-[var(--theme-primary)]"
             : "bg-zinc-300 dark:bg-zinc-700 border-zinc-300 dark:border-zinc-600"

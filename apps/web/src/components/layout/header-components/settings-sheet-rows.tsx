@@ -49,7 +49,7 @@ export const SettingsSheetRows = React.memo(function SettingsSheetRows({
                 aria-pressed={active}
                 onClick={() => onUpdateSettings({ timeFormat: opt.id })}
                 className={cn(
-                  "px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-all cursor-pointer",
+                  "px-2.5 py-1 rounded-md text-xs font-mono font-semibold transition-all cursor-pointer touch-manipulation",
                   active
                     ? "bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white shadow-xs"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"

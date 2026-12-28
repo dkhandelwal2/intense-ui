@@ -95,14 +95,14 @@ export function ShowcaseHero({
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0"
+          className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0 min-w-0 max-w-full"
         >
           <CodeBlock
             code={getShadcnInitCommand(packageManager)}
             language="bash"
             packageManager={packageManager}
             onPackageManagerChange={setPackageManager}
-            className="w-full sm:min-w-[330px]"
+            className="w-full sm:w-[360px] sm:max-w-[360px]"
           />
 
           {/* Minimal Action Links */}

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Check, CheckCircle2, Copy, QrCode, Radio, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { BarcodeSVG } from "../barcode-svg";
 import type { BrandCardBarcodeProps } from "../types";

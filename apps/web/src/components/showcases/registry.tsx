@@ -44,6 +44,7 @@ import { sliderShowcaseDefinition, DEFAULT_SLIDER_PROPS, SliderCustomProps } fro
 import { colorGridShowcaseDefinition, DEFAULT_COLOR_GRID_PROPS, ColorGridCustomProps } from "@/components/showcases/color-grid";
 import { separatorShowcaseDefinition, DEFAULT_SEPARATOR_PROPS, SeparatorCustomProps } from "@/components/showcases/separator";
 import { tooltipShowcaseDefinition, DEFAULT_TOOLTIP_PROPS, TooltipCustomProps } from "@/components/showcases/tooltip";
+import { toastShowcaseDefinition } from "@/components/showcases/toast";
 import { barcodeShowcaseDefinition, DEFAULT_BARCODE_PROPS, BarcodeCustomProps } from "@/components/showcases/barcode";
 import { progressShowcaseDefinition } from "@/components/showcases/progress";
 import {
@@ -193,6 +194,7 @@ export {
   colorGridShowcaseDefinition,
   separatorShowcaseDefinition,
   tooltipShowcaseDefinition,
+  toastShowcaseDefinition,
   barcodeShowcaseDefinition,
   progressShowcaseDefinition,
   timerShowcaseDefinition,
@@ -235,6 +237,7 @@ export const SHOWCASE_REGISTRY: Record<string, ShowcaseDefinition> = {
   "color-palette": colorGridShowcaseDefinition,
   "separator": separatorShowcaseDefinition,
   "tooltip": tooltipShowcaseDefinition,
+  "toast": toastShowcaseDefinition,
   "barcode": barcodeShowcaseDefinition,
   "progress": progressShowcaseDefinition,
   "recorder": recorderShowcaseDefinition,

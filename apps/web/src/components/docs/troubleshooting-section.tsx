@@ -5,6 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Wrench, AlertCircle, HelpCircle, ChevronDown, ArrowUpRight } from "lucide-react";
 import { CodeBlock } from "./code-block";
+import type { PackageManager } from "./package-manager";
+import { getShadcnInitCommand } from "@/config/registry";
 import { cn } from "@/lib/utils";
 import { SectionHeader } from "./section-header";
 import { APP_ROUTES } from "@/config/routes";
@@ -23,6 +25,7 @@ export function TroubleshootingSection({
   variant = "default",
 }: TroubleshootingSectionProps) {
   const [openCard, setOpenCard] = useState<number | null>(null);
+  const [packageManager, setPackageManager] = useState<PackageManager>("npm");
 
   if (variant === "compact") {
     return (
@@ -76,7 +79,12 @@ export function TroubleshootingSection({
                   <p className="text-zinc-600 dark:text-zinc-400 text-[11px]">
                     Run the initialization command before installing components:
                   </p>
-                  <CodeBlock code="npx shadcn@latest init" language="bash" />
+                  <CodeBlock
+              code={getShadcnInitCommand(packageManager)}
+              language="bash"
+              packageManager={packageManager}
+              onPackageManagerChange={setPackageManager}
+            />
                 </div>
               </motion.div>
             )}
@@ -159,7 +167,12 @@ export function TroubleshootingSection({
             <span className="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 block mb-1.5">
               Run this fix:
             </span>
-            <CodeBlock code="npx shadcn@latest init" language="bash" />
+            <CodeBlock
+              code={getShadcnInitCommand(packageManager)}
+              language="bash"
+              packageManager={packageManager}
+              onPackageManagerChange={setPackageManager}
+            />
           </div>
         </div>
 

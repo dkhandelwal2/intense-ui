@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Check, Copy, Navigation2, Radio } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { EXTERNAL_LINKS } from "@/config/links";
 import { BarcodeSVG } from "../barcode-svg";
