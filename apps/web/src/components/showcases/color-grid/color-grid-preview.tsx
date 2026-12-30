@@ -22,6 +22,7 @@ export function ColorGridPreview({
   const [sizeColor, setSizeColor] = useState(DEFAULT_COLOR);
   const [dragColor, setDragColor] = useState(DEFAULT_COLOR);
   const [gridColor, setGridColor] = useState(DEFAULT_COLOR);
+  const [radialColor, setRadialColor] = useState(DEFAULT_COLOR);
   const [customColor, setCustomColor] = useState(customProps.value || DEFAULT_COLOR);
 
   useEffect(() => {
@@ -36,10 +37,12 @@ export function ColorGridPreview({
           onChange={setCustomColor}
           defaultValue={DEFAULT_COLOR}
           onClear={() => setCustomColor(DEFAULT_COLOR)}
+          variant={customProps.variant ?? "default"}
           size={customProps.size}
           orientation={customProps.orientation}
           showCustomPicker={customProps.showCustomPicker}
           showSelectedColor={customProps.showSelectedColor ?? true}
+          showLightnessSlider={customProps.showLightnessSlider ?? true}
           draggable={customProps.draggable}
           columns={customProps.columns}
         />
@@ -156,6 +159,26 @@ export function ColorGridPreview({
         />
         <span className="text-xs font-mono text-muted-foreground">
           Organized in 3 responsive columns
+        </span>
+      </div>
+    );
+  }
+
+  // 6. Blooming Radial Variant
+  if (activeTocId === "radial") {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4">
+        <ColorGrid
+          variant="radial"
+          value={radialColor}
+          onChange={setRadialColor}
+          defaultValue={DEFAULT_COLOR}
+          onClear={() => setRadialColor(DEFAULT_COLOR)}
+          showCustomPicker
+          showSelectedColor
+        />
+        <span className="text-xs font-mono text-muted-foreground text-center">
+          Click the color circle to bloom, drag the arc slider for lightness, or edit the hex inline
         </span>
       </div>
     );

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Maximize2, LayoutGrid, Pipette, Move, Palette } from "lucide-react";
+import { Maximize2, LayoutGrid, Pipette, Move, Palette, Sparkles, SlidersHorizontal } from "lucide-react";
 import { PlaygroundStudio, PlaygroundStudioStepData } from "./core";
 import { ColorGridCustomProps, DEFAULT_COLOR_GRID_PROPS } from "@/components/showcases/color-grid/types";
 import { ColorGrid } from "@/components/ui/color-grid";
@@ -29,10 +29,12 @@ export const ColorGridLivePreview = React.memo(function ColorGridLivePreview({
         onChange={(val) => onChange?.((p) => ({ ...p, value: val }))}
         defaultValue="var(--theme-primary)"
         onClear={() => onChange?.((p) => ({ ...p, value: "" }))}
+        variant={customProps.variant ?? "default"}
         size={customProps.size}
         orientation={customProps.orientation}
         showCustomPicker={customProps.showCustomPicker}
         showSelectedColor={customProps.showSelectedColor ?? true}
+        showLightnessSlider={customProps.showLightnessSlider ?? true}
         draggable={customProps.draggable}
         columns={customProps.columns}
       />
@@ -77,6 +79,21 @@ export function ColorGridPlaygroundStudio({
           isSelected: customProps.size === sz.id,
           onSelect: () => onChange((p) => ({ ...p, size: sz.id })),
         })),
+        {
+          id: "toggle-radial-variant",
+          label: "Blooming Radial",
+          spec: "Expand swatches in a spring-animated radial ring on click",
+          thumbnail: <Sparkles className="w-4 h-4 text-zinc-500" />,
+          actionType: "toggle" as const,
+          toggleChecked: customProps.variant === "radial",
+          onToggleChange: (checked: boolean) =>
+            onChange((p) => ({ ...p, variant: checked ? "radial" : "default" })),
+          onSelect: () =>
+            onChange((p) => ({
+              ...p,
+              variant: p.variant === "radial" ? "default" : "radial",
+            })),
+        },
         {
           id: "toggle-vertical",
           label: "Vertical Alignment",
@@ -128,6 +145,18 @@ export function ColorGridPlaygroundStudio({
             onChange((p) => ({ ...p, showSelectedColor: checked })),
           onSelect: () =>
             onChange((p) => ({ ...p, showSelectedColor: !(p.showSelectedColor ?? true) })),
+        },
+        {
+          id: "toggle-lightness-slider",
+          label: "Lightness Arc Slider",
+          spec: "Show curved tint/shade slider in radial variant",
+          thumbnail: <SlidersHorizontal className="w-4 h-4 text-zinc-500" />,
+          actionType: "toggle" as const,
+          toggleChecked: customProps.showLightnessSlider ?? true,
+          onToggleChange: (checked: boolean) =>
+            onChange((p) => ({ ...p, showLightnessSlider: checked })),
+          onSelect: () =>
+            onChange((p) => ({ ...p, showLightnessSlider: !(p.showLightnessSlider ?? true) })),
         },
         {
           id: "toggle-draggable",

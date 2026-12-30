@@ -342,6 +342,11 @@
       ],
       "files": [
         {
+          "path": "packages/registry/src/components/color-grid/color-utils.ts",
+          "type": "registry:file",
+          "target": "components/ui/color-grid/color-utils.ts"
+        },
+        {
           "path": "packages/registry/src/components/color-grid/constants.ts",
           "type": "registry:file",
           "target": "components/ui/color-grid/constants.ts"
@@ -350,6 +355,16 @@
           "path": "packages/registry/src/components/color-grid/index.tsx",
           "type": "registry:file",
           "target": "components/ui/color-grid/index.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/color-grid/radial-arc-slider.tsx",
+          "type": "registry:file",
+          "target": "components/ui/color-grid/radial-arc-slider.tsx"
+        },
+        {
+          "path": "packages/registry/src/components/color-grid/radial-color-picker.tsx",
+          "type": "registry:file",
+          "target": "components/ui/color-grid/radial-color-picker.tsx"
         },
         {
           "path": "packages/registry/src/components/color-grid/selected-color-chip.tsx",

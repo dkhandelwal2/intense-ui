@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Tooltip } from "@/components/ui/tooltip";
 import { ColorGridProps } from "./types";
 import { SelectedColorChip } from "./selected-color-chip";
+import { RadialColorPicker } from "./radial-color-picker";
 import {
   DEFAULT_COLORS,
   getDisplayColor,
@@ -28,10 +29,30 @@ export function ColorGrid({
   orientation = "horizontal",
   columns,
   size = "md",
+  variant = "default",
   showCustomPicker = true,
   showSelectedColor = false,
+  showLightnessSlider = true,
   className,
 }: ColorGridProps) {
+  if (variant === "radial") {
+    return (
+      <RadialColorPicker
+        colors={colors}
+        labels={labels}
+        value={value}
+        defaultValue={defaultValue}
+        onChange={onChange}
+        onClear={onClear}
+        size={size}
+        showCustomPicker={showCustomPicker}
+        showSelectedColor={showSelectedColor}
+        showLightnessSlider={showLightnessSlider}
+        className={className}
+      />
+    );
+  }
+
   const isVertical = orientation === "vertical";
   const tooltipPos = isVertical ? "right" : "top";
   const swatchSize = COLOR_GRID_SIZE_MAP[size] || COLOR_GRID_SIZE_MAP.md;
@@ -192,6 +213,7 @@ export function ColorGrid({
 }
 
 export const ColorPalette = ColorGrid;
+export { RadialColorPicker };
 
 export * from "./types";
 export * from "./constants";

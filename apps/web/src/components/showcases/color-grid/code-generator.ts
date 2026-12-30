@@ -8,10 +8,12 @@ export function generateColorGridCode(props: ColorGridCustomProps): string {
     'onClear={() => setColor("var(--theme-primary)")}',
   ];
 
+  if (props.variant && props.variant !== "default") parts.push(`variant="${props.variant}"`);
   if (props.size !== "md") parts.push(`size="${props.size}"`);
   if (props.orientation !== "horizontal") parts.push(`orientation="${props.orientation}"`);
   if (props.showCustomPicker) parts.push(`showCustomPicker`);
   if (props.showSelectedColor) parts.push(`showSelectedColor`);
+  if (props.variant === "radial" && props.showLightnessSlider === false) parts.push(`showLightnessSlider={false}`);
   if (props.draggable) parts.push(`draggable`);
   if (props.columns) parts.push(`columns={${props.columns}}`);
 
