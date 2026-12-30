@@ -10,6 +10,7 @@ export interface PlaygroundStudioRowItem {
   actionType?: "plus" | "toggle";
   toggleChecked?: boolean;
   onToggleChange?: (checked: boolean) => void;
+  disabled?: boolean;
 }
 
 export interface PlaygroundStudioStepData {

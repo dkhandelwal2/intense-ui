@@ -36,16 +36,21 @@ export const PlaygroundStudioOptionsPanel = React.memo(function PlaygroundStudio
               <div
                 key={row.id}
                 title={row.spec ? `${row.label} — ${row.spec}` : row.label}
+                aria-disabled={row.disabled || undefined}
                 onClick={
-                  row.actionType === "toggle"
-                    ? () => row.onToggleChange?.(!row.toggleChecked)
-                    : row.onSelect
+                  row.disabled
+                    ? undefined
+                    : row.actionType === "toggle"
+                      ? () => row.onToggleChange?.(!row.toggleChecked)
+                      : row.onSelect
                 }
                 className={cn(
-                  "w-full py-0.5 2xl:py-1 px-1.5 flex items-center justify-between transition-colors text-left cursor-pointer group rounded-lg my-0.5",
-                  row.isSelected
-                    ? "bg-[var(--theme-primary)]/10 text-zinc-900 dark:text-zinc-100"
-                    : "hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 text-zinc-700 dark:text-zinc-300"
+                  "w-full py-0.5 2xl:py-1 px-1.5 flex items-center justify-between transition-colors text-left group rounded-lg my-0.5",
+                  row.disabled
+                    ? "opacity-45 cursor-not-allowed text-zinc-500 dark:text-zinc-500"
+                    : row.isSelected
+                      ? "cursor-pointer bg-[var(--theme-primary)]/10 text-zinc-900 dark:text-zinc-100"
+                      : "cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 text-zinc-700 dark:text-zinc-300"
                 )}
               >
                 <div className="min-w-0 pr-1.5">
@@ -74,13 +79,16 @@ export const PlaygroundStudioOptionsPanel = React.memo(function PlaygroundStudio
                     <div
                       role="switch"
                       aria-checked={row.toggleChecked}
+                      aria-disabled={row.disabled || undefined}
                       onClick={(e) => {
                         e.stopPropagation();
+                        if (row.disabled) return;
                         row.onToggleChange?.(!row.toggleChecked);
                       }}
                       className={cn(
-                        "w-6 h-3.5 rounded-full transition-colors relative cursor-pointer p-0.5 flex items-center shrink-0",
-                        row.toggleChecked
+                        "w-6 h-3.5 rounded-full transition-colors relative p-0.5 flex items-center shrink-0",
+                        row.disabled ? "cursor-not-allowed" : "cursor-pointer",
+                        row.toggleChecked && !row.disabled
                           ? "bg-[var(--theme-primary)]"
                           : "bg-zinc-200 dark:bg-zinc-700"
                       )}

@@ -149,10 +149,13 @@ export function ColorGridPlaygroundStudio({
         {
           id: "toggle-lightness-slider",
           label: "Lightness Arc Slider",
-          spec: "Show curved tint/shade slider in radial variant",
+          spec: customProps.variant === "radial"
+            ? "Show curved tint/shade slider in radial variant"
+            : "Enable Blooming Radial variant to use this slider",
           thumbnail: <SlidersHorizontal className="w-4 h-4 text-zinc-500" />,
           actionType: "toggle" as const,
-          toggleChecked: customProps.showLightnessSlider ?? true,
+          disabled: customProps.variant !== "radial",
+          toggleChecked: customProps.variant === "radial" && (customProps.showLightnessSlider ?? true),
           onToggleChange: (checked: boolean) =>
             onChange((p) => ({ ...p, showLightnessSlider: checked })),
           onSelect: () =>
