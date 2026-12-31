@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Palette, Pencil, RotateCcw } from "lucide-react";
+import { Check, Palette, Pencil, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { RadialColorPickerProps } from "./types";
 import { RadialArcSlider } from "./radial-arc-slider";
@@ -27,6 +27,7 @@ export function RadialColorPicker({
   size = "md",
   showCustomPicker = true,
   showLightnessSlider = true,
+  triggerIcon,
   className,
 }: RadialColorPickerProps) {
   const [open, setOpen] = useState(false);
@@ -38,8 +39,9 @@ export function RadialColorPicker({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const m = RADIAL_METRICS[size] || RADIAL_METRICS.md;
-  const activeHex = resolveToHex(value || "var(--theme-primary)").toUpperCase();
-  const displayColor = value || activeHex;
+  const effectiveValue = value || defaultValue || "var(--theme-primary)";
+  const activeHex = resolveToHex(effectiveValue).toUpperCase();
+  const displayColor = value || defaultValue || activeHex;
   const swatches = useMemo(() => buildRadialRings(colors), [colors]);
   const isSameAsDefault = (value || "").toLowerCase() === (defaultValue ?? "").toLowerCase();
   const showReset = Boolean(onClear) && Boolean(value) && !isSameAsDefault;
@@ -119,15 +121,19 @@ export function RadialColorPicker({
                 boxShadow: `0 0 0 0 transparent, 0 8px 24px -4px color-mix(in srgb, ${activeHex} 55%, rgba(0,0,0,0.45))`,
               }}
             >
-              <Palette
-                className={cn(
-                  "h-4 w-4 opacity-75 transition-all duration-200 group-hover:opacity-100 group-hover:scale-110",
-                  isLightColor(activeHex)
-                    ? "text-zinc-900"
-                    : "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
-                )}
-                strokeWidth={2.2}
-              />
+              {triggerIcon !== undefined ? (
+                triggerIcon
+              ) : (
+                <Palette
+                  className={cn(
+                    "h-4 w-4 opacity-75 transition-all duration-200 group-hover:opacity-100 group-hover:scale-110",
+                    isLightColor(activeHex)
+                      ? "text-zinc-900"
+                      : "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]"
+                  )}
+                  strokeWidth={2.2}
+                />
+              )}
             </motion.button>
 
             <div
@@ -318,7 +324,7 @@ export function RadialColorPicker({
                   );
                 })}
 
-                {/* Pure white center trigger to confirm & close */}
+                {/* Pure white center trigger to close */}
                 <motion.button
                   type="button"
                   whileHover={{ scale: 1.06 }}
@@ -326,14 +332,13 @@ export function RadialColorPicker({
                   onClick={() => setOpen(false)}
                   aria-expanded={open}
                   aria-label="Close radial color picker"
-                  title={`Apply ${activeHex}`}
+                  title="Close picker"
                   className="relative z-30 flex items-center justify-center rounded-full bg-white cursor-pointer shadow-[0_6px_20px_-4px_rgba(0,0,0,0.22)] group"
                   style={{ width: m.center, height: m.center }}
                 >
-                  <Check
-                    className="h-4 w-4 transition-transform duration-150 group-hover:scale-110"
-                    style={{ color: isLightColor(activeHex) ? "#18181B" : activeHex }}
-                    strokeWidth={2.75}
+                  <X
+                    className="h-4 w-4 text-zinc-600 transition-transform duration-200 group-hover:rotate-90 group-hover:text-zinc-900"
+                    strokeWidth={2.5}
                   />
                 </motion.button>
               </div>

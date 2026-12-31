@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type ColorGridVariant = "default" | "radial";
 
 export interface ColorGridProps {
@@ -15,6 +17,7 @@ export interface ColorGridProps {
   showCustomPicker?: boolean;
   showSelectedColor?: boolean;
   showLightnessSlider?: boolean;
+  triggerIcon?: ReactNode;
   className?: string;
 }
 

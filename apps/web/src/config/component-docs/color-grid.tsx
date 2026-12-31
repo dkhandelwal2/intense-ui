@@ -66,6 +66,7 @@ export const colorGridDoc: ComponentDocData = {
         { prop: "showCustomPicker", type: "boolean", defaultValue: "false", description: "Display eye dropper and native color picker button." },
         { prop: "showSelectedColor", type: "boolean", defaultValue: "false", description: "Display a copyable selected color card alongside the swatch grid." },
         { prop: "showLightnessSlider", type: "boolean", defaultValue: "true", description: "Show the curved tint/shade lightness arc slider in radial variant." },
+        { prop: "triggerIcon", type: "React.ReactNode", defaultValue: "<Palette />", description: "Custom icon inside the closed radial trigger button. Pass null to hide." },
         { prop: "draggable", type: "boolean", defaultValue: "false", description: "Enable drag and drop reordering of palette swatches." },
         { prop: "columns", type: "number", defaultValue: "-", description: "Multi-row grid layout with explicit column count." },
       ],

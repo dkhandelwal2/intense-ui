@@ -33,6 +33,7 @@ export function ColorGrid({
   showCustomPicker = true,
   showSelectedColor = false,
   showLightnessSlider = true,
+  triggerIcon,
   className,
 }: ColorGridProps) {
   if (variant === "radial") {
@@ -48,6 +49,7 @@ export function ColorGrid({
         showCustomPicker={showCustomPicker}
         showSelectedColor={showSelectedColor}
         showLightnessSlider={showLightnessSlider}
+        triggerIcon={triggerIcon}
         className={className}
       />
     );
